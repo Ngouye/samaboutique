@@ -1,0 +1,38 @@
+generatedAt: "2026-11-28T11:22:52.812Z"
+rule: S6772
+count: 3
+details:
+  code: "javascript:S6772"
+  source: SonarLintScanner
+  path: "c:\\Users\\DELL\\Documents\\TEST\\samaboutik"
+occurrences[3]:
+  - key: "src/pages/Directory.jsx:604:0:22"
+    file: src/pages/Directory.jsx
+    line: 605
+    textRange:
+      startLine: 605
+      endLine: 605
+      startOffset: 0
+      endOffset: 23
+    message: Ambiguous spacing after previous element span
+    severity: MAJOR
+  - key: "src/pages/Landing.jsx:484:0:192"
+    file: src/pages/Landing.jsx
+    line: 485
+    textRange:
+      startLine: 485
+      endLine: 485
+      startOffset: 0
+      endOffset: 212
+    message: Ambiguous spacing after previous element span
+    severity: MAJOR
+  - key: "src/pages/PublicShop.jsx:1168:0:76"
+    file: src/pages/PublicShop.jsx
+    line: 1169
+    textRange:
+      startLine: 1169
+      endLine: 1169
+      startOffset: 0
+      endOffset: 77
+    message: Ambiguous spacing after previous element span
+    severity: MAJOR

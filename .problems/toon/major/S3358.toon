@@ -1,0 +1,898 @@
+generatedAt: "2026-11-28T11:22:52.812Z"
+rule: S3358
+count: 89
+details:
+  code: "javascript:S3358"
+  source: SonarLintScanner
+  path: "c:\\Users\\DELL\\Documents\\TEST\\samaboutik"
+occurrences[89]:
+  - key: "mobile/app/carte.js:25:85:303"
+    file: mobile/app/carte.js
+    line: 26
+    textRange:
+      startLine: 26
+      endLine: 26
+      startOffset: 85
+      endOffset: 100
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "mobile/app/carte.js:102:12:306"
+    file: mobile/app/carte.js
+    line: 103
+    textRange:
+      startLine: 103
+      endLine: 146
+      startOffset: 12
+      endOffset: 9
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "mobile/app/carte.js:138:24:307"
+    file: mobile/app/carte.js
+    line: 139
+    textRange:
+      startLine: 139
+      endLine: 139
+      startOffset: 24
+      endOffset: 114
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "mobile/app/suivi/[id].js:351:14:277"
+    file: "mobile/app/suivi/[id].js"
+    line: 352
+    textRange:
+      startLine: 352
+      endLine: 356
+      startOffset: 14
+      endOffset: 11
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "mobile/src/components/FilterSheet.js:61:61:321"
+    file: mobile/src/components/FilterSheet.js
+    line: 62
+    textRange:
+      startLine: 62
+      endLine: 62
+      startOffset: 61
+      endOffset: 81
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "mobile/src/components/ProductCard.js:56:68:299"
+    file: mobile/src/components/ProductCard.js
+    line: 57
+    textRange:
+      startLine: 57
+      endLine: 57
+      startOffset: 68
+      endOffset: 107
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "mobile/src/components/ProductCard.js:76:46:300"
+    file: mobile/src/components/ProductCard.js
+    line: 77
+    textRange:
+      startLine: 77
+      endLine: 77
+      startOffset: 46
+      endOffset: 72
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "mobile/src/components/ProductCard.js:145:14:301"
+    file: mobile/src/components/ProductCard.js
+    line: 146
+    textRange:
+      startLine: 146
+      endLine: 148
+      startOffset: 14
+      endOffset: 22
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "mobile/src/components/ui.js:30:55:285"
+    file: mobile/src/components/ui.js
+    line: 31
+    textRange:
+      startLine: 31
+      endLine: 31
+      startOffset: 55
+      endOffset: 115
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "server/lib/aiQuota.js:25:49:335"
+    file: server/lib/aiQuota.js
+    line: 26
+    textRange:
+      startLine: 26
+      endLine: 26
+      startOffset: 49
+      endOffset: 75
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "server/lib/notificationMessages.js:73:54:332"
+    file: server/lib/notificationMessages.js
+    line: 74
+    textRange:
+      startLine: 74
+      endLine: 74
+      startOffset: 54
+      endOffset: 98
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/components/LogoutDialog.jsx:87:118:28"
+    file: src/components/LogoutDialog.jsx
+    line: 88
+    textRange:
+      startLine: 88
+      endLine: 88
+      startOffset: 118
+      endOffset: 155
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/components/shop/FilterSheet.jsx:30:45:318"
+    file: src/components/shop/FilterSheet.jsx
+    line: 31
+    textRange:
+      startLine: 31
+      endLine: 31
+      startOffset: 45
+      endOffset: 65
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/components/shop/LiveDeliveryMap.jsx:137:91:309"
+    file: src/components/shop/LiveDeliveryMap.jsx
+    line: 138
+    textRange:
+      startLine: 138
+      endLine: 138
+      startOffset: 91
+      endOffset: 197
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/components/shop/MyOrders.jsx:42:124:269"
+    file: src/components/shop/MyOrders.jsx
+    line: 43
+    textRange:
+      startLine: 43
+      endLine: 43
+      startOffset: 124
+      endOffset: 146
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/components/shop/ProductGallery.jsx:6:43:268"
+    file: src/components/shop/ProductGallery.jsx
+    line: 7
+    textRange:
+      startLine: 7
+      endLine: 7
+      startOffset: 43
+      endOffset: 64
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/components/shop/SearchOverlay.jsx:154:14:267"
+    file: src/components/shop/SearchOverlay.jsx
+    line: 155
+    textRange:
+      startLine: 155
+      endLine: 171
+      startOffset: 14
+      endOffset: 11
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/components/StarRating.jsx:21:16:265"
+    file: src/components/StarRating.jsx
+    line: 22
+    textRange:
+      startLine: 22
+      endLine: 26
+      startOffset: 16
+      endOffset: 13
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/components/StoreStories.jsx:120:74:258"
+    file: src/components/StoreStories.jsx
+    line: 121
+    textRange:
+      startLine: 121
+      endLine: 121
+      startOffset: 74
+      endOffset: 110
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/AdminDashboard.jsx:124:35:227"
+    file: src/pages/AdminDashboard.jsx
+    line: 125
+    textRange:
+      startLine: 125
+      endLine: 125
+      startOffset: 35
+      endOffset: 64
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/AdminDashboard.jsx:127:142:228"
+    file: src/pages/AdminDashboard.jsx
+    line: 128
+    textRange:
+      startLine: 128
+      endLine: 128
+      startOffset: 142
+      endOffset: 205
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/AdminDashboard.jsx:347:80:234"
+    file: src/pages/AdminDashboard.jsx
+    line: 348
+    textRange:
+      startLine: 348
+      endLine: 348
+      startOffset: 80
+      endOffset: 159
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/AdminDashboard.jsx:368:76:235"
+    file: src/pages/AdminDashboard.jsx
+    line: 369
+    textRange:
+      startLine: 369
+      endLine: 369
+      startOffset: 76
+      endOffset: 173
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/AdminDashboard.jsx:462:40:238"
+    file: src/pages/AdminDashboard.jsx
+    line: 463
+    textRange:
+      startLine: 463
+      endLine: 463
+      startOffset: 40
+      endOffset: 59
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/AdminDashboard.jsx:462:64:239"
+    file: src/pages/AdminDashboard.jsx
+    line: 463
+    textRange:
+      startLine: 463
+      endLine: 463
+      startOffset: 64
+      endOffset: 87
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/AdminDashboard.jsx:1066:56:247"
+    file: src/pages/AdminDashboard.jsx
+    line: 1067
+    textRange:
+      startLine: 1067
+      endLine: 1067
+      startOffset: 56
+      endOffset: 94
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/AdminDashboard.jsx:1283:79:250"
+    file: src/pages/AdminDashboard.jsx
+    line: 1284
+    textRange:
+      startLine: 1284
+      endLine: 1284
+      startOffset: 79
+      endOffset: 112
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/AdminDashboard.jsx:1283:153:251"
+    file: src/pages/AdminDashboard.jsx
+    line: 1284
+    textRange:
+      startLine: 1284
+      endLine: 1284
+      startOffset: 153
+      endOffset: 184
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/AdminDashboard.jsx:1288:150:252"
+    file: src/pages/AdminDashboard.jsx
+    line: 1289
+    textRange:
+      startLine: 1289
+      endLine: 1289
+      startOffset: 150
+      endOffset: 171
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/Directory.jsx:172:65:15"
+    file: src/pages/Directory.jsx
+    line: 173
+    textRange:
+      startLine: 173
+      endLine: 173
+      startOffset: 65
+      endOffset: 105
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/Directory.jsx:907:14:23"
+    file: src/pages/Directory.jsx
+    line: 908
+    textRange:
+      startLine: 908
+      endLine: 1004
+      startOffset: 14
+      endOffset: 11
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/Directory.jsx:920:14:24"
+    file: src/pages/Directory.jsx
+    line: 921
+    textRange:
+      startLine: 921
+      endLine: 1004
+      startOffset: 14
+      endOffset: 11
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/Directory.jsx:954:14:25"
+    file: src/pages/Directory.jsx
+    line: 955
+    textRange:
+      startLine: 955
+      endLine: 1004
+      startOffset: 14
+      endOffset: 11
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/DriverDashboard.jsx:691:94:223"
+    file: src/pages/DriverDashboard.jsx
+    line: 692
+    textRange:
+      startLine: 692
+      endLine: 692
+      startOffset: 94
+      endOffset: 212
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/DriverDashboard.jsx:691:141:224"
+    file: src/pages/DriverDashboard.jsx
+    line: 692
+    textRange:
+      startLine: 692
+      endLine: 692
+      startOffset: 141
+      endOffset: 212
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/DriverDashboard.jsx:696:34:225"
+    file: src/pages/DriverDashboard.jsx
+    line: 697
+    textRange:
+      startLine: 697
+      endLine: 699
+      startOffset: 34
+      endOffset: 38
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/Landing.jsx:283:36:188"
+    file: src/pages/Landing.jsx
+    line: 284
+    textRange:
+      startLine: 284
+      endLine: 284
+      startOffset: 36
+      endOffset: 69
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/Landing.jsx:395:13:190"
+    file: src/pages/Landing.jsx
+    line: 396
+    textRange:
+      startLine: 396
+      endLine: 396
+      startOffset: 13
+      endOffset: 109
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/Landing.jsx:396:13:191"
+    file: src/pages/Landing.jsx
+    line: 397
+    textRange:
+      startLine: 397
+      endLine: 397
+      startOffset: 13
+      endOffset: 67
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/Landing.jsx:1228:28:198"
+    file: src/pages/Landing.jsx
+    line: 1229
+    textRange:
+      startLine: 1229
+      endLine: 1229
+      startOffset: 28
+      endOffset: 160
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/Landing.jsx:1347:112:199"
+    file: src/pages/Landing.jsx
+    line: 1348
+    textRange:
+      startLine: 1348
+      endLine: 1348
+      startOffset: 112
+      endOffset: 168
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/Landing.jsx:1350:90:200"
+    file: src/pages/Landing.jsx
+    line: 1351
+    textRange:
+      startLine: 1351
+      endLine: 1351
+      startOffset: 90
+      endOffset: 146
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/Landing.jsx:1451:20:202"
+    file: src/pages/Landing.jsx
+    line: 1452
+    textRange:
+      startLine: 1452
+      endLine: 1456
+      startOffset: 20
+      endOffset: 17
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/Landing.jsx:1718:20:205"
+    file: src/pages/Landing.jsx
+    line: 1719
+    textRange:
+      startLine: 1719
+      endLine: 1720
+      startOffset: 20
+      endOffset: 106
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/Landing.jsx:1760:20:207"
+    file: src/pages/Landing.jsx
+    line: 1761
+    textRange:
+      startLine: 1761
+      endLine: 1762
+      startOffset: 20
+      endOffset: 97
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/Landing.jsx:1761:22:208"
+    file: src/pages/Landing.jsx
+    line: 1762
+    textRange:
+      startLine: 1762
+      endLine: 1762
+      startOffset: 22
+      endOffset: 97
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/Login.jsx:61:33:182"
+    file: src/pages/Login.jsx
+    line: 62
+    textRange:
+      startLine: 62
+      endLine: 64
+      startOffset: 33
+      endOffset: 129
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/Login.jsx:63:34:183"
+    file: src/pages/Login.jsx
+    line: 64
+    textRange:
+      startLine: 64
+      endLine: 64
+      startOffset: 34
+      endOffset: 80
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/Login.jsx:63:94:184"
+    file: src/pages/Login.jsx
+    line: 64
+    textRange:
+      startLine: 64
+      endLine: 64
+      startOffset: 94
+      endOffset: 125
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:592:10:106"
+    file: src/pages/MerchantDashboard.jsx
+    line: 593
+    textRange:
+      startLine: 593
+      endLine: 595
+      startOffset: 10
+      endOffset: 88
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:594:12:107"
+    file: src/pages/MerchantDashboard.jsx
+    line: 595
+    textRange:
+      startLine: 595
+      endLine: 595
+      startOffset: 12
+      endOffset: 88
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:616:8:109"
+    file: src/pages/MerchantDashboard.jsx
+    line: 617
+    textRange:
+      startLine: 617
+      endLine: 619
+      startOffset: 8
+      endOffset: 54
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:696:85:115"
+    file: src/pages/MerchantDashboard.jsx
+    line: 697
+    textRange:
+      startLine: 697
+      endLine: 697
+      startOffset: 85
+      endOffset: 151
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:1389:12:127"
+    file: src/pages/MerchantDashboard.jsx
+    line: 1390
+    textRange:
+      startLine: 1390
+      endLine: 2467
+      startOffset: 12
+      endOffset: 16
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:1404:12:128"
+    file: src/pages/MerchantDashboard.jsx
+    line: 1405
+    textRange:
+      startLine: 1405
+      endLine: 2467
+      startOffset: 12
+      endOffset: 16
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:1494:16:129"
+    file: src/pages/MerchantDashboard.jsx
+    line: 1495
+    textRange:
+      startLine: 1495
+      endLine: 1603
+      startOffset: 16
+      endOffset: 13
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:1497:74:130"
+    file: src/pages/MerchantDashboard.jsx
+    line: 1498
+    textRange:
+      startLine: 1498
+      endLine: 1498
+      startOffset: 74
+      endOffset: 161
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:1506:24:131"
+    file: src/pages/MerchantDashboard.jsx
+    line: 1507
+    textRange:
+      startLine: 1507
+      endLine: 1509
+      startOffset: 24
+      endOffset: 165
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:1570:158:132"
+    file: src/pages/MerchantDashboard.jsx
+    line: 1571
+    textRange:
+      startLine: 1571
+      endLine: 1571
+      startOffset: 158
+      endOffset: 233
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:1604:12:134"
+    file: src/pages/MerchantDashboard.jsx
+    line: 1605
+    textRange:
+      startLine: 1605
+      endLine: 2467
+      startOffset: 12
+      endOffset: 16
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:1644:16:135"
+    file: src/pages/MerchantDashboard.jsx
+    line: 1645
+    textRange:
+      startLine: 1645
+      endLine: 1859
+      startOffset: 16
+      endOffset: 13
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:1674:24:136"
+    file: src/pages/MerchantDashboard.jsx
+    line: 1675
+    textRange:
+      startLine: 1675
+      endLine: 1679
+      startOffset: 24
+      endOffset: 32
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:1676:26:137"
+    file: src/pages/MerchantDashboard.jsx
+    line: 1677
+    textRange:
+      startLine: 1677
+      endLine: 1679
+      startOffset: 26
+      endOffset: 32
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:1860:12:140"
+    file: src/pages/MerchantDashboard.jsx
+    line: 1861
+    textRange:
+      startLine: 1861
+      endLine: 2467
+      startOffset: 12
+      endOffset: 16
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:1932:12:142"
+    file: src/pages/MerchantDashboard.jsx
+    line: 1933
+    textRange:
+      startLine: 1933
+      endLine: 2467
+      startOffset: 12
+      endOffset: 16
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:2032:12:143"
+    file: src/pages/MerchantDashboard.jsx
+    line: 2033
+    textRange:
+      startLine: 2033
+      endLine: 2467
+      startOffset: 12
+      endOffset: 16
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:2240:24:155"
+    file: src/pages/MerchantDashboard.jsx
+    line: 2241
+    textRange:
+      startLine: 2241
+      endLine: 2245
+      startOffset: 24
+      endOffset: 21
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:2367:12:157"
+    file: src/pages/MerchantDashboard.jsx
+    line: 2368
+    textRange:
+      startLine: 2368
+      endLine: 2467
+      startOffset: 12
+      endOffset: 16
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:2407:144:159"
+    file: src/pages/MerchantDashboard.jsx
+    line: 2408
+    textRange:
+      startLine: 2408
+      endLine: 2408
+      startOffset: 144
+      endOffset: 219
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:2415:26:160"
+    file: src/pages/MerchantDashboard.jsx
+    line: 2416
+    textRange:
+      startLine: 2416
+      endLine: 2418
+      startOffset: 26
+      endOffset: 30
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:2447:30:161"
+    file: src/pages/MerchantDashboard.jsx
+    line: 2448
+    textRange:
+      startLine: 2448
+      endLine: 2450
+      startOffset: 30
+      endOffset: 70
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:2454:28:162"
+    file: src/pages/MerchantDashboard.jsx
+    line: 2455
+    textRange:
+      startLine: 2455
+      endLine: 2455
+      startOffset: 28
+      endOffset: 89
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:2481:12:163"
+    file: src/pages/MerchantDashboard.jsx
+    line: 2482
+    textRange:
+      startLine: 2482
+      endLine: 2484
+      startOffset: 12
+      endOffset: 71
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:2493:70:166"
+    file: src/pages/MerchantDashboard.jsx
+    line: 2494
+    textRange:
+      startLine: 2494
+      endLine: 2494
+      startOffset: 70
+      endOffset: 193
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:2493:127:167"
+    file: src/pages/MerchantDashboard.jsx
+    line: 2494
+    textRange:
+      startLine: 2494
+      endLine: 2494
+      startOffset: 127
+      endOffset: 193
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:2493:20:168"
+    file: src/pages/MerchantDashboard.jsx
+    line: 2494
+    textRange:
+      startLine: 2494
+      endLine: 2494
+      startOffset: 20
+      endOffset: 193
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:2494:59:169"
+    file: src/pages/MerchantDashboard.jsx
+    line: 2495
+    textRange:
+      startLine: 2495
+      endLine: 2495
+      startOffset: 59
+      endOffset: 104
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:2505:16:170"
+    file: src/pages/MerchantDashboard.jsx
+    line: 2506
+    textRange:
+      startLine: 2506
+      endLine: 2514
+      startOffset: 16
+      endOffset: 13
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/PublicShop.jsx:68:6:54"
+    file: src/pages/PublicShop.jsx
+    line: 69
+    textRange:
+      startLine: 69
+      endLine: 69
+      startOffset: 6
+      endOffset: 80
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/PublicShop.jsx:1395:57:77"
+    file: src/pages/PublicShop.jsx
+    line: 1396
+    textRange:
+      startLine: 1396
+      endLine: 1396
+      startOffset: 57
+      endOffset: 125
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/PublicShop.jsx:1462:18:81"
+    file: src/pages/PublicShop.jsx
+    line: 1463
+    textRange:
+      startLine: 1463
+      endLine: 1492
+      startOffset: 18
+      endOffset: 15
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/PublicShop.jsx:1587:22:82"
+    file: src/pages/PublicShop.jsx
+    line: 1588
+    textRange:
+      startLine: 1588
+      endLine: 1618
+      startOffset: 22
+      endOffset: 19
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/PublicShop.jsx:1827:18:84"
+    file: src/pages/PublicShop.jsx
+    line: 1828
+    textRange:
+      startLine: 1828
+      endLine: 2089
+      startOffset: 18
+      endOffset: 15
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/PublicShop.jsx:2000:34:85"
+    file: src/pages/PublicShop.jsx
+    line: 2001
+    textRange:
+      startLine: 2001
+      endLine: 2005
+      startOffset: 34
+      endOffset: 31
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/PublicShop.jsx:2082:58:86"
+    file: src/pages/PublicShop.jsx
+    line: 2083
+    textRange:
+      startLine: 2083
+      endLine: 2083
+      startOffset: 58
+      endOffset: 102
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/PublicShop.jsx:2138:115:87"
+    file: src/pages/PublicShop.jsx
+    line: 2139
+    textRange:
+      startLine: 2139
+      endLine: 2139
+      startOffset: 115
+      endOffset: 181
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/PublicShop.jsx:2139:69:88"
+    file: src/pages/PublicShop.jsx
+    line: 2140
+    textRange:
+      startLine: 2140
+      endLine: 2140
+      startOffset: 69
+      endOffset: 165
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/pages/PublicShop.jsx:2140:61:89"
+    file: src/pages/PublicShop.jsx
+    line: 2141
+    textRange:
+      startLine: 2141
+      endLine: 2141
+      startOffset: 61
+      endOffset: 147
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR
+  - key: "src/utils/geolocation.js:20:12:34"
+    file: src/utils/geolocation.js
+    line: 21
+    textRange:
+      startLine: 21
+      endLine: 23
+      startOffset: 12
+      endOffset: 132
+    message: Extract this nested ternary operation into an independent statement.
+    severity: MAJOR

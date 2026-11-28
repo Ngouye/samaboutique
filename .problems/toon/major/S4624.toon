@@ -1,0 +1,208 @@
+generatedAt: "2026-11-28T11:22:52.812Z"
+rule: S4624
+count: 20
+details:
+  code: "javascript:S4624"
+  source: SonarLintScanner
+  path: "c:\\Users\\DELL\\Documents\\TEST\\samaboutik"
+occurrences[20]:
+  - key: "mobile/app/suivi/[id].js:369:106:278"
+    file: "mobile/app/suivi/[id].js"
+    line: 370
+    textRange:
+      startLine: 370
+      endLine: 370
+      startOffset: 106
+      endOffset: 211
+    message: Refactor this code to not use nested template literals.
+    severity: MAJOR
+  - key: "mobile/src/lib/myOrders.js:118:41:320"
+    file: mobile/src/lib/myOrders.js
+    line: 119
+    textRange:
+      startLine: 119
+      endLine: 119
+      startOffset: 41
+      endOffset: 68
+    message: Refactor this code to not use nested template literals.
+    severity: MAJOR
+  - key: "server/lib/notificationMessages.js:73:71:333"
+    file: server/lib/notificationMessages.js
+    line: 74
+    textRange:
+      startLine: 74
+      endLine: 74
+      startOffset: 71
+      endOffset: 93
+    message: Refactor this code to not use nested template literals.
+    severity: MAJOR
+  - key: "server/lib/notificationWorker.js:35:97:329"
+    file: server/lib/notificationWorker.js
+    line: 36
+    textRange:
+      startLine: 36
+      endLine: 36
+      startOffset: 97
+      endOffset: 132
+    message: Refactor this code to not use nested template literals.
+    severity: MAJOR
+  - key: "src/components/shop/LiveDeliveryMap.jsx:24:57:308"
+    file: src/components/shop/LiveDeliveryMap.jsx
+    line: 25
+    textRange:
+      startLine: 25
+      endLine: 25
+      startOffset: 57
+      endOffset: 147
+    message: Refactor this code to not use nested template literals.
+    severity: MAJOR
+  - key: "src/components/shop/LiveDeliveryMap.jsx:137:109:310"
+    file: src/components/shop/LiveDeliveryMap.jsx
+    line: 138
+    textRange:
+      startLine: 138
+      endLine: 138
+      startOffset: 109
+      endOffset: 146
+    message: Refactor this code to not use nested template literals.
+    severity: MAJOR
+  - key: "src/components/shop/LiveDeliveryMap.jsx:137:149:311"
+    file: src/components/shop/LiveDeliveryMap.jsx
+    line: 138
+    textRange:
+      startLine: 138
+      endLine: 138
+      startOffset: 149
+      endOffset: 197
+    message: Refactor this code to not use nested template literals.
+    severity: MAJOR
+  - key: "src/pages/AdminDashboard.jsx:186:45:230"
+    file: src/pages/AdminDashboard.jsx
+    line: 187
+    textRange:
+      startLine: 187
+      endLine: 187
+      startOffset: 45
+      endOffset: 110
+    message: Refactor this code to not use nested template literals.
+    severity: MAJOR
+  - key: "src/pages/AdminDashboard.jsx:295:89:232"
+    file: src/pages/AdminDashboard.jsx
+    line: 296
+    textRange:
+      startLine: 296
+      endLine: 296
+      startOffset: 89
+      endOffset: 263
+    message: Refactor this code to not use nested template literals.
+    severity: MAJOR
+  - key: "src/pages/AdminDashboard.jsx:1307:153:253"
+    file: src/pages/AdminDashboard.jsx
+    line: 1308
+    textRange:
+      startLine: 1308
+      endLine: 1308
+      startOffset: 153
+      endOffset: 295
+    message: Refactor this code to not use nested template literals.
+    severity: MAJOR
+  - key: "src/pages/Directory.jsx:363:80:19"
+    file: src/pages/Directory.jsx
+    line: 364
+    textRange:
+      startLine: 364
+      endLine: 364
+      startOffset: 80
+      endOffset: 148
+    message: Refactor this code to not use nested template literals.
+    severity: MAJOR
+  - key: "src/pages/Landing.jsx:833:37:194"
+    file: src/pages/Landing.jsx
+    line: 834
+    textRange:
+      startLine: 834
+      endLine: 834
+      startOffset: 37
+      endOffset: 48
+    message: Refactor this code to not use nested template literals.
+    severity: MAJOR
+  - key: "src/pages/Login.jsx:63:105:185"
+    file: src/pages/Login.jsx
+    line: 64
+    textRange:
+      startLine: 64
+      endLine: 64
+      startOffset: 105
+      endOffset: 120
+    message: Refactor this code to not use nested template literals.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:415:113:101"
+    file: src/pages/MerchantDashboard.jsx
+    line: 416
+    textRange:
+      startLine: 416
+      endLine: 416
+      startOffset: 113
+      endOffset: 136
+    message: Refactor this code to not use nested template literals.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:624:54:110"
+    file: src/pages/MerchantDashboard.jsx
+    line: 625
+    textRange:
+      startLine: 625
+      endLine: 625
+      startOffset: 54
+      endOffset: 86
+    message: Refactor this code to not use nested template literals.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:703:169:116"
+    file: src/pages/MerchantDashboard.jsx
+    line: 704
+    textRange:
+      startLine: 704
+      endLine: 704
+      startOffset: 169
+      endOffset: 194
+    message: Refactor this code to not use nested template literals.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:728:49:119"
+    file: src/pages/MerchantDashboard.jsx
+    line: 729
+    textRange:
+      startLine: 729
+      endLine: 729
+      startOffset: 49
+      endOffset: 88
+    message: Refactor this code to not use nested template literals.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:789:58:122"
+    file: src/pages/MerchantDashboard.jsx
+    line: 790
+    textRange:
+      startLine: 790
+      endLine: 790
+      startOffset: 58
+      endOffset: 74
+    message: Refactor this code to not use nested template literals.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:1807:90:139"
+    file: src/pages/MerchantDashboard.jsx
+    line: 1808
+    textRange:
+      startLine: 1808
+      endLine: 1808
+      startOffset: 90
+      endOffset: 216
+    message: Refactor this code to not use nested template literals.
+    severity: MAJOR
+  - key: "src/pages/PublicShop.jsx:1033:113:73"
+    file: src/pages/PublicShop.jsx
+    line: 1034
+    textRange:
+      startLine: 1034
+      endLine: 1034
+      startOffset: 113
+      endOffset: 228
+    message: Refactor this code to not use nested template literals.
+    severity: MAJOR

@@ -1,0 +1,18 @@
+generatedAt: "2026-11-28T11:22:52.812Z"
+rule: S9382
+count: 1
+details:
+  code: "javascript:S9382"
+  source: SonarLintScanner
+  path: "c:\\Users\\DELL\\Documents\\TEST\\samaboutik"
+occurrences[1]:
+  - key: "server/lib/notificationWorker.js:64:45:330"
+    file: server/lib/notificationWorker.js
+    line: 65
+    textRange:
+      startLine: 65
+      endLine: 65
+      startOffset: 45
+      endOffset: 72
+    message: Unexpected `await` inside a loop.
+    severity: MAJOR

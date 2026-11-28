@@ -1,43 +1,73 @@
-generatedAt: "2026-09-22T19:08:32.874Z"
+generatedAt: "2026-11-28T11:22:52.812Z"
 rule: misc
-count: 4
+count: 7
 details:
   code: "6133"
   source: ts
   path: "c:\\Users\\DELL\\Documents\\TEST\\samaboutik"
-occurrences[4]:
-  - key: "server/routes/payment.js:0:20:0"
-    file: server/routes/payment.js
-    line: 1
+occurrences[7]:
+  - key: "mobile/app/(tabs)/index.js:7:9:0"
+    file: mobile/app/(tabs)/index.js
+    line: 8
     textRange:
-      startLine: 1
-      endLine: 1
-      startOffset: 20
-      endOffset: 29
-    message: "Could not find a declaration file for module 'express'. 'c:/Users/DELL/Documents/TEST/samaboutik/server/node_modules/express/index.js' implicitly has an 'any' type.\n  Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`"
+      startLine: 8
+      endLine: 8
+      startOffset: 9
+      endOffset: 26
+    message: 'setStatusBarStyle' is deprecated.
     severity: INFO
-  - key: "server/routes/payment.js:48:10:1"
-    file: server/routes/payment.js
-    line: 49
+  - key: "mobile/app/(tabs)/index.js:64:4:1"
+    file: mobile/app/(tabs)/index.js
+    line: 65
     textRange:
-      startLine: 49
-      endLine: 49
-      startOffset: 10
-      endOffset: 24
-    message: 'amountMerchant' is declared but its value is never read.
+      startLine: 65
+      endLine: 65
+      startOffset: 4
+      endOffset: 21
+    message: 'setStatusBarStyle' is deprecated.
     severity: INFO
-  - key: "src/contexts/AuthContext.jsx:0:7:7"
-    file: src/contexts/AuthContext.jsx
-    line: 1
+  - key: "mobile/app/(tabs)/index.js:65:17:2"
+    file: mobile/app/(tabs)/index.js
+    line: 66
     textRange:
-      startLine: 1
-      endLine: 1
+      startLine: 66
+      endLine: 66
+      startOffset: 17
+      endOffset: 34
+    message: 'setStatusBarStyle' is deprecated.
+    severity: INFO
+  - key: "src/components/LogoutDialog.jsx:2:7:26"
+    file: src/components/LogoutDialog.jsx
+    line: 3
+    textRange:
+      startLine: 3
+      endLine: 3
       startOffset: 7
       endOffset: 12
     message: 'React' is declared but its value is never read.
     severity: INFO
-  - key: "src/utils/lazyWithRetry.js:0:7:9"
-    file: src/utils/lazyWithRetry.js
+  - key: "src/components/ProductCard.jsx:0:0:9"
+    file: src/components/ProductCard.jsx
+    line: 1
+    textRange:
+      startLine: 1
+      endLine: 1
+      startOffset: 0
+      endOffset: 26
+    message: 'React' is declared but its value is never read.
+    severity: INFO
+  - key: "src/components/ProductCard.jsx:2:9:10"
+    file: src/components/ProductCard.jsx
+    line: 3
+    textRange:
+      startLine: 3
+      endLine: 3
+      startOffset: 9
+      endOffset: 13
+    message: 'Plus' is declared but its value is never read.
+    severity: INFO
+  - key: "src/pages/Directory.jsx:0:7:14"
+    file: src/pages/Directory.jsx
     line: 1
     textRange:
       startLine: 1

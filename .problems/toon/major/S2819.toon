@@ -1,0 +1,28 @@
+generatedAt: "2026-11-28T11:22:52.812Z"
+rule: S2819
+count: 2
+details:
+  code: "javascript:S2819"
+  source: SonarLintScanner
+  path: "c:\\Users\\DELL\\Documents\\TEST\\samaboutik"
+occurrences[2]:
+  - key: "mobile/src/components/MapFrame.web.js:10:4:271"
+    file: mobile/src/components/MapFrame.web.js
+    line: 11
+    textRange:
+      startLine: 11
+      endLine: 11
+      startOffset: 4
+      endOffset: 27
+    message: Verify the origin of the received message.
+    severity: MAJOR
+  - key: "mobile/src/components/ShopsMap.js:72:31:286"
+    file: mobile/src/components/ShopsMap.js
+    line: 73
+    textRange:
+      startLine: 73
+      endLine: 73
+      startOffset: 31
+      endOffset: 72
+    message: Specify a target origin for this message.
+    severity: MAJOR

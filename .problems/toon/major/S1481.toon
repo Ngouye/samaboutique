@@ -1,4 +1,4 @@
-generatedAt: "2026-09-22T19:08:32.874Z"
+generatedAt: "2026-11-28T11:22:52.812Z"
 rule: S1481
 count: 1
 details:
@@ -6,13 +6,13 @@ details:
   source: SonarLintScanner
   path: "c:\\Users\\DELL\\Documents\\TEST\\samaboutik"
 occurrences[1]:
-  - key: "server/routes/payment.js:48:10:3"
-    file: server/routes/payment.js
-    line: 49
+  - key: "src/components/StarRating.jsx:9:14:263"
+    file: src/components/StarRating.jsx
+    line: 10
     textRange:
-      startLine: 49
-      endLine: 49
-      startOffset: 10
-      endOffset: 24
-    message: Remove the declaration of the unused 'amountMerchant' variable.
+      startLine: 10
+      endLine: 10
+      startOffset: 14
+      endOffset: 21
+    message: Remove the declaration of the unused 'isEmpty' variable.
     severity: MAJOR

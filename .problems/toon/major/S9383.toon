@@ -1,0 +1,518 @@
+generatedAt: "2026-11-28T11:22:52.812Z"
+rule: S9383
+count: 51
+details:
+  code: "javascript:S9383"
+  source: SonarLintScanner
+  path: "c:\\Users\\DELL\\Documents\\TEST\\samaboutik"
+occurrences[51]:
+  - key: "mobile/app/(tabs)/index.js:80:20:7"
+    file: mobile/app/(tabs)/index.js
+    line: 81
+    textRange:
+      startLine: 81
+      endLine: 81
+      startOffset: 20
+      endOffset: 27
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "mobile/app/(tabs)/index.js:154:60:8"
+    file: mobile/app/(tabs)/index.js
+    line: 155
+    textRange:
+      startLine: 155
+      endLine: 155
+      startOffset: 60
+      endOffset: 67
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "mobile/app/boutique/[shop].js:59:20:325"
+    file: "mobile/app/boutique/[shop].js"
+    line: 60
+    textRange:
+      startLine: 60
+      endLine: 60
+      startOffset: 20
+      endOffset: 27
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "mobile/app/boutique/[shop].js:81:4:326"
+    file: "mobile/app/boutique/[shop].js"
+    line: 82
+    textRange:
+      startLine: 82
+      endLine: 82
+      startOffset: 4
+      endOffset: 79
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "mobile/app/boutique/[shop].js:85:4:327"
+    file: "mobile/app/boutique/[shop].js"
+    line: 86
+    textRange:
+      startLine: 86
+      endLine: 86
+      startOffset: 4
+      endOffset: 92
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "mobile/app/boutique/[shop].js:142:64:328"
+    file: "mobile/app/boutique/[shop].js"
+    line: 143
+    textRange:
+      startLine: 143
+      endLine: 143
+      startOffset: 64
+      endOffset: 71
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "mobile/app/suivi/[id].js:72:20:274"
+    file: "mobile/app/suivi/[id].js"
+    line: 73
+    textRange:
+      startLine: 73
+      endLine: 73
+      startOffset: 20
+      endOffset: 27
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "mobile/app/suivi/[id].js:76:81:275"
+    file: "mobile/app/suivi/[id].js"
+    line: 77
+    textRange:
+      startLine: 77
+      endLine: 77
+      startOffset: 81
+      endOffset: 88
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "server/lib/notificationWorker.js:74:2:331"
+    file: server/lib/notificationWorker.js
+    line: 75
+    textRange:
+      startLine: 75
+      endLine: 75
+      startOffset: 2
+      endOffset: 9
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/contexts/AuthContext.jsx:26:6:30"
+    file: src/contexts/AuthContext.jsx
+    line: 27
+    textRange:
+      startLine: 27
+      endLine: 35
+      startOffset: 6
+      endOffset: 9
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/contexts/AuthContext.jsx:30:10:31"
+    file: src/contexts/AuthContext.jsx
+    line: 31
+    textRange:
+      startLine: 31
+      endLine: 31
+      startOffset: 10
+      endOffset: 48
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/contexts/AuthContext.jsx:40:10:32"
+    file: src/contexts/AuthContext.jsx
+    line: 41
+    textRange:
+      startLine: 41
+      endLine: 41
+      startOffset: 10
+      endOffset: 48
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/AdminDashboard.jsx:190:4:231"
+    file: src/pages/AdminDashboard.jsx
+    line: 191
+    textRange:
+      startLine: 191
+      endLine: 191
+      startOffset: 4
+      endOffset: 40
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/AdminDashboard.jsx:479:4:240"
+    file: src/pages/AdminDashboard.jsx
+    line: 480
+    textRange:
+      startLine: 480
+      endLine: 480
+      startOffset: 4
+      endOffset: 21
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/AdminDashboard.jsx:497:6:241"
+    file: src/pages/AdminDashboard.jsx
+    line: 498
+    textRange:
+      startLine: 498
+      endLine: 498
+      startOffset: 6
+      endOffset: 22
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/AdminDashboard.jsx:517:4:242"
+    file: src/pages/AdminDashboard.jsx
+    line: 518
+    textRange:
+      startLine: 518
+      endLine: 518
+      startOffset: 4
+      endOffset: 20
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/AdminDashboard.jsx:528:4:243"
+    file: src/pages/AdminDashboard.jsx
+    line: 529
+    textRange:
+      startLine: 529
+      endLine: 529
+      startOffset: 4
+      endOffset: 20
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/Directory.jsx:430:4:21"
+    file: src/pages/Directory.jsx
+    line: 431
+    textRange:
+      startLine: 431
+      endLine: 458
+      startOffset: 4
+      endOffset: 9
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/DriverDashboard.jsx:180:6:211"
+    file: src/pages/DriverDashboard.jsx
+    line: 181
+    textRange:
+      startLine: 181
+      endLine: 181
+      startOffset: 6
+      endOffset: 26
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/DriverDashboard.jsx:201:4:212"
+    file: src/pages/DriverDashboard.jsx
+    line: 202
+    textRange:
+      startLine: 202
+      endLine: 202
+      startOffset: 4
+      endOffset: 24
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/DriverDashboard.jsx:203:50:213"
+    file: src/pages/DriverDashboard.jsx
+    line: 204
+    textRange:
+      startLine: 204
+      endLine: 204
+      startOffset: 50
+      endOffset: 70
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/DriverDashboard.jsx:282:6:215"
+    file: src/pages/DriverDashboard.jsx
+    line: 283
+    textRange:
+      startLine: 283
+      endLine: 283
+      startOffset: 6
+      endOffset: 26
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/DriverDashboard.jsx:285:6:216"
+    file: src/pages/DriverDashboard.jsx
+    line: 286
+    textRange:
+      startLine: 286
+      endLine: 286
+      startOffset: 6
+      endOffset: 26
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/DriverDashboard.jsx:311:18:217"
+    file: src/pages/DriverDashboard.jsx
+    line: 312
+    textRange:
+      startLine: 312
+      endLine: 312
+      startOffset: 18
+      endOffset: 38
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/DriverDashboard.jsx:356:10:219"
+    file: src/pages/DriverDashboard.jsx
+    line: 357
+    textRange:
+      startLine: 357
+      endLine: 357
+      startOffset: 10
+      endOffset: 30
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/Login.jsx:66:14:186"
+    file: src/pages/Login.jsx
+    line: 67
+    textRange:
+      startLine: 67
+      endLine: 67
+      startOffset: 14
+      endOffset: 37
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/Login.jsx:82:6:187"
+    file: src/pages/Login.jsx
+    line: 83
+    textRange:
+      startLine: 83
+      endLine: 83
+      startOffset: 6
+      endOffset: 29
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:329:8:96"
+    file: src/pages/MerchantDashboard.jsx
+    line: 330
+    textRange:
+      startLine: 330
+      endLine: 330
+      startOffset: 8
+      endOffset: 44
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:347:6:97"
+    file: src/pages/MerchantDashboard.jsx
+    line: 348
+    textRange:
+      startLine: 348
+      endLine: 348
+      startOffset: 6
+      endOffset: 25
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:359:6:98"
+    file: src/pages/MerchantDashboard.jsx
+    line: 360
+    textRange:
+      startLine: 360
+      endLine: 360
+      startOffset: 6
+      endOffset: 18
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:374:6:99"
+    file: src/pages/MerchantDashboard.jsx
+    line: 375
+    textRange:
+      startLine: 375
+      endLine: 375
+      startOffset: 6
+      endOffset: 18
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:398:6:100"
+    file: src/pages/MerchantDashboard.jsx
+    line: 399
+    textRange:
+      startLine: 399
+      endLine: 399
+      startOffset: 6
+      endOffset: 49
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:515:4:102"
+    file: src/pages/MerchantDashboard.jsx
+    line: 516
+    textRange:
+      startLine: 516
+      endLine: 516
+      startOffset: 4
+      endOffset: 42
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:599:6:108"
+    file: src/pages/MerchantDashboard.jsx
+    line: 600
+    textRange:
+      startLine: 600
+      endLine: 600
+      startOffset: 6
+      endOffset: 18
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:641:6:111"
+    file: src/pages/MerchantDashboard.jsx
+    line: 642
+    textRange:
+      startLine: 642
+      endLine: 642
+      startOffset: 6
+      endOffset: 18
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:676:6:112"
+    file: src/pages/MerchantDashboard.jsx
+    line: 677
+    textRange:
+      startLine: 677
+      endLine: 677
+      startOffset: 6
+      endOffset: 18
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:687:6:113"
+    file: src/pages/MerchantDashboard.jsx
+    line: 688
+    textRange:
+      startLine: 688
+      endLine: 688
+      startOffset: 6
+      endOffset: 18
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:717:4:117"
+    file: src/pages/MerchantDashboard.jsx
+    line: 718
+    textRange:
+      startLine: 718
+      endLine: 718
+      startOffset: 4
+      endOffset: 16
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:736:6:120"
+    file: src/pages/MerchantDashboard.jsx
+    line: 737
+    textRange:
+      startLine: 737
+      endLine: 737
+      startOffset: 6
+      endOffset: 24
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:809:6:123"
+    file: src/pages/MerchantDashboard.jsx
+    line: 810
+    textRange:
+      startLine: 810
+      endLine: 810
+      startOffset: 6
+      endOffset: 18
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:999:4:125"
+    file: src/pages/MerchantDashboard.jsx
+    line: 1000
+    textRange:
+      startLine: 1000
+      endLine: 1000
+      startOffset: 4
+      endOffset: 48
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:1296:73:126"
+    file: src/pages/MerchantDashboard.jsx
+    line: 1297
+    textRange:
+      startLine: 1297
+      endLine: 1297
+      startOffset: 73
+      endOffset: 96
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/PublicShop.jsx:386:4:59"
+    file: src/pages/PublicShop.jsx
+    line: 387
+    textRange:
+      startLine: 387
+      endLine: 387
+      startOffset: 4
+      endOffset: 20
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/PublicShop.jsx:396:8:60"
+    file: src/pages/PublicShop.jsx
+    line: 397
+    textRange:
+      startLine: 397
+      endLine: 397
+      startOffset: 8
+      endOffset: 32
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/PublicShop.jsx:420:6:61"
+    file: src/pages/PublicShop.jsx
+    line: 421
+    textRange:
+      startLine: 421
+      endLine: 421
+      startOffset: 6
+      endOffset: 21
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/PublicShop.jsx:443:4:62"
+    file: src/pages/PublicShop.jsx
+    line: 444
+    textRange:
+      startLine: 444
+      endLine: 446
+      startOffset: 4
+      endOffset: 7
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/PublicShop.jsx:498:4:63"
+    file: src/pages/PublicShop.jsx
+    line: 499
+    textRange:
+      startLine: 499
+      endLine: 501
+      startOffset: 4
+      endOffset: 107
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/PublicShop.jsx:928:56:69"
+    file: src/pages/PublicShop.jsx
+    line: 929
+    textRange:
+      startLine: 929
+      endLine: 929
+      startOffset: 56
+      endOffset: 87
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/PublicShop.jsx:929:79:70"
+    file: src/pages/PublicShop.jsx
+    line: 930
+    textRange:
+      startLine: 930
+      endLine: 930
+      startOffset: 79
+      endOffset: 104
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/PublicShop.jsx:947:4:71"
+    file: src/pages/PublicShop.jsx
+    line: 948
+    textRange:
+      startLine: 948
+      endLine: 948
+      startOffset: 4
+      endOffset: 25
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR
+  - key: "src/pages/ResetPassword.jsx:29:4:51"
+    file: src/pages/ResetPassword.jsx
+    line: 30
+    textRange:
+      startLine: 30
+      endLine: 32
+      startOffset: 4
+      endOffset: 7
+    message: "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+    severity: MAJOR

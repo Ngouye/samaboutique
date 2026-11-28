@@ -1,18 +1,68 @@
-generatedAt: "2026-09-22T19:08:32.874Z"
+generatedAt: "2026-11-28T11:22:52.812Z"
 rule: S6582
-count: 1
+count: 6
 details:
   code: "javascript:S6582"
   source: SonarLintScanner
   path: "c:\\Users\\DELL\\Documents\\TEST\\samaboutik"
-occurrences[1]:
-  - key: "server/routes/payment.js:163:16:6"
-    file: server/routes/payment.js
-    line: 164
+occurrences[6]:
+  - key: "mobile/src/lib/order.js:21:27:272"
+    file: mobile/src/lib/order.js
+    line: 22
     textRange:
-      startLine: 164
-      endLine: 164
-      startOffset: 16
-      endOffset: 81
+      startLine: 22
+      endLine: 22
+      startOffset: 27
+      endOffset: 62
+    message: "Prefer using an optional chain expression instead, as it's more concise and easier to read."
+    severity: MAJOR
+  - key: "src/pages/Directory.jsx:214:26:16"
+    file: src/pages/Directory.jsx
+    line: 215
+    textRange:
+      startLine: 215
+      endLine: 215
+      startOffset: 26
+      endOffset: 50
+    message: "Prefer using an optional chain expression instead, as it's more concise and easier to read."
+    severity: MAJOR
+  - key: "src/pages/Directory.jsx:215:21:17"
+    file: src/pages/Directory.jsx
+    line: 216
+    textRange:
+      startLine: 216
+      endLine: 216
+      startOffset: 21
+      endOffset: 47
+    message: "Prefer using an optional chain expression instead, as it's more concise and easier to read."
+    severity: MAJOR
+  - key: "src/pages/DriverDashboard.jsx:324:8:218"
+    file: src/pages/DriverDashboard.jsx
+    line: 325
+    textRange:
+      startLine: 325
+      endLine: 325
+      startOffset: 8
+      endOffset: 60
+    message: "Prefer using an optional chain expression instead, as it's more concise and easier to read."
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:307:10:95"
+    file: src/pages/MerchantDashboard.jsx
+    line: 308
+    textRange:
+      startLine: 308
+      endLine: 308
+      startOffset: 10
+      endOffset: 34
+    message: "Prefer using an optional chain expression instead, as it's more concise and easier to read."
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:967:8:124"
+    file: src/pages/MerchantDashboard.jsx
+    line: 968
+    textRange:
+      startLine: 968
+      endLine: 968
+      startOffset: 8
+      endOffset: 36
     message: "Prefer using an optional chain expression instead, as it's more concise and easier to read."
     severity: MAJOR

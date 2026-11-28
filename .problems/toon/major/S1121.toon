@@ -1,0 +1,18 @@
+generatedAt: "2026-11-28T11:22:52.812Z"
+rule: S1121
+count: 1
+details:
+  code: "javascript:S1121"
+  source: SonarLintScanner
+  path: "c:\\Users\\DELL\\Documents\\TEST\\samaboutik"
+occurrences[1]:
+  - key: "src/pages/PublicShop.jsx:679:31:67"
+    file: src/pages/PublicShop.jsx
+    line: 680
+    textRange:
+      startLine: 680
+      endLine: 680
+      startOffset: 31
+      endOffset: 33
+    message: "Extract the assignment of \"flyerCount.current\" from this expression."
+    severity: MAJOR

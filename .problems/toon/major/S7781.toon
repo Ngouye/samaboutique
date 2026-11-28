@@ -1,0 +1,48 @@
+generatedAt: "2026-11-28T11:22:52.812Z"
+rule: S7781
+count: 4
+details:
+  code: "javascript:S7781"
+  source: SonarLintScanner
+  path: "c:\\Users\\DELL\\Documents\\TEST\\samaboutik"
+occurrences[4]:
+  - key: "src/lib/monitoring.js:53:102:281"
+    file: src/lib/monitoring.js
+    line: 54
+    textRange:
+      startLine: 54
+      endLine: 54
+      startOffset: 102
+      endOffset: 109
+    message: Use `replaceAll()` with a string literal instead of this global regex.
+    severity: MAJOR
+  - key: "src/pages/MerchantDashboard.jsx:761:49:121"
+    file: src/pages/MerchantDashboard.jsx
+    line: 762
+    textRange:
+      startLine: 762
+      endLine: 762
+      startOffset: 49
+      endOffset: 56
+    message: Use `replaceAll()` with a string literal instead of this global regex.
+    severity: MAJOR
+  - key: "src/pages/PublicShop.jsx:563:46:65"
+    file: src/pages/PublicShop.jsx
+    line: 564
+    textRange:
+      startLine: 564
+      endLine: 564
+      startOffset: 46
+      endOffset: 53
+    message: Use `replaceAll()` with a string literal instead of this global regex.
+    severity: MAJOR
+  - key: "src/utils/adminData.js:107:42:49"
+    file: src/utils/adminData.js
+    line: 108
+    textRange:
+      startLine: 108
+      endLine: 108
+      startOffset: 42
+      endOffset: 49
+    message: Use `replaceAll()` with a string literal instead of this global regex.
+    severity: MAJOR

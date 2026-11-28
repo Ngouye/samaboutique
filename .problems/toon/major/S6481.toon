@@ -1,4 +1,4 @@
-generatedAt: "2026-09-22T19:08:32.874Z"
+generatedAt: "2026-11-28T11:22:52.812Z"
 rule: S6481
 count: 1
 details:
@@ -6,13 +6,13 @@ details:
   source: SonarLintScanner
   path: "c:\\Users\\DELL\\Documents\\TEST\\samaboutik"
 occurrences[1]:
-  - key: "src/contexts/AuthContext.jsx:81:33:8"
+  - key: "src/contexts/AuthContext.jsx:133:33:33"
     file: src/contexts/AuthContext.jsx
-    line: 82
+    line: 134
     textRange:
-      startLine: 82
-      endLine: 82
+      startLine: 134
+      endLine: 134
       startOffset: 33
-      endOffset: 94
+      endOffset: 111
     message: The object passed as the value prop to the Context provider changes every render. To fix this consider wrapping it in a useMemo hook.
     severity: MAJOR

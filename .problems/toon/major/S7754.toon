@@ -1,0 +1,18 @@
+generatedAt: "2026-11-28T11:22:52.812Z"
+rule: S7754
+count: 1
+details:
+  code: "javascript:S7754"
+  source: SonarLintScanner
+  path: "c:\\Users\\DELL\\Documents\\TEST\\samaboutik"
+occurrences[1]:
+  - key: "src/pages/AdminDashboard.jsx:343:63:233"
+    file: src/pages/AdminDashboard.jsx
+    line: 344
+    textRange:
+      startLine: 344
+      endLine: 344
+      startOffset: 63
+      endOffset: 69
+    message: Prefer `.some(…)` over non-zero length check from `.filter(…)`.
+    severity: MAJOR

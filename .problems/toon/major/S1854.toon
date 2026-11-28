@@ -1,28 +1,18 @@
-generatedAt: "2026-09-22T19:08:32.874Z"
+generatedAt: "2026-11-28T11:22:52.812Z"
 rule: S1854
-count: 2
+count: 1
 details:
   code: "javascript:S1854"
   source: SonarLintScanner
   path: "c:\\Users\\DELL\\Documents\\TEST\\samaboutik"
-occurrences[2]:
-  - key: "server/routes/payment.js:48:10:4"
-    file: server/routes/payment.js
-    line: 49
+occurrences[1]:
+  - key: "src/components/StarRating.jsx:9:14:264"
+    file: src/components/StarRating.jsx
+    line: 10
     textRange:
-      startLine: 49
-      endLine: 49
-      startOffset: 10
-      endOffset: 24
-    message: "Remove this useless assignment to variable \"amountMerchant\"."
-    severity: MAJOR
-  - key: "supabase/functions/paydunya-checkout/index.ts:21:24:15"
-    file: supabase/functions/paydunya-checkout/index.ts
-    line: 22
-    textRange:
-      startLine: 22
-      endLine: 22
-      startOffset: 24
-      endOffset: 29
-    message: "Remove this useless assignment to variable \"email\"."
+      startLine: 10
+      endLine: 10
+      startOffset: 14
+      endOffset: 21
+    message: "The value assigned to \"isEmpty\" is never read. Use it or remove this assignment."
     severity: MAJOR

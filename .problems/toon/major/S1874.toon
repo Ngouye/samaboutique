@@ -1,0 +1,88 @@
+generatedAt: "2026-11-28T11:22:52.812Z"
+rule: S1874
+count: 8
+details:
+  code: "javascript:S1874"
+  source: SonarLintScanner
+  path: "c:\\Users\\DELL\\Documents\\TEST\\samaboutik"
+occurrences[8]:
+  - key: "mobile/app/(tabs)/index.js:7:9:3"
+    file: mobile/app/(tabs)/index.js
+    line: 8
+    textRange:
+      startLine: 8
+      endLine: 8
+      startOffset: 9
+      endOffset: 26
+    message: 'setStatusBarStyle' is deprecated.
+    severity: MAJOR
+  - key: "mobile/app/(tabs)/index.js:64:4:5"
+    file: mobile/app/(tabs)/index.js
+    line: 65
+    textRange:
+      startLine: 65
+      endLine: 65
+      startOffset: 4
+      endOffset: 21
+    message: 'setStatusBarStyle' is deprecated.
+    severity: MAJOR
+  - key: "mobile/app/(tabs)/index.js:65:17:6"
+    file: mobile/app/(tabs)/index.js
+    line: 66
+    textRange:
+      startLine: 66
+      endLine: 66
+      startOffset: 17
+      endOffset: 34
+    message: 'setStatusBarStyle' is deprecated.
+    severity: MAJOR
+  - key: "mobile/app/boutique/[shop].js:18:9:322"
+    file: "mobile/app/boutique/[shop].js"
+    line: 19
+    textRange:
+      startLine: 19
+      endLine: 19
+      startOffset: 9
+      endOffset: 26
+    message: 'setStatusBarStyle' is deprecated.
+    severity: MAJOR
+  - key: "mobile/app/boutique/[shop].js:44:20:324"
+    file: "mobile/app/boutique/[shop].js"
+    line: 45
+    textRange:
+      startLine: 45
+      endLine: 45
+      startOffset: 20
+      endOffset: 37
+    message: 'setStatusBarStyle' is deprecated.
+    severity: MAJOR
+  - key: "mobile/app/carte.js:6:9:302"
+    file: mobile/app/carte.js
+    line: 7
+    textRange:
+      startLine: 7
+      endLine: 7
+      startOffset: 9
+      endOffset: 26
+    message: 'setStatusBarStyle' is deprecated.
+    severity: MAJOR
+  - key: "mobile/app/carte.js:41:20:304"
+    file: mobile/app/carte.js
+    line: 42
+    textRange:
+      startLine: 42
+      endLine: 42
+      startOffset: 20
+      endOffset: 37
+    message: 'setStatusBarStyle' is deprecated.
+    severity: MAJOR
+  - key: "mobile/app/carte.js:41:60:305"
+    file: mobile/app/carte.js
+    line: 42
+    textRange:
+      startLine: 42
+      endLine: 42
+      startOffset: 60
+      endOffset: 77
+    message: 'setStatusBarStyle' is deprecated.
+    severity: MAJOR

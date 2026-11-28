@@ -1,0 +1,18 @@
+generatedAt: "2026-11-28T11:22:52.812Z"
+rule: S2681
+count: 1
+details:
+  code: "javascript:S2681"
+  source: SonarLintScanner
+  path: "c:\\Users\\DELL\\Documents\\TEST\\samaboutik"
+occurrences[1]:
+  - key: "mobile/app/suivi/[id].js:113:64:276"
+    file: "mobile/app/suivi/[id].js"
+    line: 114
+    textRange:
+      startLine: 114
+      endLine: 114
+      startOffset: 64
+      endOffset: 70
+    message: This statement will not be executed conditionally; only the first statement will be. The rest will execute unconditionally.
+    severity: MAJOR
