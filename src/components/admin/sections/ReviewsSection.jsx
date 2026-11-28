@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Star, BadgeCheck, MessageCircle, Trash2, LoaderCircle, TriangleAlert } from 'lucide-react';
 import { StatGrid, StatTile, Toolbar, SearchBox, Chips } from '../AdminKit';
-import { CARD, rise } from '../../dashboard/ui';
+import { rise } from '../../dashboard/ui';
+import { NIGHT_CARD as CARD } from '../../night/theme';
 import { fmt } from '../../dashboard/analytics';
 
 const dateFr = (d) => (d ? new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
@@ -10,7 +11,7 @@ const dateFr = (d) => (d ? new Date(d).toLocaleDateString('fr-FR', { day: 'numer
 function Stars({ value }) {
   return (
     <span className="inline-flex items-center gap-0.5" aria-label={`${value} sur 5`}>
-      {[1, 2, 3, 4, 5].map((i) => <Star key={i} className={`h-4 w-4 ${i <= value ? 'fill-amber-400 text-amber-400' : 'text-slate-200'}`} />)}
+      {[1, 2, 3, 4, 5].map((i) => <Star key={i} className={`h-4 w-4 ${i <= value ? 'fill-amber-400 text-amber-400' : 'text-white/20'}`} />)}
     </span>
   );
 }
@@ -81,7 +82,7 @@ export default function ReviewsSection({ reviews, onDelete, onOpenMerchant }) {
       />
 
       {rows.length === 0 ? (
-        <motion.p variants={rise} className={`${CARD} p-10 text-center text-sm text-slate-500`}>Aucun avis ne correspond.</motion.p>
+        <motion.p variants={rise} className={`${CARD} p-10 text-center text-sm text-white/55`}>Aucun avis ne correspond.</motion.p>
       ) : (
         <motion.div variants={rise} className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           <AnimatePresence initial={false}>
@@ -90,19 +91,19 @@ export default function ReviewsSection({ reviews, onDelete, onOpenMerchant }) {
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <Stars value={Number(r.rating)} />
-                    <p className="mt-1 text-sm font-bold text-slate-900">{r.customer_name || 'Client'}
-                      {r.verified && <span className="ml-1.5 inline-flex items-center gap-0.5 rounded-full bg-emerald-50 px-1.5 py-0.5 align-middle text-[10px] font-bold text-emerald-700"><BadgeCheck className="h-3 w-3" /> Achat vérifié</span>}
+                    <p className="mt-1 text-sm font-bold text-white">{r.customer_name || 'Client'}
+                      {r.verified && <span className="ml-1.5 inline-flex items-center gap-0.5 rounded-full bg-emerald-400/10 px-1.5 py-0.5 align-middle text-[10px] font-bold text-emerald-300"><BadgeCheck className="h-3 w-3" /> Achat vérifié</span>}
                     </p>
                   </div>
-                  <span className="shrink-0 text-xs text-slate-400">{dateFr(r.created_at)}</span>
+                  <span className="shrink-0 text-xs text-white/45">{dateFr(r.created_at)}</span>
                 </div>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-700">{r.comment || <span className="italic text-slate-400">Sans commentaire</span>}</p>
-                <div className="mt-3 flex items-center justify-between gap-3 border-t border-slate-100 pt-3">
-                  <button onClick={() => r.merchant_id && onOpenMerchant(r.merchant_id)} className="min-w-0 text-left text-xs text-slate-500 hover:text-slate-800">
-                    <span className="block truncate font-semibold text-slate-700">{r.product_name || 'Produit supprimé'}</span>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-white/85">{r.comment || <span className="italic text-white/45">Sans commentaire</span>}</p>
+                <div className="mt-3 flex items-center justify-between gap-3 border-t border-white/[0.06] pt-3">
+                  <button onClick={() => r.merchant_id && onOpenMerchant(r.merchant_id)} className="min-w-0 text-left text-xs text-white/55 hover:text-white">
+                    <span className="block truncate font-semibold text-white/85">{r.product_name || 'Produit supprimé'}</span>
                     <span className="block truncate">{r.shop_name || '—'}</span>
                   </button>
-                  <button onClick={() => remove(r)} disabled={busy === r.id} className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-red-200 bg-white px-3 py-1.5 text-xs font-bold text-red-600 hover:bg-red-50 disabled:opacity-50">
+                  <button onClick={() => remove(r)} disabled={busy === r.id} className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-red-400/30 bg-white/[0.05] px-3 py-1.5 text-xs font-bold text-red-300 hover:bg-red-400/15 disabled:opacity-50">
                     {busy === r.id ? <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />} Supprimer
                   </button>
                 </div>
@@ -113,7 +114,7 @@ export default function ReviewsSection({ reviews, onDelete, onOpenMerchant }) {
       )}
       {rows.length > shown && (
         <div className="text-center">
-          <button onClick={() => setShown((s) => s + 40)} className="rounded-full border border-slate-200 bg-white px-5 py-2 text-sm font-bold text-slate-700">Afficher plus d'avis ({rows.length - shown})</button>
+          <button onClick={() => setShown((s) => s + 40)} className="rounded-full border border-white/10 bg-white/[0.05] px-5 py-2 text-sm font-bold text-white/85">Afficher plus d'avis ({rows.length - shown})</button>
         </div>
       )}
     </>

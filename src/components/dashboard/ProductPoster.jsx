@@ -227,29 +227,29 @@ export default function ProductPoster({ product, merchant, shopUrl, onClose }) {
       <div className="mb-4 grid grid-cols-2 gap-2" role="radiogroup" aria-label="Format">
         {Object.entries(FORMATS).map(([id, f]) => (
           <button key={id} type="button" role="radio" aria-checked={format === id} onClick={() => setFormat(id)}
-            className={`inline-flex min-h-10 items-center justify-center gap-2 rounded-full text-sm font-semibold transition-colors ${format === id ? 'bg-ink text-white' : 'bg-[#f1efe8] text-stone-600 hover:text-ink'}`}>
+            className={`inline-flex min-h-10 items-center justify-center gap-2 rounded-full text-sm font-semibold transition-colors ${format === id ? 'bg-[#6a58e8] text-white' : 'bg-white/[0.06] text-white/65 hover:text-white'}`}>
             <f.icon className="h-4 w-4" /> {f.label}
           </button>
         ))}
       </div>
-      <div className="relative mx-auto overflow-hidden rounded-2xl bg-[#f1efe8]" style={{ maxWidth: format === 'story' ? 300 : 420 }}>
+      <div className="relative mx-auto overflow-hidden rounded-2xl bg-white/[0.06]" style={{ maxWidth: format === 'story' ? 300 : 420 }}>
         <canvas ref={canvasRef} className="block h-auto w-full" aria-label={`Affiche : ${product?.name || ''}`} role="img" />
-        {state === 'loading' && <div className="absolute inset-0 flex items-center justify-center"><LoaderCircle className="h-7 w-7 animate-spin text-brand-600" /></div>}
+        {state === 'loading' && <div className="absolute inset-0 flex items-center justify-center"><LoaderCircle className="h-7 w-7 animate-spin text-[#b3a8ff]" /></div>}
       </div>
       {state === 'error' && (
-        <p role="alert" className="mt-3 flex items-start gap-2 rounded-xl bg-amber-50 px-3 py-2.5 text-sm text-amber-800">
+        <p role="alert" className="mt-3 flex items-start gap-2 rounded-xl bg-amber-400/10 px-3 py-2.5 text-sm text-amber-200">
           <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" /> La photo du produit n’a pas pu être chargée : l’affiche est créée sans photo.
         </p>
       )}
       <div className="mt-4 grid grid-cols-2 gap-2">
-        <button type="button" onClick={download} disabled={state === 'loading'} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#dcd8cd] bg-white text-sm font-bold text-slate-800 disabled:opacity-50">
+        <button type="button" onClick={download} disabled={state === 'loading'} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.05] text-sm font-bold text-white disabled:opacity-50">
           <Download className="h-4 w-4" /> Télécharger
         </button>
         <button type="button" onClick={share} disabled={state === 'loading'} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#25D366] text-sm font-bold text-white disabled:opacity-50">
           <Share2 className="h-4 w-4" /> Partager
         </button>
       </div>
-      <p className="mt-3 text-center text-xs text-stone-500">Sur téléphone, « Partager » ouvre WhatsApp avec l’affiche et le lien de votre vitrine.</p>
+      <p className="mt-3 text-center text-xs text-white/55">Sur téléphone, « Partager » ouvre WhatsApp avec l’affiche et le lien de votre vitrine.</p>
     </Modal>
   );
 }

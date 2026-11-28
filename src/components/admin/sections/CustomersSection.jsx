@@ -71,23 +71,23 @@ export default function CustomersSection({ customers, onOpenCustomer }) {
         onRowClick={(c) => onOpenCustomer(c.customer_key)}
         empty="Aucun client ne correspond."
         columns={[
-          { key: 'name', label: 'Client', render: (c) => <><p className="max-w-[200px] truncate font-bold text-slate-900">{c.customer_name}</p><p className="text-xs text-slate-500">{formatPhone(c.customer_phone)}</p></> },
-          { key: 'orders', label: 'Commandes', align: 'right', render: (c) => <><p className="font-bold">{c.orders_count}</p><p className="text-xs text-slate-500">{c.delivered_count} livrée{c.delivered_count > 1 ? 's' : ''}{c.cancelled_count ? ` · ${c.cancelled_count} annulée${c.cancelled_count > 1 ? 's' : ''}` : ''}</p></> },
+          { key: 'name', label: 'Client', render: (c) => <><p className="max-w-[200px] truncate font-bold text-white">{c.customer_name}</p><p className="text-xs text-white/55">{formatPhone(c.customer_phone)}</p></> },
+          { key: 'orders', label: 'Commandes', align: 'right', render: (c) => <><p className="font-bold">{c.orders_count}</p><p className="text-xs text-white/55">{c.delivered_count} livrée{c.delivered_count > 1 ? 's' : ''}{c.cancelled_count ? ` · ${c.cancelled_count} annulée${c.cancelled_count > 1 ? 's' : ''}` : ''}</p></> },
           { key: 'spent', label: 'Dépensé', align: 'right', render: (c) => <p className="font-bold">{fmt(c.total_spent_fcfa)} F</p> },
-          { key: 'shops', label: 'Boutiques', render: (c) => <p className="max-w-[220px] truncate text-xs text-slate-600"><span className="font-bold text-slate-800">{c.shops_count}</span> · {(c.shops || []).join(', ')}</p> },
-          { key: 'zone', label: 'Quartier', render: (c) => <p className="max-w-[160px] truncate text-xs text-slate-600">{(c.zones || [])[0] || '—'}</p> },
-          { key: 'last', label: 'Dernière commande', render: (c) => <span className="text-xs text-slate-600">{dateFr(c.last_order_at)}</span> },
+          { key: 'shops', label: 'Boutiques', render: (c) => <p className="max-w-[220px] truncate text-xs text-white/70"><span className="font-bold text-white">{c.shops_count}</span> · {(c.shops || []).join(', ')}</p> },
+          { key: 'zone', label: 'Quartier', render: (c) => <p className="max-w-[160px] truncate text-xs text-white/70">{(c.zones || [])[0] || '—'}</p> },
+          { key: 'last', label: 'Dernière commande', render: (c) => <span className="text-xs text-white/70">{dateFr(c.last_order_at)}</span> },
         ]}
         mobileRow={(c) => (
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="truncate font-bold text-slate-900">{c.customer_name}</p>
-              <p className="text-xs text-slate-500">{formatPhone(c.customer_phone)}</p>
-              <p className="mt-1 truncate text-xs text-slate-400">{(c.shops || []).join(', ')}</p>
+              <p className="truncate font-bold text-white">{c.customer_name}</p>
+              <p className="text-xs text-white/55">{formatPhone(c.customer_phone)}</p>
+              <p className="mt-1 truncate text-xs text-white/45">{(c.shops || []).join(', ')}</p>
             </div>
             <div className="shrink-0 text-right">
               <p className="font-figures font-bold">{fmt(c.total_spent_fcfa)} F</p>
-              <p className="text-xs text-slate-500">{c.orders_count} commande{c.orders_count > 1 ? 's' : ''}</p>
+              <p className="text-xs text-white/55">{c.orders_count} commande{c.orders_count > 1 ? 's' : ''}</p>
             </div>
           </div>
         )}
@@ -125,7 +125,7 @@ export function CustomerDrawer({ customer, orders, onClose, onOpenOrder }) {
       )}
       footer={customer && (
         <div className="grid grid-cols-2 gap-2">
-          <a href={`tel:${customer.customer_phone}`} className="flex items-center justify-center gap-2 rounded-full bg-slate-100 py-3 text-sm font-bold text-slate-700"><Phone className="h-4 w-4" /> Appeler</a>
+          <a href={`tel:${customer.customer_phone}`} className="flex items-center justify-center gap-2 rounded-full bg-white/[0.07] py-3 text-sm font-bold text-white/85"><Phone className="h-4 w-4" /> Appeler</a>
           {wa && <a href={`https://wa.me/${wa}`} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] py-3 text-sm font-bold text-white"><MessageCircle className="h-4 w-4" /> WhatsApp</a>}
         </div>
       )}
@@ -134,21 +134,21 @@ export function CustomerDrawer({ customer, orders, onClose, onOpenOrder }) {
         <>
           <Panel title="Boutiques et quartiers" icon={Store}>
             <div className="flex flex-wrap gap-1.5">
-              {(customer.shops || []).map((sh) => <span key={sh} className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">{sh}</span>)}
+              {(customer.shops || []).map((sh) => <span key={sh} className="rounded-lg bg-white/[0.07] px-2.5 py-1 text-xs font-semibold text-white/85">{sh}</span>)}
             </div>
-            <p className="mt-3 flex items-start gap-1.5 text-xs text-slate-500"><MapPin className="mt-px h-3.5 w-3.5 shrink-0" /> {(customer.zones || []).join(' · ') || '—'}</p>
+            <p className="mt-3 flex items-start gap-1.5 text-xs text-white/55"><MapPin className="mt-px h-3.5 w-3.5 shrink-0" /> {(customer.zones || []).join(' · ') || '—'}</p>
           </Panel>
           <Panel title={`Commandes (${history.length})`} icon={ShoppingBag}>
             {history.length === 0 ? (
-              <p className="py-4 text-center text-sm text-slate-500">Les commandes de plus de 12 mois ne sont pas affichées ici.</p>
+              <p className="py-4 text-center text-sm text-white/55">Les commandes de plus de 12 mois ne sont pas affichées ici.</p>
             ) : (
-              <ul className="divide-y divide-slate-100">
+              <ul className="divide-y divide-white/[0.06]">
                 {history.map((o) => (
                   <li key={o.id}>
-                    <button onClick={() => onOpenOrder(o.id)} className="flex w-full items-center justify-between gap-3 py-2.5 text-left hover:bg-slate-50">
+                    <button onClick={() => onOpenOrder(o.id)} className="flex w-full items-center justify-between gap-3 py-2.5 text-left hover:bg-white/[0.05]">
                       <span className="min-w-0">
                         <span className="block truncate text-sm font-semibold">{o.shop_name} · <span className="font-mono text-xs">#{shortRef(o.id)}</span></span>
-                        <span className="block text-xs text-slate-500">{dateFr(o.created_at)}</span>
+                        <span className="block text-xs text-white/55">{dateFr(o.created_at)}</span>
                       </span>
                       <span className="flex shrink-0 flex-col items-end gap-1"><span className="font-figures text-sm font-bold">{fmt(o.total_amount_fcfa)} F</span><StatusChip status={o.status} /></span>
                     </button>

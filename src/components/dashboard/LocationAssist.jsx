@@ -86,14 +86,14 @@ export default function LocationAssist({ issue, locating, onRetry, onSave, proac
   return (
     <div className="w-full space-y-3 text-left">
       {blocked && (
-        <div role="alert" className="rounded-2xl bg-amber-50 p-4 ring-1 ring-inset ring-amber-600/20">
-          <p className="flex items-center gap-2 text-sm font-bold text-amber-900">
+        <div role="alert" className="rounded-2xl bg-amber-400/10 p-4 ring-1 ring-inset ring-amber-600/20">
+          <p className="flex items-center gap-2 text-sm font-bold text-amber-100">
             <LockKey className="h-4 w-4 shrink-0" /> La localisation est bloquée sur cet appareil
           </p>
-          <ol className="mt-3 space-y-2 text-sm leading-relaxed text-amber-950/80">
+          <ol className="mt-3 space-y-2 text-sm leading-relaxed text-amber-100/80">
             {STEPS[kind].map((step, i) => (
               <li key={i} className="flex gap-2.5">
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-200/70 text-[11px] font-bold text-amber-900">{i + 1}</span>
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-400/20 text-[11px] font-bold text-amber-100">{i + 1}</span>
                 <span>{step}</span>
               </li>
             ))}
@@ -104,11 +104,11 @@ export default function LocationAssist({ issue, locating, onRetry, onSave, proac
             </p>
           )}
           <div className="mt-4 flex flex-wrap gap-2">
-            <button type="button" onClick={onRetry} disabled={locating} className="inline-flex items-center gap-2 rounded-xl bg-amber-900 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-amber-950 disabled:opacity-60">
+            <button type="button" onClick={onRetry} disabled={locating} className="inline-flex items-center gap-2 rounded-xl bg-amber-400/20 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-amber-950 disabled:opacity-60">
               {locating ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <LocateFixed className="h-4 w-4" />} Réessayer
             </button>
             {!manualOpen && (
-              <button type="button" onClick={() => setManualOpen(true)} className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-amber-900 ring-1 ring-inset ring-amber-600/30 transition-colors hover:bg-amber-100/60">
+              <button type="button" onClick={() => setManualOpen(true)} className="inline-flex items-center gap-2 rounded-xl bg-white/[0.05] px-4 py-2.5 text-sm font-bold text-amber-100 ring-1 ring-inset ring-amber-600/30 transition-colors hover:bg-amber-400/15">
                 <MapPin className="h-4 w-4" /> Saisir la position à la main
               </button>
             )}
@@ -117,15 +117,15 @@ export default function LocationAssist({ issue, locating, onRetry, onSave, proac
       )}
 
       {!blocked && !manualOpen && (
-        <button type="button" onClick={() => setManualOpen(true)} className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 underline-offset-4 transition-colors hover:text-slate-800 hover:underline">
+        <button type="button" onClick={() => setManualOpen(true)} className="inline-flex items-center gap-1.5 text-sm font-semibold text-white/55 underline-offset-4 transition-colors hover:text-white hover:underline">
           <ChevronDown className="h-4 w-4" /> Ou saisir la position à la main
         </button>
       )}
 
       {manualOpen && (
-        <div className="rounded-2xl bg-slate-50 p-4 ring-1 ring-inset ring-slate-200">
-          <label htmlFor="manual-location" className="text-sm font-bold text-slate-900">Saisir la position à la main</label>
-          <p className="mt-1 text-xs leading-relaxed text-slate-500">
+        <div className="rounded-2xl bg-white/[0.04] p-4 ring-1 ring-inset ring-white/10">
+          <label htmlFor="manual-location" className="text-sm font-bold text-white">Saisir la position à la main</label>
+          <p className="mt-1 text-xs leading-relaxed text-white/55">
             Dans Google Maps, faites un appui long (ou un clic droit) sur votre boutique : des chiffres s'affichent, par exemple <span className="font-mono">14.69282, -17.44670</span>. Copiez-les ici. Un lien Google Maps complet fonctionne aussi.
           </p>
           <input
@@ -141,19 +141,19 @@ export default function LocationAssist({ issue, locating, onRetry, onSave, proac
           />
           {text.trim() && (
             parsed ? (
-              <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-emerald-700">
+              <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-emerald-300">
                 <CircleCheck className="h-4 w-4" /> Position reconnue : <span className="font-mono">{parsed.lat}, {parsed.lng}</span>
-                <a href={googleMapsUrl(parsed.lat, parsed.lng)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-slate-600 underline underline-offset-2 hover:text-slate-900">
+                <a href={googleMapsUrl(parsed.lat, parsed.lng)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-white/70 underline underline-offset-2 hover:text-white">
                   Vérifier sur la carte <ExternalLink className="h-3 w-3" />
                 </a>
                 {!inSenegal(parsed) && (
-                  <span className="flex w-full items-center gap-1.5 font-medium text-amber-700">
+                  <span className="flex w-full items-center gap-1.5 font-medium text-amber-200">
                     <TriangleAlert className="h-3.5 w-3.5" /> Cette position est hors du Sénégal : vérifiez l'ordre des chiffres (la latitude d'abord).
                   </span>
                 )}
               </p>
             ) : (
-              <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-amber-700">
+              <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-amber-200">
                 <TriangleAlert className="h-4 w-4 shrink-0" />
                 {isShortMapsLink(text)
                   ? "Ce lien court ne contient pas la position. Ouvrez-le, faites un appui long sur la boutique, puis copiez les chiffres affichés."
@@ -162,10 +162,10 @@ export default function LocationAssist({ issue, locating, onRetry, onSave, proac
             )
           )}
           <div className="mt-4 flex flex-wrap gap-2">
-            <button type="button" onClick={save} disabled={!parsed || saving} className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50">
+            <button type="button" onClick={save} disabled={!parsed || saving} className="inline-flex items-center gap-2 rounded-xl bg-[#6a58e8] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#7a69f0] disabled:cursor-not-allowed disabled:opacity-50">
               {saving ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <MapPin className="h-4 w-4" />} Enregistrer cette position
             </button>
-            <button type="button" onClick={() => { setManualOpen(false); setText(''); }} className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800">
+            <button type="button" onClick={() => { setManualOpen(false); setText(''); }} className="rounded-xl px-4 py-2.5 text-sm font-semibold text-white/55 transition-colors hover:bg-white/10 hover:text-white">
               Annuler
             </button>
           </div>

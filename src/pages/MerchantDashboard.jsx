@@ -23,7 +23,8 @@ import { QRCodeSVG } from 'qrcode.react';
 import { SHOP_CATEGORIES, CATEGORY_FEATURES } from '../utils/categories';
 import { motion, AnimatePresence } from 'framer-motion';
 import Overview from '../components/dashboard/Overview';
-import { PageHeader, HeaderMeter, PrimaryButton, StatPill, EmptyState, Modal, FilePreview, Toggle, SectionCard, LogoutButton, rise, CARD, INPUT, LABEL, EASE } from '../components/dashboard/ui';
+import { PageHeader, HeaderMeter, PrimaryButton, StatPill, EmptyState, Modal, FilePreview, Toggle, SectionCard, LogoutButton, rise, INPUT, LABEL, EASE } from '../components/dashboard/ui';
+import { NIGHT_CARD as CARD } from '../components/night/theme';
 import { ORDER_STATUSES, statusMeta, timeAgo, dayLabel } from '../components/dashboard/status';
 import { fmt } from '../components/dashboard/analytics';
 import { TagsInput } from '../components/dashboard/TagsInput';
@@ -1056,20 +1057,20 @@ Merci de votre confiance ! 🙏`;
   };
 
   if (!merchant) return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#f7f6f2]">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[#07061a]">
       <div className="mb-4 h-10 w-10 animate-spin rounded-full border-[3px] border-brand-600/20 border-t-brand-600"></div>
-      <p className="font-medium text-stone-500">Chargement du tableau de bord…</p>
+      <p className="font-medium text-white/55">Chargement du tableau de bord…</p>
     </div>
   );
 
   const shopInitial = merchant.shop_name?.charAt(0).toUpperCase() || 'M';
   const shopAvatar = (size) => (merchant.logo_url ? (
-    <img src={merchant.logo_url} alt="" className={`${size} shrink-0 rounded-full bg-white object-contain p-0.5 ring-1 ring-[#e8e5dc]`} />
+    <img src={merchant.logo_url} alt="" className={`${size} shrink-0 rounded-full bg-white object-contain p-0.5 ring-1 ring-white/10`} />
   ) : (
-    <span className={`${size} flex shrink-0 items-center justify-center rounded-full bg-brand-100 font-bold text-brand-900`}>{shopInitial}</span>
+    <span className={`${size} flex shrink-0 items-center justify-center rounded-full bg-[#8a7cf1]/20 font-bold text-[#d9d3ff]`}>{shopInitial}</span>
   ));
   const planChip = (
-    <span className={`mt-0.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${planId === 'debutant' ? 'bg-stone-100 text-stone-600' : 'bg-amber-100 text-amber-800'}`}>
+    <span className={`mt-0.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${planId === 'debutant' ? 'bg-white/[0.07] text-white/65' : 'bg-amber-400/15 text-amber-200'}`}>
       {planId !== 'debutant' && <Crown className="h-3 w-3" />} Forfait {PLAN_LABELS[planId] || planId}
     </span>
   );
@@ -1115,7 +1116,7 @@ Merci de votre confiance ! 🙏`;
           rel="noreferrer"
           title="Voir ma vitrine"
           aria-label="Voir ma vitrine"
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-white/80 ring-1 ring-white/15 transition-colors hover:bg-white hover:text-ink"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-white/80 ring-1 ring-white/15 transition-colors hover:bg-white/[0.09] hover:text-white"
         >
           <ArrowUpRight className="h-4 w-4" />
         </a>
@@ -1189,7 +1190,7 @@ Merci de votre confiance ! 🙏`;
   );
 
   return (
-    <div className="min-h-screen bg-[#f7f6f2] font-sans selection:bg-brand-200">
+    <div className="min-h-screen bg-[#07061a] font-sans text-white selection:bg-[#6a58e8]/40">
       {/* Message de confirmation (au-dessus de la barre d'onglets sur téléphone) */}
       <div className="pointer-events-none fixed inset-x-0 bottom-24 z-[100] flex justify-center px-4 md:inset-x-auto md:bottom-6 md:right-6">
         <AnimatePresence>
@@ -1198,7 +1199,7 @@ Merci de votre confiance ! 🙏`;
               initial={{ opacity: 0, y: 30, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 30, scale: 0.95 }}
-              className="pointer-events-auto flex items-center gap-3 rounded-2xl bg-ink px-5 py-3.5 text-sm font-semibold text-white shadow-2xl"
+              className="pointer-events-auto flex items-center gap-3 rounded-2xl bg-[#6a58e8] px-5 py-3.5 text-sm font-semibold text-white shadow-2xl"
               role="status"
             >
               <span className="h-2 w-2 animate-pulse rounded-full bg-brand-400" />
@@ -1272,18 +1273,18 @@ Merci de votre confiance ! 🙏`;
               animate={{ y: 0 }}
               exit={{ y: '100%' }}
               transition={{ type: 'spring', stiffness: 340, damping: 34 }}
-              className="fixed inset-x-0 bottom-0 z-50 max-h-[88vh] overflow-y-auto rounded-t-[1.75rem] bg-[#f7f6f2] px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-3 md:hidden"
+              className="fixed inset-x-0 bottom-0 z-50 max-h-[88vh] overflow-y-auto rounded-t-[1.75rem] bg-[#100e2a] px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-3 ring-1 ring-white/10 md:hidden"
             >
               <div className="mb-4 flex items-center justify-between">
-                <span className="mx-auto block h-1 w-10 rounded-full bg-stone-300" />
+                <span className="mx-auto block h-1 w-10 rounded-full bg-white/20" />
               </div>
-              <div className="flex items-center gap-3 rounded-2xl bg-white p-3 ring-1 ring-[#e8e5dc]">
+              <div className="flex items-center gap-3 rounded-2xl bg-white/[0.05] p-3 ring-1 ring-white/10">
                 {shopAvatar('h-11 w-11 text-lg')}
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-bold text-ink">{merchant.shop_name}</p>
+                  <p className="truncate font-bold text-white">{merchant.shop_name}</p>
                   {planChip}
                 </div>
-                <a href={getShopUrl()} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-full bg-[#f6f4ee] px-3 py-2 text-xs font-bold text-slate-700">
+                <a href={getShopUrl()} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-full bg-white/[0.05] px-3 py-2 text-xs font-bold text-white/85">
                   Vitrine <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
@@ -1301,27 +1302,27 @@ Merci de votre confiance ! 🙏`;
                     key={t.label}
                     type="button"
                     onClick={t.onClick}
-                    className={`flex flex-col items-center gap-2 rounded-2xl px-2 py-4 text-xs font-semibold ring-1 transition-colors ${t.active ? 'bg-brand-50 text-brand-900 ring-brand-200' : 'bg-white text-slate-700 ring-[#e8e5dc]'}`}
+                    className={`flex flex-col items-center gap-2 rounded-2xl px-2 py-4 text-xs font-semibold ring-1 transition-colors ${t.active ? 'bg-[#8a7cf1]/15 text-[#d9d3ff] ring-[#8a7cf1]/35' : 'bg-white/[0.05] text-white/85 ring-white/10'}`}
                   >
-                    <t.icon className={`h-5 w-5 ${t.active ? 'text-brand-700' : 'text-ink'}`} />
+                    <t.icon className={`h-5 w-5 ${t.active ? 'text-[#b3a8ff]' : 'text-white'}`} />
                     {t.label}
                   </button>
                 ))}
               </div>
 
               {planId === 'debutant' && (
-                <button onClick={() => openTab('billing')} className="mt-3 flex w-full items-center gap-3 rounded-2xl bg-amber-50 p-4 text-left ring-1 ring-amber-200/70">
-                  <Sparkles className="h-5 w-5 shrink-0 text-amber-700" />
+                <button onClick={() => openTab('billing')} className="mt-3 flex w-full items-center gap-3 rounded-2xl bg-amber-400/10 p-4 text-left ring-1 ring-amber-400/25">
+                  <Sparkles className="h-5 w-5 shrink-0 text-amber-200" />
                   <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-bold text-amber-900">Passez au forfait Pro</span>
+                    <span className="block text-sm font-bold text-amber-100">Passez au forfait Pro</span>
                     <span className="block text-xs text-amber-800/80">Produits illimités et jusqu'à 5 livreurs.</span>
                   </span>
-                  <ArrowUpRight className="h-4 w-4 text-amber-700" />
+                  <ArrowUpRight className="h-4 w-4 text-amber-200" />
                 </button>
               )}
 
-              <InstallAppButton variant="light" className="mt-3" />
-              <LogoutButton onClick={handleLogout} detail={user?.email} className="mt-3 p-2.5" />
+              <InstallAppButton variant="glass" className="mt-3 w-full" />
+              <LogoutButton tone="dark" onClick={handleLogout} detail={user?.email} className="mt-3 p-2.5" />
             </motion.div>
           </>
         )}
@@ -1329,13 +1330,13 @@ Merci de votre confiance ! 🙏`;
 
       <div className={`transition-[padding] duration-300 ease-out ${sidebarOpen && wideScreen ? 'md:pl-[252px]' : ''}`}>
         {/* En-tête */}
-        <header className="sticky top-0 z-30 border-b border-[#e8e5dc]/80 bg-[#f7f6f2]/85 backdrop-blur-xl">
+        <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-[#07061a]/80 backdrop-blur-xl">
           <div className="mx-auto flex max-w-[1240px] items-center gap-3 px-4 py-2.5 md:px-8 md:py-3">
             <span className="md:hidden">{shopAvatar('h-9 w-9 text-sm')}</span>
             <button
               type="button"
               onClick={toggleSidebar}
-              className={`hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors md:flex ${sidebarOpen ? 'border-[#e8e5dc] bg-white text-stone-500 hover:text-ink' : 'border-brand-200 bg-brand-50 text-brand-800 hover:bg-brand-100'}`}
+              className={`hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors md:flex ${sidebarOpen ? 'border-white/10 bg-white/[0.05] text-white/55 hover:text-white' : 'border-[#8a7cf1]/35 bg-[#8a7cf1]/15 text-[#c9c1ff] hover:bg-[#8a7cf1]/25'}`}
               aria-label={sidebarOpen ? 'Masquer le menu' : 'Afficher le menu'}
               aria-expanded={sidebarOpen}
               title={sidebarOpen ? 'Masquer le menu' : 'Afficher le menu'}
@@ -1343,30 +1344,30 @@ Merci de votre confiance ! 🙏`;
               <PanelLeft className="h-[18px] w-[18px]" />
             </button>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[11px] font-bold uppercase tracking-[0.14em] text-stone-400">{merchant.shop_name}</p>
-              <p className="truncate text-sm font-bold text-ink">{currentNav?.label}</p>
+              <p className="truncate text-[11px] font-bold uppercase tracking-[0.14em] text-white/45">{merchant.shop_name}</p>
+              <p className="truncate text-sm font-bold text-white">{currentNav?.label}</p>
             </div>
             <button
               onClick={toggleSound}
-              className={`flex min-h-10 min-w-10 items-center justify-center gap-2 rounded-full border px-2.5 py-2 text-sm font-semibold transition-colors md:px-3.5 ${soundEnabled ? 'border-brand-200 bg-brand-50 text-brand-800' : 'border-[#e8e5dc] bg-white text-stone-600 hover:border-stone-300'}`}
+              className={`flex min-h-10 min-w-10 items-center justify-center gap-2 rounded-full border px-2.5 py-2 text-sm font-semibold transition-colors md:px-3.5 ${soundEnabled ? 'border-[#8a7cf1]/35 bg-[#8a7cf1]/15 text-[#c9c1ff]' : 'border-white/10 bg-white/[0.05] text-white/65 hover:border-white/25'}`}
               title="Son des nouvelles commandes"
               aria-label={soundEnabled ? 'Couper le son des nouvelles commandes' : 'Activer le son des nouvelles commandes'}
             >
               {soundEnabled ? <BellRing className="h-4 w-4" /> : <BellOff className="h-4 w-4" />}
               <span className="hidden lg:inline">{soundEnabled ? 'Son activé' : 'Son coupé'}</span>
             </button>
-            <button onClick={() => openTab('orders', { status: 'PENDING' })} className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#e8e5dc] bg-white text-stone-600 transition-colors hover:border-stone-300" aria-label={`${stats.pending} commande(s) à traiter`}>
+            <button onClick={() => openTab('orders', { status: 'PENDING' })} className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.05] text-white/65 transition-colors hover:border-white/25" aria-label={`${stats.pending} commande(s) à traiter`}>
               <Bell className="h-[18px] w-[18px]" />
               {stats.pending > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-bold text-white ring-2 ring-[#f7f6f2]">
+                <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-bold text-white ring-2 ring-[#0c0a24]">
                   {stats.pending}
                 </span>
               )}
             </button>
-            <div className="hidden items-center gap-3 border-l border-[#e8e5dc] pl-3 md:flex">
+            <div className="hidden items-center gap-3 border-l border-white/10 pl-3 md:flex">
               <div className="text-right">
-                <p className="max-w-[180px] truncate text-sm font-bold text-ink">{merchant.shop_name}</p>
-                <p className="max-w-[180px] truncate text-[11px] text-stone-500">{user?.email}</p>
+                <p className="max-w-[180px] truncate text-sm font-bold text-white">{merchant.shop_name}</p>
+                <p className="max-w-[180px] truncate text-[11px] text-white/55">{user?.email}</p>
               </div>
               {shopAvatar('h-9 w-9 text-sm')}
             </div>
@@ -1437,24 +1438,24 @@ Merci de votre confiance ! 🙏`;
                         role="tab"
                         aria-selected={active}
                         onClick={() => setVisibilityFilter(t.id)}
-                        className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${active ? 'bg-ink text-white' : 'border border-[#e8e5dc] bg-white text-stone-600 hover:border-stone-300'}`}
+                        className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${active ? 'bg-[#6a58e8] text-white' : 'border border-white/10 bg-white/[0.05] text-white/65 hover:border-white/25'}`}
                       >
                         {t.dot && <span className={`h-2 w-2 rounded-full ${t.dot}`} />}
                         {t.label}
-                        <span className={`font-figures text-xs ${active ? 'text-white/70' : 'text-stone-400'}`}>{t.count}</span>
+                        <span className={`font-figures text-xs ${active ? 'text-white/70' : 'text-white/45'}`}>{t.count}</span>
                       </button>
                     );
                   })}
                 </div>
                 {draftProducts.length > 0 && visibilityFilter !== 'draft' && (
-                  <div className="flex flex-col gap-3 rounded-2xl border border-[#e8e5dc] bg-white p-4 sm:flex-row sm:items-center">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-stone-100 text-stone-600"><Pencil className="h-5 w-5" /></span>
+                  <div className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/[0.05] p-4 sm:flex-row sm:items-center">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.07] text-white/65"><Pencil className="h-5 w-5" /></span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-bold text-ink">{draftProducts.length} brouillon{draftProducts.length > 1 ? 's' : ''} en attente</p>
-                      <p className="text-[13px] text-stone-500">Invisible{draftProducts.length > 1 ? 's' : ''} pour vos clients tant que vous ne les publiez pas.</p>
+                      <p className="text-sm font-bold text-white">{draftProducts.length} brouillon{draftProducts.length > 1 ? 's' : ''} en attente</p>
+                      <p className="text-[13px] text-white/55">Invisible{draftProducts.length > 1 ? 's' : ''} pour vos clients tant que vous ne les publiez pas.</p>
                     </div>
                     <div className="flex flex-wrap gap-2">
-                      <button type="button" onClick={() => setVisibilityFilter('draft')} className="rounded-full border border-[#dcd8cd] bg-white px-4 py-2 text-sm font-bold text-stone-700 hover:border-stone-400">Voir les brouillons</button>
+                      <button type="button" onClick={() => setVisibilityFilter('draft')} className="rounded-full border border-white/15 bg-white/[0.05] px-4 py-2 text-sm font-bold text-white/80 hover:border-white/30">Voir les brouillons</button>
                       {readyDrafts.length > 0 && (
                         <PrimaryButton type="button" onClick={() => publishReadyDrafts(readyDrafts)} className="py-2">
                           <Eye className="h-4 w-4" /> Publier {readyDrafts.length > 1 ? `les ${readyDrafts.length} prêts` : 'le brouillon prêt'}
@@ -1468,7 +1469,7 @@ Merci de votre confiance ! 🙏`;
 
             <motion.div variants={rise} className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
               <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-400" />
+                <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-white/45" />
                 <input
                   type="search"
                   aria-label="Rechercher un produit"
@@ -1478,10 +1479,10 @@ Merci de votre confiance ! 🙏`;
                   className={`${INPUT} pl-12`}
                 />
               </div>
-              <div className="flex items-center gap-2 rounded-xl border border-[#e8e5dc] bg-white px-4 py-3 text-sm">
-                <Coins className="h-4 w-4 text-amber-600" />
-                <span className="text-stone-500">Valeur du stock</span>
-                <span className="font-figures font-semibold text-ink tabular-nums">{fmt(productStats.value)} F</span>
+              <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-4 py-3 text-sm">
+                <Coins className="h-4 w-4 text-amber-300" />
+                <span className="text-white/55">Valeur du stock</span>
+                <span className="font-figures font-semibold text-white tabular-nums">{fmt(productStats.value)} F</span>
               </div>
             </motion.div>
 
@@ -1503,10 +1504,10 @@ Merci de votre confiance ! 🙏`;
                 <AnimatePresence mode="popLayout">
                   {visibleProducts.map((p, i) => {
                     const tone = p.stock <= 0
-                      ? { label: 'Rupture', icon: CircleX, badge: 'bg-red-500/90 text-white', fill: 'bg-red-500', track: 'bg-red-100' }
+                      ? { label: 'Rupture', icon: CircleX, badge: 'bg-red-500/90 text-white', fill: 'bg-red-500', track: 'bg-red-400/15' }
                       : p.stock <= 5
-                        ? { label: `Plus que ${p.stock}`, icon: TriangleAlert, badge: 'bg-amber-400/95 text-slate-900', fill: 'bg-amber-500', track: 'bg-amber-100' }
-                        : { label: `${p.stock} en stock`, icon: CircleCheck, badge: 'bg-white/90 text-emerald-700', fill: 'bg-emerald-500', track: 'bg-emerald-100' };
+                        ? { label: `Plus que ${p.stock}`, icon: TriangleAlert, badge: 'bg-amber-400/95 text-[#1a1033]', fill: 'bg-amber-500', track: 'bg-amber-400/15' }
+                        : { label: `${p.stock} en stock`, icon: CircleCheck, badge: 'bg-[#0c0a24]/75 ring-1 ring-white/15 backdrop-blur text-emerald-300', fill: 'bg-emerald-500', track: 'bg-emerald-400/15' };
                     const ToneIcon = tone.icon;
                     return (
                       <motion.article
@@ -1515,34 +1516,34 @@ Merci de votre confiance ! 🙏`;
                         initial={{ opacity: 0, y: 24, scale: 0.95 }}
                         animate={{ opacity: 1, y: 0, scale: 1, transition: { delay: Math.min(i, 12) * 0.04, duration: 0.5, ease: EASE } }}
                         exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
-                        className={`${CARD} group flex flex-col overflow-hidden transition-colors hover:border-stone-300`}
+                        className={`${CARD} group flex flex-col transition-shadow hover:ring-white/20`}
                       >
-                        <div className="relative aspect-square overflow-hidden bg-[#f1efe8] sm:aspect-[4/3]">
+                        <div className="relative aspect-square overflow-hidden bg-white/[0.06] sm:aspect-[4/3]">
                           {p.image_url ? (
                             <img src={thumbUrl(p.image_url)} onError={fallbackToFull(p.image_url)} alt={p.name} loading="lazy" decoding="async" className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${productState(p) === 'live' ? '' : 'opacity-60 saturate-50'}`} />
                           ) : (
                             <div className="flex h-full items-center justify-center">
-                              <ImageOff className="h-10 w-10 text-stone-300" />
+                              <ImageOff className="h-10 w-10 text-white/25" />
                             </div>
                           )}
                                                     <span className={`absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold shadow-sm backdrop-blur sm:bottom-auto sm:left-3 sm:top-3 sm:px-2.5 sm:py-1 sm:text-xs ${tone.badge}`}>
                             <ToneIcon className="h-3.5 w-3.5" /> {tone.label}
                           </span>
                           <div className="absolute right-2 top-2 flex gap-1.5 sm:right-3 sm:top-3 sm:gap-2">
-                            <button onClick={() => setPosterProduct(p)} className="flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-slate-700 shadow-md transition-colors hover:text-brand-600" aria-label={`Créer une affiche pour ${p.name}`} title="Créer une affiche">
+                            <button onClick={() => setPosterProduct(p)} className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0c0a24]/75 ring-1 ring-white/15 backdrop-blur text-white/85 shadow-md transition-colors hover:text-[#c9c1ff]" aria-label={`Créer une affiche pour ${p.name}`} title="Créer une affiche">
                               <Megaphone className="h-4 w-4" />
                             </button>
-                            <button onClick={() => openEditProduct(p)} className="flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-slate-700 shadow-md transition-colors hover:text-brand-600" aria-label={`Modifier ${p.name}`}>
+                            <button onClick={() => openEditProduct(p)} className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0c0a24]/75 ring-1 ring-white/15 backdrop-blur text-white/85 shadow-md transition-colors hover:text-[#c9c1ff]" aria-label={`Modifier ${p.name}`}>
                               <Pencil className="h-4 w-4" />
                             </button>
-                            <button onClick={() => deleteProduct(p.id)} className="flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-slate-700 shadow-md transition-colors hover:text-red-500" aria-label={`Supprimer ${p.name}`}>
+                            <button onClick={() => deleteProduct(p.id)} className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0c0a24]/75 ring-1 ring-white/15 backdrop-blur text-white/85 shadow-md transition-colors hover:text-red-300" aria-label={`Supprimer ${p.name}`}>
                               <Trash2 className="h-4 w-4" />
                             </button>
                           </div>
                         </div>
                         <div className="flex flex-1 flex-col p-3 sm:p-5">
                           <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-                            <span className="inline-flex min-w-0 max-w-full items-center gap-1 truncate text-[11px] font-semibold uppercase tracking-[0.1em] text-stone-400 sm:text-xs">
+                            <span className="inline-flex min-w-0 max-w-full items-center gap-1 truncate text-[11px] font-semibold uppercase tracking-[0.1em] text-white/45 sm:text-xs">
                               <Tag className="h-3 w-3 shrink-0" /> <span className="truncate">{p.category || 'Sans catégorie'}</span>
                             </span>
                             {draftsSupported && (
@@ -1551,44 +1552,44 @@ Merci de votre confiance ! 🙏`;
                               </button>
                             )}
                           </div>
-                          <h3 className="line-clamp-2 text-[15px] font-bold leading-snug text-ink sm:line-clamp-1 sm:text-lg">{p.name}</h3>
-                          {p.description && <p className="mt-1 hidden text-sm text-stone-500 sm:line-clamp-2">{p.description}</p>}
+                          <h3 className="line-clamp-2 text-[15px] font-bold leading-snug text-white sm:line-clamp-1 sm:text-lg">{p.name}</h3>
+                          {p.description && <p className="mt-1 hidden text-sm text-white/55 sm:line-clamp-2">{p.description}</p>}
                           <div className="mt-auto pt-3 sm:pt-4">
-                            <p className="font-figures text-lg font-semibold tracking-tight text-ink tabular-nums sm:text-2xl">
-                              {fmt(p.price_fcfa)} <span className="text-xs font-medium text-stone-400 sm:text-sm">FCFA</span>
+                            <p className="font-figures text-lg font-semibold tracking-tight text-white tabular-nums sm:text-2xl">
+                              {fmt(p.price_fcfa)} <span className="text-xs font-medium text-white/45 sm:text-sm">FCFA</span>
                             </p>
                             {draftsSupported && productState(p) !== 'live' && (
                               <motion.button
                                 type="button"
                                 whileTap={{ scale: 0.97 }}
                                 onClick={() => setPublishTarget(p)}
-                                className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full bg-ink px-3 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-800"
+                                className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full bg-[#6a58e8] px-3 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#7a69f0]"
                               >
                                 <Eye className="h-4 w-4" /> {productState(p) === 'scheduled' ? 'Publier maintenant' : 'Publier'}
                               </motion.button>
                             )}
                             {/* Réassort rapide */}
-                            <div className={`mt-3 flex items-center justify-between gap-1 rounded-full p-1 ring-1 ${p.stock <= 0 ? 'bg-red-50 ring-red-200' : p.stock <= 5 ? 'bg-amber-50 ring-amber-200' : 'bg-[#f6f4ee] ring-[#e8e5dc]'}`}>
+                            <div className={`mt-3 flex items-center justify-between gap-1 rounded-full p-1 ring-1 ${p.stock <= 0 ? 'bg-red-400/10 ring-red-400/25' : p.stock <= 5 ? 'bg-amber-400/10 ring-amber-400/25' : 'bg-white/[0.05] ring-white/10'}`}>
                               <motion.button
                                 type="button"
                                 whileTap={{ scale: 0.88 }}
                                 onClick={() => adjustStock(p, -1)}
                                 disabled={p.stock <= 0}
                                 aria-label={`Retirer une pièce du stock de ${p.name}`}
-                                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-ink ring-1 ring-[#e8e5dc] transition-colors hover:ring-stone-400 disabled:cursor-not-allowed disabled:opacity-40"
+                                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/[0.05] text-white ring-1 ring-white/10 transition-colors hover:ring-white/30 disabled:cursor-not-allowed disabled:opacity-40"
                               >
                                 <Minus className="h-4 w-4" />
                               </motion.button>
                               <span className="min-w-0 text-center leading-tight" aria-live="polite">
-                                <span className="block font-figures text-base font-semibold text-ink tabular-nums"><RollingNumber value={p.stock} format={(n) => String(n)} /></span>
-                                <span className="hidden text-[11px] font-semibold uppercase tracking-wide text-stone-500 min-[360px]:block">en stock</span>
+                                <span className="block font-figures text-base font-semibold text-white tabular-nums"><RollingNumber value={p.stock} format={(n) => String(n)} /></span>
+                                <span className="hidden text-[11px] font-semibold uppercase tracking-wide text-white/55 min-[360px]:block">en stock</span>
                               </span>
                               <motion.button
                                 type="button"
                                 whileTap={{ scale: 0.88 }}
                                 onClick={() => adjustStock(p, 1)}
                                 aria-label={`Ajouter une pièce au stock de ${p.name}`}
-                                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-white transition-colors hover:bg-brand-800"
+                                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#6a58e8] text-white transition-colors hover:bg-[#7a69f0]"
                               >
                                 <Plus className="h-4 w-4" />
                               </motion.button>
@@ -1617,19 +1618,19 @@ Merci de votre confiance ! 🙏`;
                     key={s.id}
                     onClick={() => setStatusFilter(s.id)}
                     aria-pressed={active}
-                    className={`relative flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${active ? 'text-white' : 'bg-white text-stone-600 ring-1 ring-[#e8e5dc] hover:text-ink hover:ring-stone-300'}`}
+                    className={`relative flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${active ? 'text-[#1a1033]' : 'bg-white/[0.05] text-white/65 ring-1 ring-white/10 hover:text-white hover:ring-white/25'}`}
                   >
-                    {active && <motion.span layoutId="order-filter" className="absolute inset-0 rounded-full bg-[#0c0a24] shadow-[0_10px_24px_-12px_rgba(12,10,36,0.8)]" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
+                    {active && <motion.span layoutId="order-filter" className="absolute inset-0 rounded-full bg-gradient-to-r from-[#f9d784] to-[#f3b562] shadow-[0_10px_24px_-12px_rgba(246,199,104,0.75)]" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
                     <Icon className="relative h-4 w-4" />
                     <span className="relative">{s.label}</span>
-                    <span className={`relative rounded-full px-1.5 font-figures text-xs font-semibold tabular-nums ${active ? 'bg-[#f6c768] text-[#1a1033]' : 'text-stone-400'}`}>{count}</span>
+                    <span className={`relative rounded-full px-1.5 font-figures text-xs font-semibold tabular-nums ${active ? 'bg-[#1a1033]/15 text-[#1a1033]' : 'text-white/45'}`}>{count}</span>
                   </button>
                 );
               })}
             </motion.div>
 
             <motion.div variants={rise} className="relative mb-6">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-400" />
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-white/45" />
               <input
                 type="search"
                 placeholder="Client, téléphone ou n° de commande…"
@@ -1656,8 +1657,8 @@ Merci de votre confiance ! 🙏`;
                       exit={{ opacity: 0 }}
                       className="col-span-full mt-3 flex items-baseline justify-between gap-3 first:mt-0"
                     >
-                      <span className="inline-block font-ledger text-xl text-ink first-letter:uppercase md:text-2xl">{group.label}</span>
-                      <span className="text-xs font-semibold text-stone-500">
+                      <span className="inline-block font-ledger text-xl text-white first-letter:uppercase md:text-2xl">{group.label}</span>
+                      <span className="text-xs font-semibold text-white/55">
                         {group.orders.length} commande{group.orders.length > 1 ? 's' : ''} · <span className="font-figures tabular-nums">{fmt(group.orders.reduce((sum, o) => sum + (o.total_amount_fcfa || 0), 0))} F</span>
                       </span>
                     </motion.h2>,
@@ -1684,7 +1685,7 @@ Merci de votre confiance ! 🙏`;
                         initial={{ opacity: 0, y: 16 }}
                         animate={{ opacity: 1, y: 0, transition: { delay: Math.min(i, 10) * 0.035, duration: 0.4, ease: EASE } }}
                         exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.2 } }}
-                        className={`${CARD} flex flex-col p-4 md:p-5 ${order.status === 'PENDING' ? '!border-amber-300 ring-1 ring-amber-200' : ''} ${freshOrderIds.includes(order.id) ? 'fresh-order' : ''}`}
+                        className={`${CARD} flex flex-col p-4 md:p-5 ${order.status === 'PENDING' ? '!ring-amber-400/45' : ''} ${freshOrderIds.includes(order.id) ? 'fresh-order' : ''}`}
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
@@ -1692,13 +1693,13 @@ Merci de votre confiance ! 🙏`;
                               <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-bold ring-1 ${meta.chip}`}>
                                 <StatusIcon className="h-3.5 w-3.5" /> {meta.label}
                               </span>
-                              <span className="text-stone-400">{timeAgo(order.created_at)}</span>
-                              <span className="font-mono text-stone-400">#{order.id.slice(0, 6).toUpperCase()}</span>
+                              <span className="text-white/45">{timeAgo(order.created_at)}</span>
+                              <span className="font-mono text-white/45">#{order.id.slice(0, 6).toUpperCase()}</span>
                             </p>
-                            <h3 className="mt-2 truncate text-lg font-bold text-ink">{order.customer_name}</h3>
+                            <h3 className="mt-2 truncate text-lg font-bold text-white">{order.customer_name}</h3>
                           </div>
-                          <p className="shrink-0 font-figures text-2xl font-semibold leading-none tracking-tight text-ink tabular-nums">
-                            {fmt(order.total_amount_fcfa)}<span className="ml-1 text-xs font-medium text-stone-400">F</span>
+                          <p className="shrink-0 font-figures text-2xl font-semibold leading-none tracking-tight text-white tabular-nums">
+                            {fmt(order.total_amount_fcfa)}<span className="ml-1 text-xs font-medium text-white/45">F</span>
                           </p>
                         </div>
 
@@ -1707,10 +1708,10 @@ Merci de votre confiance ! 🙏`;
                             type="button"
                             onClick={() => setExpandedOrder(open ? null : order.id)}
                             aria-expanded={open}
-                            className="mt-1 flex min-h-10 w-full items-center justify-between gap-3 rounded-lg py-1.5 text-left text-sm text-slate-700"
+                            className="mt-1 flex min-h-10 w-full items-center justify-between gap-3 rounded-lg py-1.5 text-left text-sm text-white/85"
                           >
                             <span className={open ? '' : 'line-clamp-2'}>{order.cart_items.map((it) => `${it.quantity}× ${it.name}`).join(' · ')}</span>
-                            <span className="inline-flex shrink-0 items-center gap-0.5 pt-0.5 text-xs font-bold text-brand-700">
+                            <span className="inline-flex shrink-0 items-center gap-0.5 pt-0.5 text-xs font-bold text-[#b3a8ff]">
                               {open ? 'Masquer' : 'Détails'} <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? 'rotate-180' : ''}`} />
                             </span>
                           </button>
@@ -1724,30 +1725,30 @@ Merci de votre confiance ! 🙏`;
                               transition={{ duration: 0.25, ease: EASE }}
                               className="overflow-hidden"
                             >
-                              <div className="mt-3 rounded-xl bg-[#faf9f6] p-3.5 ring-1 ring-[#efece4]">
+                              <div className="mt-3 rounded-xl bg-white/[0.03] p-3.5 ring-1 ring-white/[0.06]">
                                 <ul className="space-y-1.5 text-sm">
                                   {order.cart_items.map((it, idx) => (
                                     <li key={idx} className="flex justify-between gap-3">
-                                      <span className="min-w-0 text-slate-700">
+                                      <span className="min-w-0 text-white/85">
                                         <span className="font-figures font-semibold tabular-nums">{it.quantity}×</span> {it.name}
-                                        <span className="text-stone-400"> · {fmt(it.price)} F</span>
+                                        <span className="text-white/45"> · {fmt(it.price)} F</span>
                                       </span>
-                                      <span className="shrink-0 font-figures text-slate-800 tabular-nums">{fmt((it.price || 0) * (it.quantity || 0))} F</span>
+                                      <span className="shrink-0 font-figures text-white tabular-nums">{fmt((it.price || 0) * (it.quantity || 0))} F</span>
                                     </li>
                                   ))}
                                 </ul>
-                                <dl className="mt-3 space-y-1 border-t border-dashed border-stone-300 pt-3 text-sm">
-                                  <div className="flex justify-between gap-3"><dt className="text-stone-500">Articles</dt><dd className="font-figures tabular-nums">{fmt(subtotal)} F</dd></div>
-                                  <div className="flex justify-between gap-3"><dt className="min-w-0 truncate text-stone-500">Livraison · {order.delivery_zone}</dt><dd className="shrink-0 font-figures tabular-nums">{fmt(Math.max(0, (order.total_amount_fcfa || 0) - subtotal))} F</dd></div>
-                                  <div className="flex justify-between gap-3 font-bold text-ink"><dt>Total</dt><dd className="font-figures tabular-nums">{fmt(order.total_amount_fcfa)} F</dd></div>
+                                <dl className="mt-3 space-y-1 border-t border-dashed border-white/20 pt-3 text-sm">
+                                  <div className="flex justify-between gap-3"><dt className="text-white/55">Articles</dt><dd className="font-figures tabular-nums">{fmt(subtotal)} F</dd></div>
+                                  <div className="flex justify-between gap-3"><dt className="min-w-0 truncate text-white/55">Livraison · {order.delivery_zone}</dt><dd className="shrink-0 font-figures tabular-nums">{fmt(Math.max(0, (order.total_amount_fcfa || 0) - subtotal))} F</dd></div>
+                                  <div className="flex justify-between gap-3 font-bold text-white"><dt>Total</dt><dd className="font-figures tabular-nums">{fmt(order.total_amount_fcfa)} F</dd></div>
                                   {isDeposit(order) && (
                                     <>
-                                      <div className="flex justify-between gap-3 text-emerald-700"><dt>Acompte payé en ligne</dt><dd className="font-figures tabular-nums">− {fmt(depositAmount(order))} F</dd></div>
-                                      <div className="flex justify-between gap-3 font-bold text-ink"><dt>Reste à encaisser</dt><dd className="font-figures tabular-nums">{fmt(cashToCollect(order))} F</dd></div>
+                                      <div className="flex justify-between gap-3 text-emerald-300"><dt>Acompte payé en ligne</dt><dd className="font-figures tabular-nums">− {fmt(depositAmount(order))} F</dd></div>
+                                      <div className="flex justify-between gap-3 font-bold text-white"><dt>Reste à encaisser</dt><dd className="font-figures tabular-nums">{fmt(cashToCollect(order))} F</dd></div>
                                     </>
                                   )}
                                 </dl>
-                                <p className="mt-2 text-xs text-stone-500">
+                                <p className="mt-2 text-xs text-white/55">
                                   Passée le {new Date(order.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} à {new Date(order.created_at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
                                 </p>
                                 <OrderTimeline orderId={order.id} refreshKey={timelineKey} />
@@ -1757,20 +1758,20 @@ Merci de votre confiance ! 🙏`;
                         </AnimatePresence>
 
                         <div className="mt-3 space-y-2 text-sm">
-                          <a href={`tel:${order.customer_phone}`} className="inline-flex min-h-9 items-center gap-1.5 font-medium text-slate-700 underline decoration-stone-300 underline-offset-4 hover:text-brand-700">
+                          <a href={`tel:${order.customer_phone}`} className="inline-flex min-h-9 items-center gap-1.5 font-medium text-white/85 underline decoration-white/30 underline-offset-4 hover:text-[#c9c1ff]">
                             <Phone className="h-3.5 w-3.5" /> {order.customer_phone}
                           </a>
                           <div className="flex items-start gap-2">
-                            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-stone-400" />
+                            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-white/45" />
                             <span className="min-w-0 flex-1">
-                              <span className="line-clamp-2 text-slate-700">{address || 'Adresse non précisée'}</span>
-                              <span className="block text-xs text-stone-500">{order.delivery_zone}{coords ? ' · position GPS partagée' : ''}</span>
+                              <span className="line-clamp-2 text-white/85">{address || 'Adresse non précisée'}</span>
+                              <span className="block text-xs text-white/55">{order.delivery_zone}{coords ? ' · position GPS partagée' : ''}</span>
                             </span>
                             <a
                               href={orderMapsUrl(order)}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-sky-50 px-3 py-1.5 text-xs font-bold text-sky-800 ring-1 ring-sky-200 transition-colors hover:bg-sky-100"
+                              className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-sky-400/10 px-3 py-1.5 text-xs font-bold text-sky-200 ring-1 ring-sky-400/25 transition-colors hover:bg-sky-400/15"
                             >
                               <Navigation className="h-3 w-3" /> Itinéraire
                             </a>
@@ -1779,33 +1780,33 @@ Merci de votre confiance ! 🙏`;
 
                         <div className="mt-3 flex flex-wrap gap-1.5">
                           {order.delivery_pin && (
-                            <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2 py-0.5 text-xs font-bold text-amber-800 ring-1 ring-amber-200"><ShieldCheck className="h-3 w-3" /> PIN {order.delivery_pin}</span>
+                            <span className="inline-flex items-center gap-1 rounded-md bg-amber-400/10 px-2 py-0.5 text-xs font-bold text-amber-200 ring-1 ring-amber-400/25"><ShieldCheck className="h-3 w-3" /> PIN {order.delivery_pin}</span>
                           )}
                           {order.payment_method === 'ON_DELIVERY' && (
-                            <span className="inline-flex items-center gap-1 rounded-md bg-[#f1efe8] px-2 py-0.5 text-xs font-semibold text-stone-700"><Banknote className="h-3 w-3" /> À la livraison</span>
+                            <span className="inline-flex items-center gap-1 rounded-md bg-white/[0.06] px-2 py-0.5 text-xs font-semibold text-white/80"><Banknote className="h-3 w-3" /> À la livraison</span>
                           )}
                           {order.payment_method === 'MOBILE_MONEY' && (
-                            <span className="inline-flex items-center gap-1 rounded-md bg-sky-50 px-2 py-0.5 text-xs font-semibold text-sky-700"><Smartphone className="h-3 w-3" /> {paymentLabel(order)}</span>
+                            <span className="inline-flex items-center gap-1 rounded-md bg-sky-400/10 px-2 py-0.5 text-xs font-semibold text-sky-300"><Smartphone className="h-3 w-3" /> {paymentLabel(order)}</span>
                           )}
                           {order.payment_method === 'DEPOSIT' && (
-                            <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700"><CreditCard className="h-3 w-3" /> Acompte payé {fmt(depositAmount(order))} F · reste {fmt(cashToCollect(order))} F</span>
+                            <span className="inline-flex items-center gap-1 rounded-md bg-emerald-400/10 px-2 py-0.5 text-xs font-semibold text-emerald-300"><CreditCard className="h-3 w-3" /> Acompte payé {fmt(depositAmount(order))} F · reste {fmt(cashToCollect(order))} F</span>
                           )}
                           {order.payment_method === 'FULL_UPFRONT' && (
-                            <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700"><CircleCheck className="h-3 w-3" /> Intégral payé</span>
+                            <span className="inline-flex items-center gap-1 rounded-md bg-emerald-400/10 px-2 py-0.5 text-xs font-semibold text-emerald-300"><CircleCheck className="h-3 w-3" /> Intégral payé</span>
                           )}
                           {order.driver_name && order.status === 'IN_TRANSIT' && (() => {
                             const courier = team.find((d) => sameDriver(d.full_name, order.driver_name));
                             const wa = whatsappNumber(courier?.phone_number);
                             return (
                               <>
-                                <span className="inline-flex items-center gap-1 rounded-md bg-violet-50 px-2 py-0.5 text-xs font-semibold text-violet-700"><Bike className="h-3 w-3" /> {order.driver_name}</span>
+                                <span className="inline-flex items-center gap-1 rounded-md bg-violet-400/15 px-2 py-0.5 text-xs font-semibold text-violet-200"><Bike className="h-3 w-3" /> {order.driver_name}</span>
                                 {courier?.phone_number && (
-                                  <a href={`tel:${courier.phone_number}`} className="inline-flex items-center gap-1 rounded-md bg-white px-2 py-0.5 text-xs font-bold text-violet-700 ring-1 ring-violet-200 hover:bg-violet-50" aria-label={`Appeler ${order.driver_name}`}>
+                                  <a href={`tel:${courier.phone_number}`} className="inline-flex items-center gap-1 rounded-md bg-white/[0.05] px-2 py-0.5 text-xs font-bold text-violet-200 ring-1 ring-violet-400/25 hover:bg-violet-400/15" aria-label={`Appeler ${order.driver_name}`}>
                                     <Phone className="h-3 w-3" /> Appeler le livreur
                                   </a>
                                 )}
                                 {wa && (
-                                  <a href={`https://wa.me/${wa}?text=${encodeURIComponent(`Bonjour ${order.driver_name}, au sujet de la commande de ${order.customer_name} (n° ${order.id.slice(0, 6).toUpperCase()}) :`)}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-md bg-white px-2 py-0.5 text-xs font-bold text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-50" aria-label={`Écrire à ${order.driver_name} sur WhatsApp`}>
+                                  <a href={`https://wa.me/${wa}?text=${encodeURIComponent(`Bonjour ${order.driver_name}, au sujet de la commande de ${order.customer_name} (n° ${order.id.slice(0, 6).toUpperCase()}) :`)}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-md bg-white/[0.05] px-2 py-0.5 text-xs font-bold text-emerald-300 ring-1 ring-emerald-400/25 hover:bg-emerald-400/10" aria-label={`Écrire à ${order.driver_name} sur WhatsApp`}>
                                     <MessageCircle className="h-3 w-3" /> WhatsApp
                                   </a>
                                 )}
@@ -1815,17 +1816,17 @@ Merci de votre confiance ! 🙏`;
                         </div>
 
                         <div className="mt-auto pt-4">
-                          <div className="flex flex-wrap items-center gap-2 border-t border-[#efece4] pt-4">
+                          <div className="flex flex-wrap items-center gap-2 border-t border-white/[0.06] pt-4">
                             {order.status === 'PENDING' ? (
                               <motion.button
                                 whileTap={{ scale: 0.97 }}
                                 onClick={(e) => acceptOrder(order, e.currentTarget)}
-                                className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-ink px-5 text-sm font-bold text-white transition-colors hover:bg-brand-800"
+                                className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-[#6a58e8] px-5 text-sm font-bold text-white transition-colors hover:bg-[#7a69f0]"
                               >
                                 <Check className="h-4 w-4" /> Accepter la commande
                               </motion.button>
                             ) : (
-                              <p className="min-w-0 flex-1 text-sm text-stone-500">{hint}</p>
+                              <p className="min-w-0 flex-1 text-sm text-white/55">{hint}</p>
                             )}
                             <a
                               href={generateWhatsAppMessage(order)}
@@ -1840,14 +1841,14 @@ Merci de votre confiance ! 🙏`;
                               <select
                                 value={order.status}
                                 onChange={(e) => updateOrderStatus(order.id, e.target.value)}
-                                className="min-h-11 cursor-pointer appearance-none rounded-full bg-white py-2 pl-4 pr-9 text-base font-semibold md:text-sm text-slate-700 ring-1 ring-[#dcd8cd] outline-none transition-shadow hover:ring-stone-400 focus:ring-2 focus:ring-brand-600"
+                                className="min-h-11 cursor-pointer appearance-none rounded-full bg-white/[0.05] py-2 pl-4 pr-9 text-base font-semibold md:text-sm text-white/85 ring-1 ring-white/15 outline-none transition-shadow hover:ring-white/30 focus:ring-2 focus:ring-brand-600"
                                 aria-label="Changer le statut de la commande"
                               >
                                 {ORDER_STATUSES.map((s) => (
                                   <option key={s.id} value={s.id}>{s.label}</option>
                                 ))}
                               </select>
-                              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+                              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/45" />
                             </div>
                           </div>
                         </div>
@@ -1884,43 +1885,43 @@ Merci de votre confiance ! 🙏`;
                       transition={{ delay: Math.min(i, 10) * 0.05, duration: 0.5, ease: EASE }}
                       className="relative mb-4 pl-14"
                     >
-                      <span className="absolute left-2 top-6 flex h-7 w-7 items-center justify-center rounded-full bg-emerald-600 text-white ring-4 ring-[#f7f6f2]">
+                      <span className="absolute left-2 top-6 flex h-7 w-7 items-center justify-center rounded-full bg-emerald-600 text-white ring-4 ring-[#0c0a24]">
                         <Check className="h-4 w-4" strokeWidth={3} />
                       </span>
-                      <div className={`${CARD} p-4 transition-colors hover:border-stone-300 md:p-5`}>
+                      <div className={`${CARD} p-4 transition-shadow hover:ring-white/20 md:p-5`}>
                         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                           <div className="flex items-center gap-3">
-                            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#f1efe8] text-lg font-bold text-ink">
+                            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.06] text-lg font-bold text-white">
                               {order.driver_name ? order.driver_name.charAt(0).toUpperCase() : '?'}
                             </span>
                             <div>
-                              <p className="font-bold text-slate-900">{order.driver_name || 'Livreur inconnu'}</p>
-                              <p className="flex items-center gap-1 text-xs text-slate-500"><Bike className="h-3 w-3" /> Livreur assigné</p>
+                              <p className="font-bold text-white">{order.driver_name || 'Livreur inconnu'}</p>
+                              <p className="flex items-center gap-1 text-xs text-white/55"><Bike className="h-3 w-3" /> Livreur assigné</p>
                             </div>
                           </div>
                           <div className="flex items-center gap-3">
                             <div className="text-right">
-                              <p className="text-sm font-semibold text-slate-700">{when.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' })}</p>
-                              <p className="text-xs text-slate-400">{when.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</p>
+                              <p className="text-sm font-semibold text-white/85">{when.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' })}</p>
+                              <p className="text-xs text-white/45">{when.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</p>
                             </div>
-                            <span className="flex flex-col items-center rounded-xl bg-emerald-50 px-3 py-1.5 ring-1 ring-emerald-200">
-                              <span className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-emerald-700"><ShieldCheck className="h-3 w-3" /> PIN validé</span>
-                              <span className="font-mono text-sm font-extrabold text-emerald-800">{order.delivery_pin || '---'}</span>
+                            <span className="flex flex-col items-center rounded-xl bg-emerald-400/10 px-3 py-1.5 ring-1 ring-emerald-400/25">
+                              <span className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-emerald-300"><ShieldCheck className="h-3 w-3" /> PIN validé</span>
+                              <span className="font-mono text-sm font-extrabold text-emerald-200">{order.delivery_pin || '---'}</span>
                             </span>
                           </div>
                         </div>
-                        <div className="mt-4 flex flex-col gap-4 border-t border-[#efece4] pt-4 lg:flex-row lg:items-end lg:justify-between">
+                        <div className="mt-4 flex flex-col gap-4 border-t border-white/[0.06] pt-4 lg:flex-row lg:items-end lg:justify-between">
                           <div className="flex flex-wrap gap-2">
                             {order.cart_items?.map((item, idx) => (
-                              <span key={idx} className="inline-flex items-center gap-1.5 rounded-lg bg-[#f6f4ee] px-2.5 py-1 text-sm text-slate-700 ring-1 ring-[#e8e5dc]">
-                                <span className="rounded-md bg-white px-1.5 text-xs font-extrabold text-brand-700 shadow-sm">{item.quantity}×</span>
+                              <span key={idx} className="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.05] px-2.5 py-1 text-sm text-white/85 ring-1 ring-white/10">
+                                <span className="rounded-md bg-white/[0.05] px-1.5 text-xs font-extrabold text-[#b3a8ff] shadow-sm">{item.quantity}×</span>
                                 {item.name}
                               </span>
                             ))}
                           </div>
                           <div className="flex shrink-0 items-center gap-3 lg:flex-col lg:items-end lg:gap-1">
-                            <span className="inline-flex items-center gap-1.5 text-sm text-slate-600"><span className="h-1.5 w-1.5 rounded-full bg-brand-400" /> {order.customer_name}</span>
-                            <span className="font-figures text-lg font-semibold text-ink tabular-nums">{fmt(order.total_amount_fcfa)} <span className="font-sans text-xs font-medium text-stone-400">FCFA encaissés</span></span>
+                            <span className="inline-flex items-center gap-1.5 text-sm text-white/70"><span className="h-1.5 w-1.5 rounded-full bg-brand-400" /> {order.customer_name}</span>
+                            <span className="font-figures text-lg font-semibold text-white tabular-nums">{fmt(order.total_amount_fcfa)} <span className="font-sans text-xs font-medium text-white/45">FCFA encaissés</span></span>
                           </div>
                         </div>
                       </div>
@@ -1942,19 +1943,19 @@ Merci de votre confiance ! 🙏`;
             </PageHeader>
 
             {/* Lien de l'application livreur */}
-            <motion.div variants={rise} className="mb-8 rounded-2xl border border-brand-200/80 bg-brand-50/70 p-5 md:p-6">
+            <motion.div variants={rise} className="mb-8 rounded-2xl border border-[#8a7cf1]/30 bg-[#8a7cf1]/10 p-5 md:p-6">
               <div className="flex flex-col gap-4 md:flex-row md:items-center">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-brand-700 ring-1 ring-brand-200"><Smartphone className="h-6 w-6" /></span>
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/[0.05] text-[#b3a8ff] ring-1 ring-[#8a7cf1]/35"><Smartphone className="h-6 w-6" /></span>
                 <div className="min-w-0 flex-1">
-                  <p className="font-bold text-ink">Application livreur</p>
-                  <p className="mt-0.5 text-sm text-stone-600">Envoyez ce lien à vos livreurs : ils se connectent avec leur téléphone et leur numéro de CNI.</p>
-                  <p className="mt-2 truncate font-mono text-xs text-brand-800">{getDriverUrl()}</p>
+                  <p className="font-bold text-white">Application livreur</p>
+                  <p className="mt-0.5 text-sm text-white/65">Envoyez ce lien à vos livreurs : ils se connectent avec leur téléphone et leur numéro de CNI.</p>
+                  <p className="mt-2 truncate font-mono text-xs text-[#c9c1ff]">{getDriverUrl()}</p>
                 </div>
                 <div className="flex gap-2">
-                  <motion.button whileTap={{ scale: 0.95 }} onClick={handleDriverLinkCopy} className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-800 md:flex-none">
+                  <motion.button whileTap={{ scale: 0.95 }} onClick={handleDriverLinkCopy} className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#6a58e8] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#7a69f0] md:flex-none">
                     <Copy className="h-4 w-4" /> Copier le lien
                   </motion.button>
-                  <a href={getDriverUrl()} target="_blank" rel="noreferrer" className="inline-flex items-center rounded-full border border-brand-200 bg-white px-3.5 py-3 text-brand-800 transition-colors hover:border-brand-300" aria-label="Ouvrir l'application livreur">
+                  <a href={getDriverUrl()} target="_blank" rel="noreferrer" className="inline-flex items-center rounded-full border border-[#8a7cf1]/35 bg-white/[0.05] px-3.5 py-3 text-[#c9c1ff] transition-colors hover:border-[#8a7cf1]/50" aria-label="Ouvrir l'application livreur">
                     <ExternalLink className="h-4 w-4" />
                   </a>
                 </div>
@@ -1979,47 +1980,47 @@ Merci de votre confiance ! 🙏`;
                       initial={{ opacity: 0, y: 24, scale: 0.96 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       transition={{ delay: Math.min(i, 9) * 0.06, duration: 0.5, ease: EASE }}
-                      className={`${CARD} group overflow-hidden transition-colors hover:border-stone-300`}
+                      className={`${CARD} group overflow-hidden transition-colors hover:border-white/25`}
                     >
-                      <div className="relative h-20 overflow-hidden bg-[#f1efe8]">
+                      <div className="relative h-20 overflow-hidden bg-white/[0.06]">
                         <div className="absolute inset-0 bg-[radial-gradient(color-mix(in_srgb,_var(--color-ink)_9%,_transparent)_1px,transparent_1px)] [background-size:14px_14px]" />
-                        <button onClick={() => deleteDriver(driver.id)} className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-stone-500 ring-1 ring-[#e8e5dc] transition-colors hover:bg-red-600 hover:text-white" aria-label={`Supprimer ${driver.full_name}`}>
+                        <button onClick={() => deleteDriver(driver.id)} className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#0c0a24]/75 ring-1 ring-white/15 backdrop-blur text-white/55 ring-1 ring-white/10 transition-colors hover:bg-red-600 hover:text-white" aria-label={`Supprimer ${driver.full_name}`}>
                           <Trash2 className="h-4 w-4" />
                         </button>
                       </div>
                       <div className="px-6 pb-6">
                         <div className="-mt-9 mb-3 flex items-end justify-between">
-                          <span className="relative flex h-[72px] w-[72px] items-center justify-center rounded-full bg-white font-ledger text-4xl text-brand-800 shadow-sm ring-4 ring-white">
+                          <span className="relative flex h-[72px] w-[72px] items-center justify-center rounded-full bg-white/[0.05] font-ledger text-4xl text-[#c9c1ff] shadow-sm ring-4 ring-white">
                             {driver.full_name.charAt(0).toUpperCase()}
-                            <span className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-ink text-white ring-2 ring-white">
+                            <span className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-[#6a58e8] text-white ring-2 ring-white">
                               <VehicleIcon className="h-3.5 w-3.5" />
                             </span>
                           </span>
-                          <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700 ring-1 ring-amber-200">{driver.vehicle_type}</span>
+                          <span className="rounded-full bg-amber-400/10 px-2.5 py-1 text-xs font-bold text-amber-200 ring-1 ring-amber-400/25">{driver.vehicle_type}</span>
                         </div>
-                        <h3 className="text-xl font-bold text-ink">{driver.full_name}</h3>
+                        <h3 className="text-xl font-bold text-white">{driver.full_name}</h3>
                         <div className="mt-3 space-y-2 text-sm">
-                          <a href={driver.phone_number ? `tel:${driver.phone_number}` : undefined} className="flex min-h-9 items-center gap-2 text-slate-600 hover:text-brand-700">
-                            <Phone className="h-4 w-4 text-slate-400" /> {driver.phone_number || '---'}
+                          <a href={driver.phone_number ? `tel:${driver.phone_number}` : undefined} className="flex min-h-9 items-center gap-2 text-white/70 hover:text-[#c9c1ff]">
+                            <Phone className="h-4 w-4 text-white/45" /> {driver.phone_number || '---'}
                           </a>
-                          <p className="flex items-center gap-2 text-slate-600">
-                            <IdCard className="h-4 w-4 text-slate-400" /> {driver.cni_number || 'CNI non renseignée'}
+                          <p className="flex items-center gap-2 text-white/70">
+                            <IdCard className="h-4 w-4 text-white/45" /> {driver.cni_number || 'CNI non renseignée'}
                           </p>
                         </div>
                         <div className="mt-5 grid grid-cols-2 gap-2">
-                          <div className="rounded-xl bg-[#f6f4ee] p-3">
-                            <p className="text-xs text-stone-500">Courses aujourd'hui</p>
-                            <p className="font-figures text-lg font-semibold text-ink tabular-nums">{balance.count}</p>
+                          <div className="rounded-xl bg-white/[0.05] p-3">
+                            <p className="text-xs text-white/55">Courses aujourd'hui</p>
+                            <p className="font-figures text-lg font-semibold text-white tabular-nums">{balance.count}</p>
                           </div>
-                          <div className="rounded-xl bg-[#f6f4ee] p-3">
-                            <p className="text-xs text-stone-500">{balance.aReverser < 0 ? 'Vous lui devez' : 'À vous reverser'}</p>
-                            <p className={`font-figures text-lg font-semibold tabular-nums ${balance.aReverser < 0 ? 'text-red-700' : 'text-ink'}`}>{fmt(Math.abs(balance.aReverser))} F</p>
+                          <div className="rounded-xl bg-white/[0.05] p-3">
+                            <p className="text-xs text-white/55">{balance.aReverser < 0 ? 'Vous lui devez' : 'À vous reverser'}</p>
+                            <p className={`font-figures text-lg font-semibold tabular-nums ${balance.aReverser < 0 ? 'text-red-300' : 'text-white'}`}>{fmt(Math.abs(balance.aReverser))} F</p>
                           </div>
                         </div>
                         <motion.button
                           whileTap={{ scale: 0.97 }}
                           onClick={() => setSelectedDriverForStats(driver)}
-                          className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-ink py-3 text-sm font-bold text-white transition-colors hover:bg-brand-800"
+                          className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-[#6a58e8] py-3 text-sm font-bold text-white transition-colors hover:bg-[#7a69f0]"
                         >
                           <TrendingUp className="h-4 w-4" /> Bilan du jour
                         </motion.button>
@@ -2058,7 +2059,7 @@ Merci de votre confiance ! 🙏`;
 
               <SectionCard icon={Palette} gradient="violet" title="Apparence de la vitrine" subtitle="Thème, bannière et couleur principale">
                 <label className={LABEL}>Thème de la vitrine</label>
-                <p className="-mt-1 mb-3 text-xs text-slate-500">Chaque thème a ses couleurs, sa police et une photo de bannière (utilisée si vous n'importez pas la vôtre). « Aperçu » ouvre votre vitrine avec ce thème, sans rien enregistrer.</p>
+                <p className="-mt-1 mb-3 text-xs text-white/55">Chaque thème a ses couleurs, sa police et une photo de bannière (utilisée si vous n'importez pas la vôtre). « Aperçu » ouvre votre vitrine avec ce thème, sans rien enregistrer.</p>
                 <div className="mb-6">
                   <ThemePicker
                     value={settingsForm.layout_style}
@@ -2076,14 +2077,14 @@ Merci de votre confiance ! 🙏`;
                     </button>
                   </div>
                 ) : (
-                  <label className="group relative mb-6 flex h-44 cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/60 transition-colors hover:border-brand-500 hover:bg-brand-50/40">
+                  <label className="group relative mb-6 flex h-44 cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-white/10 bg-white/[0.03] transition-colors hover:border-brand-500 hover:bg-[#8a7cf1]/10">
                     {settingsForm.bannerFile ? (
                       <FilePreview file={settingsForm.bannerFile} className="absolute inset-0 h-full w-full object-cover" />
                     ) : (
                       <>
-                        <motion.span whileHover={{ scale: 1.1, rotate: -6 }}><ImagePlus className="mb-2 h-8 w-8 text-slate-400 transition-colors group-hover:text-brand-600" /></motion.span>
-                        <p className="text-sm font-semibold text-slate-600">Cliquez pour importer une bannière</p>
-                        <p className="text-xs text-slate-400">Format paysage recommandé (ex : 1920 × 1080 px)</p>
+                        <motion.span whileHover={{ scale: 1.1, rotate: -6 }}><ImagePlus className="mb-2 h-8 w-8 text-white/45 transition-colors group-hover:text-[#c9c1ff]" /></motion.span>
+                        <p className="text-sm font-semibold text-white/70">Cliquez pour importer une bannière</p>
+                        <p className="text-xs text-white/45">Format paysage recommandé (ex : 1920 × 1080 px)</p>
                       </>
                     )}
                     <input type="file" accept="image/*" onChange={(e) => setSettingsForm({ ...settingsForm, bannerFile: e.target.files[0] })} className="hidden" />
@@ -2091,7 +2092,7 @@ Merci de votre confiance ! 🙏`;
                 )}
 
                 <label className={LABEL}>Couleur principale</label>
-                <p className="-mt-1 mb-3 text-xs text-slate-500">Proposée par le thème. Vous pouvez la remplacer par la couleur de votre marque.</p>
+                <p className="-mt-1 mb-3 text-xs text-white/55">Proposée par le thème. Vous pouvez la remplacer par la couleur de votre marque.</p>
                 <div className="flex flex-wrap items-center gap-3">
                   {[...new Set([getShopTheme(settingsForm.layout_style).accent, '#059669', '#0ea5e9', '#6366f1', '#db2777', '#f97316', '#ca8a04', '#0f172a'])].map((c) => (
                     <motion.button
@@ -2131,7 +2132,7 @@ Merci de votre confiance ! 🙏`;
               <SectionCard icon={MapPin} gradient="rose" title="Localisation de la boutique" subtitle="Visible par vous et l'équipe SamaBoutik, et sur la carte publique seulement si vous l'activez">
                 {shopLocation ? (
                   <div className="grid gap-5 md:grid-cols-[1.4fr_1fr]">
-                    <div className="overflow-hidden rounded-2xl ring-1 ring-slate-200">
+                    <div className="overflow-hidden rounded-2xl ring-1 ring-white/10">
                       <iframe
                         title="Position de la boutique"
                         className="h-56 w-full"
@@ -2140,16 +2141,16 @@ Merci de votre confiance ! 🙏`;
                       />
                     </div>
                     <div className="flex flex-col gap-3">
-                      <div className="rounded-2xl bg-emerald-50 p-4 ring-1 ring-emerald-200">
-                        <p className="flex items-center gap-2 text-sm font-bold text-emerald-800"><CircleCheck className="h-4 w-4" /> Boutique localisée</p>
+                      <div className="rounded-2xl bg-emerald-400/10 p-4 ring-1 ring-emerald-400/25">
+                        <p className="flex items-center gap-2 text-sm font-bold text-emerald-200"><CircleCheck className="h-4 w-4" /> Boutique localisée</p>
                         <p className="mt-1 font-mono text-xs text-emerald-900/70">{shopLocation.latitude.toFixed(5)}, {shopLocation.longitude.toFixed(5)}</p>
                         {shopLocation.accuracy_m > 0 && <p className="text-xs text-emerald-900/70">Précision ± {shopLocation.accuracy_m} m</p>}
                         <p className="mt-1 text-xs text-emerald-900/60">Mise à jour le {new Date(shopLocation.updated_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
                       </div>
-                      <a href={googleMapsUrl(shopLocation.latitude, shopLocation.longitude)} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white py-3 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50">
+                      <a href={googleMapsUrl(shopLocation.latitude, shopLocation.longitude)} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.05] py-3 text-sm font-bold text-white/85 transition-colors hover:bg-white/[0.05]">
                         <ExternalLink className="h-4 w-4" /> Ouvrir dans Google Maps
                       </a>
-                      <motion.button type="button" whileTap={{ scale: 0.97 }} onClick={updateShopLocation} disabled={locating} className="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 py-3 text-sm font-bold text-white transition-colors hover:bg-slate-800 disabled:opacity-60">
+                      <motion.button type="button" whileTap={{ scale: 0.97 }} onClick={updateShopLocation} disabled={locating} className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#6a58e8] py-3 text-sm font-bold text-white transition-colors hover:bg-[#7a69f0] disabled:opacity-60">
                         {locating ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <LocateFixed className="h-4 w-4" />} Mettre à jour ma position
                       </motion.button>
                     </div>
@@ -2161,13 +2162,13 @@ Merci de votre confiance ! 🙏`;
                     </div>
                   </div>
                 ) : (
-                  <div className="flex flex-col items-center gap-4 rounded-2xl border-2 border-dashed border-slate-200 px-6 py-8 text-center">
-                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-600/20">
+                  <div className="flex flex-col items-center gap-4 rounded-2xl border-2 border-dashed border-white/10 px-6 py-8 text-center">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-400/10 text-amber-200 ring-1 ring-inset ring-amber-600/20">
                       <MapPin className="h-7 w-7" />
                     </span>
                     <div>
-                      <p className="font-bold text-slate-900">Votre boutique n'est pas encore localisée</p>
-                      <p className="mt-1 text-sm text-slate-500">Rendez-vous dans votre boutique, puis appuyez sur le bouton : votre téléphone donnera la position exacte.</p>
+                      <p className="font-bold text-white">Votre boutique n'est pas encore localisée</p>
+                      <p className="mt-1 text-sm text-white/55">Rendez-vous dans votre boutique, puis appuyez sur le bouton : votre téléphone donnera la position exacte.</p>
                     </div>
                     <PrimaryButton type="button" onClick={updateShopLocation} disabled={locating}>
                       {locating ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <LocateFixed className="h-4 w-4" />} Localiser ma boutique
@@ -2194,11 +2195,11 @@ Merci de votre confiance ! 🙏`;
                   return (
                     <>
                       <div className="mb-1.5 flex items-end justify-between gap-3">
-                        <span className={`${LABEL} !mb-0`} id="payout-label">Comptes de réception <span className="font-normal text-stone-500">(cochez tous ceux que vous avez)</span></span>
+                        <span className={`${LABEL} !mb-0`} id="payout-label">Comptes de réception <span className="font-normal text-white/55">(cochez tous ceux que vous avez)</span></span>
                         <button
                           type="button"
                           onClick={() => setSettingsForm({ ...settingsForm, payout_providers: allChosen ? [chosen[0] || 'WAVE'] : PAYOUT_PROVIDERS.map((p) => p.id) })}
-                          className="shrink-0 rounded-full px-3 py-1.5 text-xs font-bold text-amber-700 transition-colors hover:bg-amber-50"
+                          className="shrink-0 rounded-full px-3 py-1.5 text-xs font-bold text-amber-200 transition-colors hover:bg-amber-400/10"
                         >
                           {allChosen ? 'Garder un seul' : 'Tout cocher'}
                         </button>
@@ -2214,11 +2215,11 @@ Merci de votre confiance ! 🙏`;
                               aria-checked={active}
                               whileTap={{ scale: 0.97 }}
                               onClick={() => toggle(p.id)}
-                              className={`flex items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left font-bold transition-colors ${active ? 'border-amber-500 bg-amber-50/60 text-slate-900' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'}`}
+                              className={`flex items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left font-bold transition-colors ${active ? 'border-amber-500 bg-amber-400/10 text-white' : 'border-white/10 bg-white/[0.05] text-white/70 hover:border-white/25'}`}
                             >
                               <span className={`h-3 w-3 rounded-full ${p.color}`} />
                               <span className="flex-1">{p.label}</span>
-                              <span className={`flex h-5 w-5 items-center justify-center rounded-md border-2 transition-colors ${active ? 'border-amber-500 bg-amber-500 text-white' : 'border-slate-300 bg-white'}`}>
+                              <span className={`flex h-5 w-5 items-center justify-center rounded-md border-2 transition-colors ${active ? 'border-amber-500 bg-amber-500 text-white' : 'border-white/20 bg-white/[0.05]'}`}>
                                 {active && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
                               </span>
                             </motion.button>
@@ -2230,27 +2231,27 @@ Merci de votre confiance ! 🙏`;
                 })()}
                 <label className={LABEL}>Numéro de téléphone (le même pour les comptes cochés)</label>
                 <input type="tel" value={settingsForm.payout_phone_number} onChange={(e) => setSettingsForm({ ...settingsForm, payout_phone_number: e.target.value })} className={INPUT} placeholder="Ex : 77 123 45 67" />
-                <p className="mt-2 text-xs text-slate-500">Vous recevez l'argent de vos ventes payées en ligne sur ce numéro (moins la commission de 5 %).</p>
+                <p className="mt-2 text-xs text-white/55">Vous recevez l'argent de vos ventes payées en ligne sur ce numéro (moins la commission de 5 %).</p>
               </SectionCard>
 
               <SectionCard icon={ImagePlus} gradient="rose" title="Logo de la boutique" subtitle="Format carré recommandé, idéalement un PNG à fond transparent">
                 <div className="flex flex-wrap items-center gap-5">
-                  <div className="relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-inner">
+                  <div className="relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-3xl border border-white/10 bg-white/[0.05] shadow-inner">
                     {settingsForm.logoFile ? (
                       <FilePreview file={settingsForm.logoFile} className="h-full w-full object-contain" />
                     ) : settingsForm.logo_url ? (
                       <img src={settingsForm.logo_url} alt="Logo" className="h-full w-full object-contain" />
                     ) : (
-                      <Store className="h-8 w-8 text-slate-300" />
+                      <Store className="h-8 w-8 text-white/30" />
                     )}
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    <label className="inline-flex cursor-pointer items-center gap-2 rounded-2xl bg-slate-900 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-slate-800">
+                    <label className="inline-flex cursor-pointer items-center gap-2 rounded-2xl bg-[#6a58e8] px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#7a69f0]">
                       <Upload className="h-4 w-4" /> Importer un logo
                       <input type="file" accept="image/*" onChange={(e) => setSettingsForm({ ...settingsForm, logoFile: e.target.files[0] })} className="hidden" />
                     </label>
                     {(settingsForm.logo_url || settingsForm.logoFile) && (
-                      <button type="button" onClick={() => setSettingsForm({ ...settingsForm, logo_url: '', logoFile: null })} className="inline-flex items-center gap-2 rounded-2xl border border-red-200 px-4 py-3 text-sm font-bold text-red-600 transition-colors hover:bg-red-50">
+                      <button type="button" onClick={() => setSettingsForm({ ...settingsForm, logo_url: '', logoFile: null })} className="inline-flex items-center gap-2 rounded-2xl border border-red-400/30 px-4 py-3 text-sm font-bold text-red-300 transition-colors hover:bg-red-400/15">
                         <Trash2 className="h-4 w-4" /> Supprimer
                       </button>
                     )}
@@ -2263,7 +2264,7 @@ Merci de votre confiance ! 🙏`;
                   {[
                     { key: 'social_facebook', label: 'Facebook', placeholder: 'https://facebook.com/...', badge: <Facebook className="h-5 w-5" />, cls: 'bg-[#1877F2]' },
                     { key: 'social_instagram', label: 'Instagram', placeholder: 'https://instagram.com/...', badge: <Instagram className="h-5 w-5" />, cls: 'bg-gradient-to-br from-amber-400 via-pink-500 to-purple-600' },
-                    { key: 'social_tiktok', label: 'TikTok', placeholder: 'https://tiktok.com/@...', badge: <TikTok className="h-5 w-5" />, cls: 'bg-slate-900' },
+                    { key: 'social_tiktok', label: 'TikTok', placeholder: 'https://tiktok.com/@...', badge: <TikTok className="h-5 w-5" />, cls: 'bg-[#6a58e8]' },
                   ].map((s) => (
                     <div key={s.key} className="flex items-center gap-3">
                       <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white shadow-md ${s.cls}`} title={s.label}>{s.badge}</span>
@@ -2276,7 +2277,7 @@ Merci de votre confiance ! 🙏`;
               <SectionCard icon={Truck} gradient="emerald" title="Zones et frais de livraison" subtitle={`${settingsForm.delivery_zones?.filter((z) => z.active).length || 0} zone(s) active(s) — activez celles où vous livrez`}>
                 <div className="grid max-h-[440px] grid-cols-1 gap-2.5 overflow-y-auto pr-1 md:grid-cols-2">
                   {settingsForm.delivery_zones?.map((zone, index) => (
-                    <div key={zone.id} className={`flex items-center gap-3 rounded-2xl border p-3 transition-colors ${zone.active ? 'border-brand-200 bg-brand-50/50' : 'border-slate-200 bg-white'}`}>
+                    <div key={zone.id} className={`flex items-center gap-3 rounded-2xl border p-3 transition-colors ${zone.active ? 'border-[#8a7cf1]/35 bg-[#8a7cf1]/10' : 'border-white/10 bg-white/[0.05]'}`}>
                       <Toggle
                         checked={zone.active}
                         label={zone.name}
@@ -2286,7 +2287,7 @@ Merci de votre confiance ! 🙏`;
                           setSettingsForm({ ...settingsForm, delivery_zones: newZones });
                         }}
                       />
-                      <span className={`min-w-0 flex-1 truncate text-sm font-semibold ${zone.active ? 'text-slate-900' : 'text-slate-500'}`}>{zone.name}</span>
+                      <span className={`min-w-0 flex-1 truncate text-sm font-semibold ${zone.active ? 'text-white' : 'text-white/55'}`}>{zone.name}</span>
                       {zone.active && (
                         <div className="flex items-center gap-1">
                           <input
@@ -2297,17 +2298,17 @@ Merci de votre confiance ! 🙏`;
                               newZones[index] = { ...zone, price: parseInt(e.target.value) || 0 };
                               setSettingsForm({ ...settingsForm, delivery_zones: newZones });
                             }}
-                            className="w-20 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-right text-sm font-semibold outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/20"
+                            className="w-20 rounded-lg border border-white/10 bg-white/[0.05] px-2 py-1.5 text-right text-sm font-semibold outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/20"
                             aria-label={`Prix pour ${zone.name}`}
                           />
-                          <span className="text-xs font-bold text-slate-500">F</span>
+                          <span className="text-xs font-bold text-white/55">F</span>
                         </div>
                       )}
                       {zone.id.startsWith('custom-') && (
                         <button
                           type="button"
                           onClick={() => setSettingsForm({ ...settingsForm, delivery_zones: settingsForm.delivery_zones.filter((_z, i) => i !== index) })}
-                          className="rounded-lg p-1.5 text-red-400 transition-colors hover:bg-red-50 hover:text-red-600"
+                          className="rounded-lg p-1.5 text-red-400 transition-colors hover:bg-red-400/15 hover:text-red-300"
                           aria-label={`Supprimer ${zone.name}`}
                         >
                           <X className="h-4 w-4" />
@@ -2347,7 +2348,7 @@ Merci de votre confiance ! 🙏`;
                         input.value = '';
                       }
                     }}
-                    className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-brand-50 px-4 text-sm font-bold text-brand-700 ring-1 ring-brand-200 transition-colors hover:bg-brand-100"
+                    className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#8a7cf1]/15 px-4 text-sm font-bold text-[#b3a8ff] ring-1 ring-[#8a7cf1]/35 transition-colors hover:bg-[#8a7cf1]/25"
                   >
                     <Plus className="h-4 w-4" /> Ajouter
                   </button>
@@ -2356,8 +2357,8 @@ Merci de votre confiance ! 🙏`;
 
               {/* Barre d'enregistrement collante */}
               <motion.div variants={rise} className="sticky bottom-24 z-10 md:bottom-4">
-                <div className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200/70 bg-white/85 p-3 pl-5 shadow-[0_20px_50px_-12px_rgba(15,23,42,0.3)] backdrop-blur-xl">
-                  <p className="hidden items-center gap-2 text-sm text-slate-500 sm:flex"><Sparkles className="h-4 w-4 text-brand-600" /> Les changements s'appliquent à votre vitrine dès l'enregistrement.</p>
+                <div className="flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#100e2a]/90 p-3 pl-5 shadow-[0_20px_50px_-12px_rgba(15,23,42,0.3)] backdrop-blur-xl">
+                  <p className="hidden items-center gap-2 text-sm text-white/55 sm:flex"><Sparkles className="h-4 w-4 text-[#b3a8ff]" /> Les changements s'appliquent à votre vitrine dès l'enregistrement.</p>
                   <PrimaryButton type="submit" disabled={settingsForm.isSaving} className="w-full sm:w-auto">
                     {settingsForm.isSaving ? <><LoaderCircle className="h-4 w-4 animate-spin" /> Enregistrement...</> : <><Save className="h-4 w-4" /> Enregistrer les paramètres</>}
                   </PrimaryButton>
@@ -2371,20 +2372,20 @@ Merci de votre confiance ! 🙏`;
 
             <motion.div variants={rise} className={`${CARD} mb-8 flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between md:p-6`}>
               <div className="flex items-center gap-4">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-amber-50 text-amber-700 ring-1 ring-amber-200"><Crown className="h-6 w-6" /></span>
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-amber-400/10 text-amber-200 ring-1 ring-amber-400/25"><Crown className="h-6 w-6" /></span>
                 <div>
-                  <p className="text-sm text-stone-500">Votre forfait actuel</p>
-                  <p className="font-ledger text-3xl leading-tight text-ink">{PLAN_LABELS[planId] || planId}</p>
+                  <p className="text-sm text-white/55">Votre forfait actuel</p>
+                  <p className="font-ledger text-3xl leading-tight text-white">{PLAN_LABELS[planId] || planId}</p>
                 </div>
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 {merchant?.subscription_status === 'expired' ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-3 py-1.5 text-sm font-bold text-red-700 ring-1 ring-red-200"><CircleX className="h-4 w-4" /> Expiré</span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-red-400/10 px-3 py-1.5 text-sm font-bold text-red-300 ring-1 ring-red-400/25"><CircleX className="h-4 w-4" /> Expiré</span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-sm font-bold text-emerald-800 ring-1 ring-emerald-200"><CircleCheck className="h-4 w-4" /> Actif</span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-3 py-1.5 text-sm font-bold text-emerald-200 ring-1 ring-emerald-400/25"><CircleCheck className="h-4 w-4" /> Actif</span>
                 )}
                 {merchant?.subscription_end_date && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f6f4ee] px-3 py-1.5 text-sm text-stone-600 ring-1 ring-[#e8e5dc]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.05] px-3 py-1.5 text-sm text-white/65 ring-1 ring-white/10">
                     <CalendarDays className="h-4 w-4" /> Jusqu'au {new Date(merchant.subscription_end_date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
                   </span>
                 )}
@@ -2405,28 +2406,28 @@ Merci de votre confiance ! 🙏`;
                     initial={{ opacity: 0, y: 24 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.08 + i * 0.08, duration: 0.5, ease: EASE }}
-                    className={`relative flex h-full flex-col rounded-2xl border p-6 md:p-7 ${current ? 'border-ink bg-white ring-1 ring-ink' : highlight ? 'border-brand-300 bg-brand-50/50' : 'border-[#e8e5dc] bg-white'}`}
+                    className={`relative flex h-full flex-col rounded-2xl border p-6 md:p-7 ${current ? 'border-[#8a7cf1] bg-white/[0.05] ring-1 ring-[#8a7cf1]' : highlight ? 'border-[#8a7cf1]/45 bg-[#8a7cf1]/10' : 'border-white/10 bg-white/[0.05]'}`}
                   >
                     <div className="mb-5 flex items-center justify-between">
-                      <span className={`flex h-11 w-11 items-center justify-center rounded-full ring-1 ${highlight ? 'bg-white text-brand-700 ring-brand-200' : 'bg-[#f6f4ee] text-ink ring-[#e8e5dc]'}`}>
+                      <span className={`flex h-11 w-11 items-center justify-center rounded-full ring-1 ${highlight ? 'bg-white/[0.05] text-[#b3a8ff] ring-[#8a7cf1]/35' : 'bg-white/[0.05] text-white ring-white/10'}`}>
                         <plan.icon className="h-5 w-5" />
                       </span>
                       {current ? (
-                        <span className="rounded-full bg-ink px-3 py-1 text-xs font-bold text-white">Votre forfait</span>
+                        <span className="rounded-full bg-[#6a58e8] px-3 py-1 text-xs font-bold text-white">Votre forfait</span>
                       ) : highlight ? (
-                        <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">Le plus choisi</span>
+                        <span className="rounded-full bg-amber-400/15 px-3 py-1 text-xs font-bold text-amber-100">Le plus choisi</span>
                       ) : null}
                     </div>
-                    <h3 className="font-ledger text-3xl leading-tight text-ink">{plan.name}</h3>
-                    <p className="mt-1 text-sm text-stone-500">{plan.desc}</p>
+                    <h3 className="font-ledger text-3xl leading-tight text-white">{plan.name}</h3>
+                    <p className="mt-1 text-sm text-white/55">{plan.desc}</p>
                     <p className="my-6 flex items-baseline gap-2">
-                      <span className="font-figures text-5xl font-semibold tracking-tight text-ink tabular-nums">{plan.price}</span>
-                      <span className="text-sm font-semibold text-stone-500">FCFA / mois</span>
+                      <span className="font-figures text-5xl font-semibold tracking-tight text-white tabular-nums">{plan.price}</span>
+                      <span className="text-sm font-semibold text-white/55">FCFA / mois</span>
                     </p>
                     <ul className="mb-8 flex-1 space-y-3">
                       {plan.features.map((f) => (
-                        <li key={f} className="flex items-start gap-3 text-sm font-medium text-slate-700">
-                          <span className={`mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${highlight ? 'bg-brand-600 text-white' : 'bg-brand-50 text-brand-700'}`}>
+                        <li key={f} className="flex items-start gap-3 text-sm font-medium text-white/85">
+                          <span className={`mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${highlight ? 'bg-brand-600 text-white' : 'bg-[#8a7cf1]/15 text-[#b3a8ff]'}`}>
                             <Check className="h-3 w-3" strokeWidth={3} />
                           </span>
                           {f}
@@ -2434,7 +2435,7 @@ Merci de votre confiance ! 🙏`;
                       ))}
                     </ul>
                     {plan.id === 'debutant' ? (
-                      <button disabled className="w-full cursor-not-allowed rounded-full bg-[#f1efe8] py-3.5 text-sm font-bold text-stone-500">
+                      <button disabled className="w-full cursor-not-allowed rounded-full bg-white/[0.06] py-3.5 text-sm font-bold text-white/55">
                         {current ? 'Forfait actuel' : 'Gratuit à vie'}
                       </button>
                     ) : (
@@ -2444,10 +2445,10 @@ Merci de votre confiance ! 🙏`;
                         disabled={current || isProcessingPayment}
                         className={`w-full rounded-full py-3.5 text-sm font-bold transition-colors disabled:cursor-not-allowed ${
                           current
-                            ? 'bg-[#f1efe8] text-stone-500'
+                            ? 'bg-white/[0.06] text-white/55'
                             : highlight
                               ? 'bg-brand-600 text-white hover:bg-brand-700'
-                              : 'bg-ink text-white hover:bg-brand-800'
+                              : 'bg-[#6a58e8] text-white hover:bg-[#7a69f0]'
                         }`}
                       >
                         {isProcessingPayment
@@ -2460,8 +2461,8 @@ Merci de votre confiance ! 🙏`;
               })}
             </div>
 
-            <motion.p variants={rise} className="mt-8 flex items-center justify-center gap-2 text-center text-sm text-stone-500">
-              <ShieldCheck className="h-4 w-4 text-brand-600" /> Paiements sécurisés par PayDunya (Wave, Orange Money, carte bancaire)
+            <motion.p variants={rise} className="mt-8 flex items-center justify-center gap-2 text-center text-sm text-white/55">
+              <ShieldCheck className="h-4 w-4 text-[#b3a8ff]" /> Paiements sécurisés par PayDunya (Wave, Orange Money, carte bancaire)
             </motion.p>
           </div>
         ) : null}
@@ -2484,7 +2485,7 @@ Merci de votre confiance ! 🙏`;
             : 'Les changements apparaissent aussitôt sur votre vitrine'}
         footer={
           <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-            <button type="button" onClick={() => setShowProductModal(false)} className="rounded-2xl px-6 py-3 font-bold text-slate-500 transition-colors hover:bg-slate-100">Annuler</button>
+            <button type="button" onClick={() => setShowProductModal(false)} className="rounded-2xl px-6 py-3 font-bold text-white/55 transition-colors hover:bg-white/10">Annuler</button>
             <PrimaryButton type="submit" form="product-form" disabled={uploading}>
               {uploading ? <><LoaderCircle className="h-4 w-4 animate-spin" /> Enregistrement...</> : (() => {
                 const original = editingProductId ? visibilityChoice(products.find((x) => x.id === editingProductId)) : null;
@@ -2500,20 +2501,20 @@ Merci de votre confiance ! 🙏`;
         }
       >
         <form id="product-form" onSubmit={submitProduct} className="space-y-5">
-          <label className="group relative flex h-44 cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/60 transition-colors hover:border-brand-400 hover:bg-brand-50/40">
+          <label className="group relative flex h-44 cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-white/10 bg-white/[0.03] transition-colors hover:border-brand-400 hover:bg-[#8a7cf1]/10">
             {newProduct.image ? (
               <FilePreview file={newProduct.image} className="absolute inset-0 h-full w-full object-cover" />
             ) : editingProductId && products.find((p) => p.id === editingProductId)?.image_url ? (
               <img src={products.find((p) => p.id === editingProductId).image_url} alt="" className="absolute inset-0 h-full w-full object-cover" />
             ) : (
               <>
-                <ImagePlus className="mb-2 h-9 w-9 text-slate-400 transition-colors group-hover:text-brand-600" />
-                <p className="text-sm font-semibold text-slate-600">Cliquez pour importer une photo</p>
-                <p className="text-xs text-slate-400">JPG, PNG ou WebP</p>
+                <ImagePlus className="mb-2 h-9 w-9 text-white/45 transition-colors group-hover:text-[#c9c1ff]" />
+                <p className="text-sm font-semibold text-white/70">Cliquez pour importer une photo</p>
+                <p className="text-xs text-white/45">JPG, PNG ou WebP</p>
               </>
             )}
             {(newProduct.image || editingProductId) && (
-              <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold text-slate-700 shadow backdrop-blur">
+              <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-[#0c0a24]/75 ring-1 ring-white/15 backdrop-blur px-3 py-1.5 text-xs font-bold text-white/85 shadow backdrop-blur">
                 <Upload className="h-3.5 w-3.5" /> Changer la photo
               </span>
             )}
@@ -2542,7 +2543,7 @@ Merci de votre confiance ! 🙏`;
             <textarea rows="3" placeholder="Détails du produit..." className={`${INPUT} resize-none`} value={newProduct.description} onChange={(e) => setNewProduct({ ...newProduct, description: e.target.value })} />
           </div>
           <div>
-            <label className={LABEL}>Mots-clés <span className="font-normal text-slate-400">(aident vos clients à trouver le produit)</span></label>
+            <label className={LABEL}>Mots-clés <span className="font-normal text-white/45">(aident vos clients à trouver le produit)</span></label>
             <TagsInput value={newProduct.tags || []} onChange={(tags) => setNewProduct((prev) => ({ ...prev, tags }))} />
           </div>
           <div>
@@ -2553,23 +2554,23 @@ Merci de votre confiance ! 🙏`;
                   <option key={cat.id} value={cat.name}>{cat.name}</option>
                 ))}
               </select>
-              <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/45" />
             </div>
           </div>
 
           {(CATEGORY_FEATURES[newProduct.category] || []).length > 0 && (
-            <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="overflow-hidden rounded-2xl border border-brand-100 bg-brand-50/50 p-5">
-              <h4 className="mb-4 flex items-center gap-2 text-sm font-bold text-brand-900">
-                <Sparkles className="h-4 w-4 text-brand-500" /> Caractéristiques spécifiques (optionnel)
+            <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="overflow-hidden rounded-2xl border border-[#8a7cf1]/20 bg-[#8a7cf1]/10 p-5">
+              <h4 className="mb-4 flex items-center gap-2 text-sm font-bold text-[#d9d3ff]">
+                <Sparkles className="h-4 w-4 text-[#a99cf7]" /> Caractéristiques spécifiques (optionnel)
               </h4>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {(CATEGORY_FEATURES[newProduct.category] || []).map((feature) => (
                   <div key={feature}>
-                    <label className="mb-1 block text-xs font-bold text-slate-700">{feature}</label>
+                    <label className="mb-1 block text-xs font-bold text-white/85">{feature}</label>
                     <input
                       type="text"
                       placeholder="Valeur..."
-                      className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/20"
+                      className="w-full rounded-lg border border-white/10 bg-white/[0.05] px-3 py-2 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/20"
                       value={newProduct.features[feature] || ''}
                       onChange={(e) => setNewProduct({ ...newProduct, features: { ...newProduct.features, [feature]: e.target.value } })}
                     />
@@ -2591,7 +2592,7 @@ Merci de votre confiance ! 🙏`;
           </div>
 
           {draftsSupported && (
-            <div className="rounded-2xl border border-[#e8e5dc] bg-[#faf9f6] p-4">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
               <VisibilityPicker
                 value={newProduct.visibility || 'published'}
                 schedule={newProduct.publish_at}
@@ -2621,6 +2622,7 @@ Merci de votre confiance ! 🙏`;
         {logoutOpen && (
           <LogoutDialog
             key="logout"
+            tone="dark"
             name={merchant?.shop_name}
             detail={user?.email}
             avatarUrl={merchant?.logo_url}
@@ -2641,16 +2643,16 @@ Merci de votre confiance ! 🙏`;
             transition={{ type: 'spring', stiffness: 200, damping: 16, delay: 0.1 }}
             className="mb-5 rounded-[2rem]"
           >
-            <div className="rounded-[2rem] border border-slate-200 bg-white p-5 shadow-[0_20px_50px_-16px_color-mix(in_srgb,_var(--color-ink)_35%,_transparent)]">
+            <div className="rounded-[2rem] bg-white p-5 shadow-[0_20px_50px_-16px_rgba(0,0,0,0.7)]">
               <QRCodeSVG id="shop-qr" value={getShopUrl()} size={200} fgColor={BRAND.night} />
             </div>
           </motion.div>
-          <p className="mb-5 max-w-full truncate rounded-xl bg-slate-50 px-3 py-2 font-mono text-xs text-slate-500">{getShopUrl()}</p>
+          <p className="mb-5 max-w-full truncate rounded-xl bg-white/[0.04] px-3 py-2 font-mono text-xs text-white/55">{getShopUrl()}</p>
           <div className="grid w-full grid-cols-2 gap-2">
-            <button onClick={copyShopLink} className="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-100 py-3 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-200">
+            <button onClick={copyShopLink} className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white/[0.07] py-3 text-sm font-bold text-white/85 transition-colors hover:bg-white/15">
               <Copy className="h-4 w-4" /> Copier le lien
             </button>
-            <button onClick={downloadQR} className="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 py-3 text-sm font-bold text-white transition-colors hover:bg-slate-800">
+            <button onClick={downloadQR} className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#6a58e8] py-3 text-sm font-bold text-white transition-colors hover:bg-[#7a69f0]">
               <Download className="h-4 w-4" /> Télécharger
             </button>
           </div>
@@ -2692,7 +2694,7 @@ Merci de votre confiance ! 🙏`;
                     key={v}
                     whileTap={{ scale: 0.95 }}
                     onClick={() => setNewDriver({ ...newDriver, vehicle_type: v })}
-                    className={`flex flex-col items-center gap-1.5 rounded-2xl border-2 py-3 text-xs font-bold transition-colors ${active ? 'border-amber-500 bg-amber-50 text-amber-800' : 'border-slate-200 text-slate-500 hover:border-slate-300'}`}
+                    className={`flex flex-col items-center gap-1.5 rounded-2xl border-2 py-3 text-xs font-bold transition-colors ${active ? 'border-amber-500 bg-amber-400/10 text-amber-200' : 'border-white/10 text-white/55 hover:border-white/25'}`}
                   >
                     <Icon className="h-5 w-5" /> {v}
                   </motion.button>
@@ -2717,7 +2719,7 @@ Merci de votre confiance ! 🙏`;
         subtitle={selectedDriverForStats?.full_name}
         maxWidth="max-w-2xl"
         footer={
-          <button onClick={() => setSelectedDriverForStats(null)} className="w-full rounded-2xl bg-slate-900 py-3.5 font-bold text-white transition-colors hover:bg-slate-800">
+          <button onClick={() => setSelectedDriverForStats(null)} className="w-full rounded-2xl bg-[#6a58e8] py-3.5 font-bold text-white transition-colors hover:bg-[#7a69f0]">
             Fermer le bilan
           </button>
         }
@@ -2725,32 +2727,32 @@ Merci de votre confiance ! 🙏`;
         {driverDayStats && (
           <>
             <div className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div className="rounded-2xl bg-slate-50 p-5 text-center">
-                <Banknote className="mx-auto mb-2 h-5 w-5 text-slate-400" />
-                <p className="text-xs font-semibold text-slate-500">Encaissé (cash)</p>
-                <p className="mt-1 text-2xl font-extrabold text-slate-900">{fmt(driverDayStats.dTotalEnbaisse)} <span className="text-sm text-slate-400">F</span></p>
+              <div className="rounded-2xl bg-white/[0.04] p-5 text-center">
+                <Banknote className="mx-auto mb-2 h-5 w-5 text-white/45" />
+                <p className="text-xs font-semibold text-white/55">Encaissé (cash)</p>
+                <p className="mt-1 text-2xl font-extrabold text-white">{fmt(driverDayStats.dTotalEnbaisse)} <span className="text-sm text-white/45">F</span></p>
               </div>
-              <div className="rounded-2xl bg-amber-50 p-5 text-center">
+              <div className="rounded-2xl bg-amber-400/10 p-5 text-center">
                 <Bike className="mx-auto mb-2 h-5 w-5 text-amber-500" />
-                <p className="text-xs font-semibold text-amber-700">Sa part (frais)</p>
-                <p className="mt-1 text-2xl font-extrabold text-amber-700">{fmt(driverDayStats.dPartLivreur)} <span className="text-sm opacity-60">F</span></p>
+                <p className="text-xs font-semibold text-amber-200">Sa part (frais)</p>
+                <p className="mt-1 text-2xl font-extrabold text-amber-200">{fmt(driverDayStats.dPartLivreur)} <span className="text-sm opacity-60">F</span></p>
               </div>
-              <div className={`relative overflow-hidden rounded-2xl p-5 text-center ${driverDayStats.aReverser < 0 ? 'bg-red-50' : 'bg-brand-50'}`}>
-                <HandCoins className={`mx-auto mb-2 h-5 w-5 ${driverDayStats.aReverser < 0 ? 'text-red-500' : 'text-brand-600'}`} />
-                <p className={`text-xs font-semibold ${driverDayStats.aReverser < 0 ? 'text-red-700' : 'text-brand-700'}`}>
+              <div className={`relative overflow-hidden rounded-2xl p-5 text-center ${driverDayStats.aReverser < 0 ? 'bg-red-400/10' : 'bg-[#8a7cf1]/15'}`}>
+                <HandCoins className={`mx-auto mb-2 h-5 w-5 ${driverDayStats.aReverser < 0 ? 'text-red-300' : 'text-[#b3a8ff]'}`} />
+                <p className={`text-xs font-semibold ${driverDayStats.aReverser < 0 ? 'text-red-300' : 'text-[#b3a8ff]'}`}>
                   {driverDayStats.aReverser < 0 ? 'Vous lui devez' : 'Il doit vous verser'}
                 </p>
-                <p className={`mt-1 text-3xl font-extrabold ${driverDayStats.aReverser < 0 ? 'text-red-700' : 'text-brand-700'}`}>
+                <p className={`mt-1 text-3xl font-extrabold ${driverDayStats.aReverser < 0 ? 'text-red-300' : 'text-[#b3a8ff]'}`}>
                   {fmt(Math.abs(driverDayStats.aReverser))} <span className="text-sm opacity-60">F</span>
                 </p>
               </div>
             </div>
 
-            <h3 className="mb-4 flex items-center gap-2 font-bold text-slate-900">
-              <Package className="h-5 w-5 text-slate-400" /> Courses du jour ({driverDayStats.driverDeliveries.length})
+            <h3 className="mb-4 flex items-center gap-2 font-bold text-white">
+              <Package className="h-5 w-5 text-white/45" /> Courses du jour ({driverDayStats.driverDeliveries.length})
             </h3>
             {driverDayStats.driverDeliveries.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-slate-200 p-8 text-center text-slate-500">
+              <div className="rounded-2xl border border-dashed border-white/10 p-8 text-center text-white/55">
                 Ce livreur n'a validé aucune livraison aujourd'hui.
               </div>
             ) : (
@@ -2761,13 +2763,13 @@ Merci de votre confiance ! 🙏`;
                     initial={{ opacity: 0, x: -12 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.05 }}
-                    className="flex items-center justify-between rounded-2xl border border-slate-100 p-4 transition-colors hover:border-brand-200"
+                    className="flex items-center justify-between rounded-2xl border border-white/[0.06] p-4 transition-colors hover:border-[#8a7cf1]/40"
                   >
                     <div>
-                      <p className="text-sm font-bold text-slate-900">{o.customer_name}</p>
-                      <p className="flex items-center gap-1 text-xs text-slate-500"><MapPin className="h-3 w-3" /> {o.delivery_zone}</p>
+                      <p className="text-sm font-bold text-white">{o.customer_name}</p>
+                      <p className="flex items-center gap-1 text-xs text-white/55"><MapPin className="h-3 w-3" /> {o.delivery_zone}</p>
                     </div>
-                    <p className="font-extrabold text-slate-900">{fmt(o.total_amount_fcfa)} <span className="text-xs font-normal text-slate-400">FCFA</span></p>
+                    <p className="font-extrabold text-white">{fmt(o.total_amount_fcfa)} <span className="text-xs font-normal text-white/45">FCFA</span></p>
                   </motion.div>
                 ))}
               </div>

@@ -53,18 +53,18 @@ export default function DriversSection({ drivers, onOpenMerchant }) {
         onRowClick={(d) => onOpenMerchant(d.merchant_id)}
         empty="Aucun livreur enregistré."
         columns={[
-          { key: 'name', label: 'Livreur', render: (d) => <><p className="font-bold text-slate-900">{d.full_name}</p><p className="text-xs text-slate-500">{formatPhone(d.phone_number) || '—'} · {vehicleLabel(d.vehicle_type)}</p></> },
+          { key: 'name', label: 'Livreur', render: (d) => <><p className="font-bold text-white">{d.full_name}</p><p className="text-xs text-white/55">{formatPhone(d.phone_number) || '—'} · {vehicleLabel(d.vehicle_type)}</p></> },
           { key: 'shop', label: 'Boutique', render: (d) => <p className="max-w-[180px] truncate font-semibold">{d.shop_name || '—'}</p> },
           { key: 'delivered', label: 'Livrées', align: 'right', render: (d) => <p className="font-bold">{fmt(d.delivered_count)}</p> },
-          { key: 'transit', label: 'En route', align: 'right', render: (d) => (Number(d.in_transit_count) ? <span className="rounded-full bg-violet-50 px-2 py-0.5 text-xs font-bold text-violet-700">{d.in_transit_count}</span> : <span className="text-slate-400">0</span>) },
+          { key: 'transit', label: 'En route', align: 'right', render: (d) => (Number(d.in_transit_count) ? <span className="rounded-full bg-violet-400/15 px-2 py-0.5 text-xs font-bold text-violet-200">{d.in_transit_count}</span> : <span className="text-white/45">0</span>) },
           { key: 'cash', label: 'Espèces', align: 'right', render: (d) => <p className="font-semibold">{fmt(d.cash_collected_fcfa)} F</p> },
-          { key: 'last', label: 'Dernière livraison', render: (d) => <span className="text-xs text-slate-600">{dateFr(d.last_delivery_at)}</span> },
+          { key: 'last', label: 'Dernière livraison', render: (d) => <span className="text-xs text-white/70">{dateFr(d.last_delivery_at)}</span> },
           { key: 'contact', label: '', render: (d) => {
             const wa = whatsappNumber(d.phone_number);
             return d.phone_number ? (
               <span className="flex justify-end gap-1.5" onClick={(e) => e.stopPropagation()}>
-                <a href={`tel:${d.phone_number}`} className="rounded-full bg-slate-100 p-2 text-slate-700" aria-label={`Appeler ${d.full_name}`}><Phone className="h-3.5 w-3.5" /></a>
-                {wa && <a href={`https://wa.me/${wa}`} target="_blank" rel="noreferrer" className="rounded-full bg-[#25D366]/15 p-2 text-green-700" aria-label={`WhatsApp de ${d.full_name}`}><MessageCircle className="h-3.5 w-3.5" /></a>}
+                <a href={`tel:${d.phone_number}`} className="rounded-full bg-white/[0.07] p-2 text-white/85" aria-label={`Appeler ${d.full_name}`}><Phone className="h-3.5 w-3.5" /></a>
+                {wa && <a href={`https://wa.me/${wa}`} target="_blank" rel="noreferrer" className="rounded-full bg-[#25D366]/15 p-2 text-green-300" aria-label={`WhatsApp de ${d.full_name}`}><MessageCircle className="h-3.5 w-3.5" /></a>}
               </span>
             ) : null;
           } },
@@ -72,11 +72,11 @@ export default function DriversSection({ drivers, onOpenMerchant }) {
         mobileRow={(d) => (
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="truncate font-bold text-slate-900">{d.full_name}</p>
-              <p className="truncate text-xs text-slate-500">{d.shop_name} · {vehicleLabel(d.vehicle_type)}</p>
-              <p className="mt-1 text-xs text-slate-400">Dernière livraison : {dateFr(d.last_delivery_at)}</p>
+              <p className="truncate font-bold text-white">{d.full_name}</p>
+              <p className="truncate text-xs text-white/55">{d.shop_name} · {vehicleLabel(d.vehicle_type)}</p>
+              <p className="mt-1 text-xs text-white/45">Dernière livraison : {dateFr(d.last_delivery_at)}</p>
             </div>
-            <div className="shrink-0 text-right"><p className="font-figures font-bold">{fmt(d.delivered_count)}</p><p className="text-[11px] text-slate-500">livrées</p></div>
+            <div className="shrink-0 text-right"><p className="font-figures font-bold">{fmt(d.delivered_count)}</p><p className="text-[11px] text-white/55">livrées</p></div>
           </div>
         )}
       />

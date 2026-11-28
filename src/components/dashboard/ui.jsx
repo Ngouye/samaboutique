@@ -2,11 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, LogOut, ArrowRight } from './icons';
 import { BRAND } from '../../utils/brand';
+import { NIGHT_CARD } from '../night/theme';
 
-// Kit d'interface du tableau de bord : style « carnet » clair.
-// Fond papier (#f7f6f2), cartes blanches à filet chaud, encre bleu nuit (BRAND.ink),
-// accents émeraude, ambre pour ce qui demande une action. Titres en DM Serif Display
-// (font-ledger), chiffres en Space Grotesk (font-figures).
+// Kit d'interface du tableau de bord des boutiques : thème de nuit (fond nuit, cartes vitrées,
+// indigo et or). Titres en DM Serif Display (font-ledger), chiffres en Space Grotesk (font-figures).
+// CARD reste la carte claire du tableau de bord des livreurs ; les boutiques utilisent NIGHT_CARD.
 
 export const EASE = [0.16, 1, 0.3, 1];
 export const INK = BRAND.ink;
@@ -19,8 +19,8 @@ export const rise = {
 };
 
 export const CARD = 'rounded-[1.35rem] border border-[#e8e5dc] bg-white shadow-[0_1px_2px_rgba(18,16,58,0.04),0_18px_40px_-32px_rgba(18,16,58,0.28)]';
-export const INPUT = 'w-full rounded-xl border border-[#dcd8cd] bg-white px-4 py-3 text-base text-slate-900 md:text-[15px] placeholder:text-stone-400 outline-none transition duration-200 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/15 disabled:cursor-not-allowed disabled:opacity-60';
-export const LABEL = 'mb-1.5 block text-sm font-semibold text-slate-800';
+export const INPUT = 'w-full rounded-xl border border-white/12 bg-white/[0.05] px-4 py-3 text-base text-white md:text-[15px] placeholder:text-white/35 outline-none transition duration-200 [color-scheme:dark] focus:border-[#8a7cf1] focus:bg-white/[0.08] focus:ring-4 focus:ring-[#6a58e8]/20 disabled:cursor-not-allowed disabled:opacity-60';
+export const LABEL = 'mb-1.5 block text-sm font-semibold text-white/85';
 
 // Bouton de déconnexion des espaces commerçant et administrateur : icône, libellé, compte, flèche qui glisse.
 // Il passe au rouge au survol ; la confirmation s'ouvre ensuite (LogoutDialog).
@@ -49,11 +49,11 @@ export function LogoutButton({ onClick, detail, tone = 'light', className = '' }
 
 // Teintes des pastilles d'icônes. Les anciens noms (« violet », « ink »…) restent acceptés.
 export const TONES = {
-  emerald: 'bg-brand-50 text-brand-700 ring-brand-600/15',
-  sky: 'bg-sky-50 text-sky-700 ring-sky-600/15',
-  amber: 'bg-amber-50 text-amber-700 ring-amber-600/20',
-  rose: 'bg-rose-50 text-rose-700 ring-rose-600/15',
-  slate: 'bg-stone-100 text-stone-700 ring-stone-900/10',
+  emerald: 'bg-[#8a7cf1]/15 text-[#c9c1ff] ring-[#8a7cf1]/25',
+  sky: 'bg-sky-400/10 text-sky-300 ring-sky-400/20',
+  amber: 'bg-amber-400/10 text-amber-200 ring-amber-400/25',
+  rose: 'bg-rose-400/10 text-rose-300 ring-rose-400/25',
+  slate: 'bg-white/[0.06] text-white/70 ring-white/10',
 };
 TONES.violet = TONES.emerald;
 TONES.ink = TONES.emerald;
@@ -111,7 +111,7 @@ export function HeaderMeter({ label, value, ratio }) {
 
 // Bouton principal : pilule encre (tone="gold" : pilule dorée, sur fond sombre).
 export function PrimaryButton({ children, className = '', tone = 'ink', ...props }) {
-  const look = tone === 'gold' ? 'btn-gold font-extrabold' : 'bg-ink font-bold text-white hover:bg-brand-800';
+  const look = tone === 'gold' ? 'btn-gold font-extrabold' : 'bg-[#6a58e8] font-bold text-white shadow-[0_12px_26px_-12px_rgba(106,88,232,0.9)] hover:bg-[#7a69f0]';
   return (
     <motion.button
       whileTap={{ scale: 0.97 }}
@@ -123,12 +123,12 @@ export function PrimaryButton({ children, className = '', tone = 'ink', ...props
   );
 }
 
-// Bouton secondaire : pilule blanche bordée.
+// Bouton secondaire : pilule vitrée bordée.
 export function SecondaryButton({ children, className = '', ...props }) {
   return (
     <motion.button
       whileTap={{ scale: 0.97 }}
-      className={`inline-flex items-center justify-center gap-2 rounded-full border border-[#dcd8cd] bg-white px-5 py-3 text-sm font-bold text-slate-800 transition-colors hover:border-stone-400 disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-5 py-3 text-sm font-bold text-white transition-colors hover:border-white/30 hover:bg-white/[0.08] disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
       {...props}
     >
       {children}
@@ -139,13 +139,13 @@ export function SecondaryButton({ children, className = '', ...props }) {
 // Tuile de statistique compacte (et filtre cliquable si onClick est fourni).
 export function StatPill({ icon: Icon, label, value, tone = 'slate', active = false, onClick }) {
   const tones = {
-    slate: 'bg-stone-100 text-stone-600',
-    emerald: 'bg-brand-50 text-brand-700',
-    amber: 'bg-amber-50 text-amber-700',
-    red: 'bg-red-50 text-red-600',
-    sky: 'bg-sky-50 text-sky-700',
-    violet: 'bg-brand-50 text-brand-700',
-    success: 'bg-emerald-50 text-emerald-700',
+    slate: 'bg-white/[0.07] text-white/70',
+    emerald: 'bg-[#8a7cf1]/15 text-[#c9c1ff]',
+    amber: 'bg-amber-400/10 text-amber-200',
+    red: 'bg-red-400/10 text-red-300',
+    sky: 'bg-sky-400/10 text-sky-300',
+    violet: 'bg-[#8a7cf1]/15 text-[#c9c1ff]',
+    success: 'bg-emerald-400/10 text-emerald-300',
   };
   const Tag = onClick ? motion.button : motion.div;
   return (
@@ -153,26 +153,26 @@ export function StatPill({ icon: Icon, label, value, tone = 'slate', active = fa
       variants={rise}
       onClick={onClick}
       aria-pressed={onClick ? active : undefined}
-      className={`${CARD} group relative flex flex-col items-start gap-3 overflow-hidden p-4 text-left transition-[border-color,box-shadow,transform] duration-200 ${onClick ? 'hover:-translate-y-0.5 hover:border-stone-300' : ''} ${active ? '!border-transparent ring-2 ring-brand-500' : ''}`}
+      className={`${NIGHT_CARD} group flex flex-col items-start gap-3 p-4 text-left transition-[box-shadow,transform] duration-200 ${onClick ? 'hover:-translate-y-0.5 hover:ring-white/20' : ''} ${active ? '!ring-2 !ring-[#f6c768]/70' : ''}`}
     >
       {active && <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-500 via-[#f6c768] to-[#ef8f5b]" aria-hidden="true" />}
       <span className={`flex h-9 w-9 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110 ${tones[tone] || tones.slate}`}>
         <Icon className="h-[18px] w-[18px]" />
       </span>
-      <span className="whitespace-nowrap font-figures text-[1.65rem] font-semibold leading-none tracking-tight text-ink tabular-nums">{value}</span>
-      <span className="-mt-1 text-xs font-semibold leading-snug text-stone-500">{label}</span>
+      <span className="whitespace-nowrap font-figures text-[1.65rem] font-semibold leading-none tracking-tight text-white tabular-nums">{value}</span>
+      <span className="-mt-1 text-xs font-semibold leading-snug text-white/55">{label}</span>
     </Tag>
   );
 }
 
 export function EmptyState({ icon: Icon, title, text, action }) {
   return (
-    <motion.div variants={rise} className={`${CARD} px-6 py-14 text-center`}>
-      <span className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-[#f1efe8] text-stone-500">
+    <motion.div variants={rise} className={`${NIGHT_CARD} px-6 py-14 text-center`}>
+      <span className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-white/[0.06] text-white/55 ring-1 ring-white/10">
         <Icon className="h-6 w-6" />
       </span>
-      <h3 className="font-ledger text-2xl text-ink">{title}</h3>
-      <p className="mx-auto mt-2 max-w-sm text-stone-500">{text}</p>
+      <h3 className="font-ledger text-2xl text-white">{title}</h3>
+      <p className="mx-auto mt-2 max-w-sm text-white/55">{text}</p>
       {action && <div className="mt-6">{action}</div>}
     </motion.div>
   );
@@ -195,7 +195,7 @@ export function Modal({ open, onClose, icon, gradient, title, subtitle, children
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-ink/40 backdrop-blur-[2px]"
+            className="absolute inset-0 bg-black/60 backdrop-blur-[3px]"
           />
           <motion.div
             role="dialog"
@@ -205,22 +205,22 @@ export function Modal({ open, onClose, icon, gradient, title, subtitle, children
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 30, scale: 0.98 }}
             transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-            className={`relative flex max-h-[92vh] supports-[height:100dvh]:max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-[1.75rem] bg-white shadow-2xl sm:rounded-[1.75rem] ${maxWidth}`}
+            className={`relative flex max-h-[92vh] supports-[height:100dvh]:max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-[1.75rem] bg-[#100e2a] text-white shadow-2xl ring-1 ring-white/10 sm:rounded-[1.75rem] ${maxWidth}`}
           >
-            <div className="border-b border-[#efece4] px-6 py-5">
+            <div className="border-b border-white/[0.06] px-6 py-5">
               <div className="flex items-center gap-4">
                 {icon && <MagicIcon icon={icon} gradient={gradient} />}
                 <div className="min-w-0 flex-1">
-                  <h2 className="font-ledger text-2xl leading-tight text-ink">{title}</h2>
-                  {subtitle && <p className="mt-0.5 truncate text-sm text-stone-500">{subtitle}</p>}
+                  <h2 className="font-ledger text-2xl leading-tight text-white">{title}</h2>
+                  {subtitle && <p className="mt-0.5 truncate text-sm text-white/55">{subtitle}</p>}
                 </div>
-                <button onClick={onClose} className="rounded-full bg-[#f1efe8] p-2 text-stone-500 transition-colors hover:bg-[#e8e5dc] hover:text-slate-900" aria-label="Fermer">
+                <button onClick={onClose} className="rounded-full bg-white/[0.07] p-2 text-white/60 transition-colors hover:bg-white/15 hover:text-white" aria-label="Fermer">
                   <X className="h-5 w-5" />
                 </button>
               </div>
             </div>
             <div className="overflow-y-auto px-6 py-6">{children}</div>
-            {footer && <div className="border-t border-[#efece4] bg-[#faf9f6] px-6 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">{footer}</div>}
+            {footer && <div className="border-t border-white/[0.06] bg-[#0e0c26] px-6 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">{footer}</div>}
           </motion.div>
         </div>
       )}
@@ -249,7 +249,7 @@ export function Toggle({ checked, onChange, label }) {
       aria-checked={checked}
       aria-label={label}
       onClick={() => onChange(!checked)}
-      className={`relative h-6 w-11 shrink-0 rounded-full transition-colors before:absolute before:-inset-x-1 before:-inset-y-2.5 before:content-[''] ${checked ? 'bg-brand-600' : 'bg-stone-300'}`}
+      className={`relative h-6 w-11 shrink-0 rounded-full transition-colors before:absolute before:-inset-x-1 before:-inset-y-2.5 before:content-[''] ${checked ? 'bg-[#6a58e8] shadow-[0_0_12px_rgba(106,88,232,0.6)]' : 'bg-white/15'}`}
     >
       <motion.span layout transition={{ type: 'spring', stiffness: 500, damping: 30 }} className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow ${checked ? 'right-0.5' : 'left-0.5'}`} />
     </button>
@@ -258,12 +258,12 @@ export function Toggle({ checked, onChange, label }) {
 
 export function SectionCard({ icon, gradient, title, subtitle, children }) {
   return (
-    <motion.section variants={rise} className={`${CARD} p-5 md:p-7`}>
+    <motion.section variants={rise} className={`${NIGHT_CARD} p-5 md:p-7`}>
       <header className="mb-6 flex items-center gap-3.5">
         <MagicIcon icon={icon} gradient={gradient} size="sm" />
         <div>
-          <h3 className="text-lg font-bold text-ink">{title}</h3>
-          {subtitle && <p className="text-sm text-stone-500">{subtitle}</p>}
+          <h3 className="text-lg font-bold text-white">{title}</h3>
+          {subtitle && <p className="text-sm text-white/55">{subtitle}</p>}
         </div>
       </header>
       {children}

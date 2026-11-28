@@ -22,10 +22,10 @@ const SCOPE_LABELS = {
   review_product: 'Avis déposés (par produit)',
 };
 const ACTION_META = {
-  subscription_changed: { label: 'Offre modifiée', icon: Crown, tone: 'bg-amber-50 text-amber-700' },
-  merchant_suspended: { label: 'Boutique suspendue', icon: ShieldAlert, tone: 'bg-red-50 text-red-700' },
-  merchant_restored: { label: 'Boutique réactivée', icon: ShieldCheck, tone: 'bg-emerald-50 text-emerald-700' },
-  review_deleted: { label: 'Avis supprimé', icon: Trash2, tone: 'bg-slate-100 text-slate-700' },
+  subscription_changed: { label: 'Offre modifiée', icon: Crown, tone: 'bg-amber-400/10 text-amber-200' },
+  merchant_suspended: { label: 'Boutique suspendue', icon: ShieldAlert, tone: 'bg-red-400/10 text-red-300' },
+  merchant_restored: { label: 'Boutique réactivée', icon: ShieldCheck, tone: 'bg-emerald-400/10 text-emerald-300' },
+  review_deleted: { label: 'Avis supprimé', icon: Trash2, tone: 'bg-white/[0.07] text-white/85' },
 };
 const PLAN_LABELS = { debutant: 'Débutant', pro: 'Pro', premium: 'Premium' };
 const dateTime = (d) => (d ? new Date(d).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—');
@@ -63,10 +63,10 @@ export default function SystemSection({ health, merchants }) {
         <Panel title="Notifications WhatsApp (30 derniers jours)" icon={Send}>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {[
-              { k: 'sent', l: 'Envoyés', icon: CircleCheck, c: 'text-emerald-700 bg-emerald-50' },
-              { k: 'pending', l: 'En attente', icon: Hourglass, c: 'text-slate-700 bg-slate-100' },
-              { k: 'failed', l: 'Échecs', icon: CircleX, c: 'text-red-700 bg-red-50' },
-              { k: 'expired', l: 'Expirés', icon: Clock, c: 'text-amber-800 bg-amber-50' },
+              { k: 'sent', l: 'Envoyés', icon: CircleCheck, c: 'text-emerald-300 bg-emerald-400/10' },
+              { k: 'pending', l: 'En attente', icon: Hourglass, c: 'text-white/85 bg-white/[0.07]' },
+              { k: 'failed', l: 'Échecs', icon: CircleX, c: 'text-red-300 bg-red-400/10' },
+              { k: 'expired', l: 'Expirés', icon: Clock, c: 'text-amber-200 bg-amber-400/10' },
             ].map((x) => (
               <div key={x.k} className={`rounded-xl p-3 ${x.c}`}>
                 <x.icon className="h-4 w-4" />
@@ -75,16 +75,16 @@ export default function SystemSection({ health, merchants }) {
               </div>
             ))}
           </div>
-          <p className="mb-2 mt-4 text-xs font-bold uppercase tracking-wider text-slate-500">Derniers échecs</p>
+          <p className="mb-2 mt-4 text-xs font-bold uppercase tracking-wider text-white/55">Derniers échecs</p>
           {(health?.whatsapp?.recent_failures || []).length === 0 ? (
-            <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800">Aucun échec récent. 👍</p>
+            <p className="rounded-xl bg-emerald-400/10 p-3 text-sm text-emerald-200">Aucun échec récent. 👍</p>
           ) : (
-            <ul className="divide-y divide-slate-100 text-sm">
+            <ul className="divide-y divide-white/[0.06] text-sm">
               {health.whatsapp.recent_failures.map((f) => (
                 <li key={f.id} className="py-2">
-                  <p className="font-semibold text-slate-800">{EVENT_LABELS[f.event] || f.event} · <span className="font-normal text-slate-500">{f.shop_name || '—'}</span></p>
-                  <p className="text-xs text-red-700">{f.last_error || 'Erreur inconnue'} · {f.attempts} essai{f.attempts > 1 ? 's' : ''}</p>
-                  <p className="text-[11px] text-slate-400">{dateTime(f.created_at)}</p>
+                  <p className="font-semibold text-white">{EVENT_LABELS[f.event] || f.event} · <span className="font-normal text-white/55">{f.shop_name || '—'}</span></p>
+                  <p className="text-xs text-red-300">{f.last_error || 'Erreur inconnue'} · {f.attempts} essai{f.attempts > 1 ? 's' : ''}</p>
+                  <p className="text-[11px] text-white/45">{dateTime(f.created_at)}</p>
                 </li>
               ))}
             </ul>
@@ -94,23 +94,23 @@ export default function SystemSection({ health, merchants }) {
         <div className="space-y-6">
           <Panel title="Assistant IA (30 derniers jours)" icon={Sparkles}>
             <div className="grid grid-cols-2 gap-2">
-              <div className="rounded-xl bg-violet-50 p-3 text-violet-800"><Sparkles className="h-4 w-4" /><p className="mt-1 font-figures text-xl font-bold">{fmt(ai.product_sheet || 0)}</p><p className="text-xs">Fiches produit rédigées</p></div>
-              <div className="rounded-xl bg-sky-50 p-3 text-sky-800"><ImagePlus className="h-4 w-4" /><p className="mt-1 font-figures text-xl font-bold">{fmt(ai.studio_photo || 0)}</p><p className="text-xs">Photos studio</p></div>
+              <div className="rounded-xl bg-violet-400/15 p-3 text-violet-200"><Sparkles className="h-4 w-4" /><p className="mt-1 font-figures text-xl font-bold">{fmt(ai.product_sheet || 0)}</p><p className="text-xs">Fiches produit rédigées</p></div>
+              <div className="rounded-xl bg-sky-400/10 p-3 text-sky-200"><ImagePlus className="h-4 w-4" /><p className="mt-1 font-figures text-xl font-bold">{fmt(ai.studio_photo || 0)}</p><p className="text-xs">Photos studio</p></div>
             </div>
             {(health?.ai?.top_shops || []).length > 0 && (
               <ul className="mt-3 space-y-1 text-sm">
-                {health.ai.top_shops.map((t) => <li key={t.shop_name || '—'} className="flex justify-between"><span className="truncate text-slate-700">{t.shop_name || '—'}</span><span className="font-figures font-bold">{t.n}</span></li>)}
+                {health.ai.top_shops.map((t) => <li key={t.shop_name || '—'} className="flex justify-between"><span className="truncate text-white/85">{t.shop_name || '—'}</span><span className="font-figures font-bold">{t.n}</span></li>)}
               </ul>
             )}
           </Panel>
 
           <Panel title="Sécurité (24 dernières heures)" icon={ShieldCheck}>
             {securityTotal === 0 ? (
-              <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800">Aucun essai suspect bloqué.</p>
+              <p className="rounded-xl bg-emerald-400/10 p-3 text-sm text-emerald-200">Aucun essai suspect bloqué.</p>
             ) : (
               <ul className="space-y-1.5 text-sm">
                 {Object.entries(security).sort((a, b) => b[1] - a[1]).map(([scope, count]) => (
-                  <li key={scope} className="flex justify-between gap-3"><span className="text-slate-700">{SCOPE_LABELS[scope] || scope}</span><span className="font-figures font-bold">{count}</span></li>
+                  <li key={scope} className="flex justify-between gap-3"><span className="text-white/85">{SCOPE_LABELS[scope] || scope}</span><span className="font-figures font-bold">{count}</span></li>
                 ))}
               </ul>
             )}
@@ -121,19 +121,19 @@ export default function SystemSection({ health, merchants }) {
       <motion.div variants={rise}>
         <Panel title="Journal des actions de l'administration" icon={Clock}>
           {audit.length === 0 ? (
-            <p className="py-4 text-center text-sm text-slate-500">Aucune action pour le moment. Les changements d'offre, suspensions et suppressions d'avis apparaîtront ici.</p>
+            <p className="py-4 text-center text-sm text-white/55">Aucune action pour le moment. Les changements d'offre, suspensions et suppressions d'avis apparaîtront ici.</p>
           ) : (
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-white/[0.06]">
               {audit.map((a) => {
-                const meta = ACTION_META[a.action] || { label: a.action, icon: Clock, tone: 'bg-slate-100 text-slate-700' };
+                const meta = ACTION_META[a.action] || { label: a.action, icon: Clock, tone: 'bg-white/[0.07] text-white/85' };
                 return (
                   <li key={a.id} className="flex items-start gap-3 py-2.5">
                     <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${meta.tone}`}><meta.icon className="h-4 w-4" /></span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-semibold text-slate-900">{meta.label}</p>
-                      <p className="truncate text-xs text-slate-600">{auditDetail(a, nameOf(a.target))}</p>
+                      <p className="text-sm font-semibold text-white">{meta.label}</p>
+                      <p className="truncate text-xs text-white/70">{auditDetail(a, nameOf(a.target))}</p>
                     </div>
-                    <div className="shrink-0 text-right text-[11px] text-slate-400"><p>{dateTime(a.created_at)}</p><p className="max-w-[140px] truncate">{a.admin_email || ''}</p></div>
+                    <div className="shrink-0 text-right text-[11px] text-white/45"><p>{dateTime(a.created_at)}</p><p className="max-w-[140px] truncate">{a.admin_email || ''}</p></div>
                   </li>
                 );
               })}

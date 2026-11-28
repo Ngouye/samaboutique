@@ -14,22 +14,22 @@ const EVENT_LABELS = {
 };
 
 const STATUS = {
-  sent: { label: 'Envoyé', icon: CircleCheck, cls: 'bg-emerald-50 text-emerald-700 ring-emerald-200' },
-  pending: { label: 'En attente', icon: Clock, cls: 'bg-slate-50 text-slate-600 ring-slate-200' },
-  sending: { label: 'Envoi…', icon: Clock, cls: 'bg-sky-50 text-sky-700 ring-sky-200' },
-  failed: { label: 'Échec', icon: CircleX, cls: 'bg-rose-50 text-rose-700 ring-rose-200' },
-  expired: { label: 'Expiré', icon: Hourglass, cls: 'bg-amber-50 text-amber-700 ring-amber-200' },
+  sent: { label: 'Envoyé', icon: CircleCheck, cls: 'bg-emerald-400/10 text-emerald-300 ring-emerald-400/25' },
+  pending: { label: 'En attente', icon: Clock, cls: 'bg-white/[0.04] text-white/70 ring-white/10' },
+  sending: { label: 'Envoi…', icon: Clock, cls: 'bg-sky-400/10 text-sky-300 ring-sky-400/25' },
+  failed: { label: 'Échec', icon: CircleX, cls: 'bg-rose-400/10 text-rose-300 ring-rose-400/25' },
+  expired: { label: 'Expiré', icon: Hourglass, cls: 'bg-amber-400/10 text-amber-200 ring-amber-400/25' },
 };
 
 function SettingRow({ icon: Icon, title, text, checked, onChange, disabled }) {
   return (
-    <div className={`flex items-center gap-4 rounded-2xl bg-slate-50/70 p-4 ring-1 ring-slate-200/70 ${disabled ? 'opacity-60' : ''}`}>
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-slate-600 shadow-sm ring-1 ring-slate-200/70">
+    <div className={`flex items-center gap-4 rounded-2xl bg-white/[0.03] p-4 ring-1 ring-white/10 ${disabled ? 'opacity-60' : ''}`}>
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.05] text-white/70 shadow-sm ring-1 ring-white/10">
         <Icon className="h-5 w-5" />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-bold text-slate-900">{title}</p>
-        <p className="text-xs text-slate-500">{text}</p>
+        <p className="text-sm font-bold text-white">{title}</p>
+        <p className="text-xs text-white/55">{text}</p>
       </div>
       <Toggle checked={checked} onChange={disabled ? () => {} : onChange} label={title} />
     </div>
@@ -79,21 +79,21 @@ export function WhatsAppSettingsCard({ merchant, userId, showToast }) {
       </div>
 
       <div className="mt-5">
-        <p className="mb-2 text-xs font-bold uppercase tracking-widest text-slate-400">Derniers messages</p>
+        <p className="mb-2 text-xs font-bold uppercase tracking-widest text-white/45">Derniers messages</p>
         {log === null ? (
-          <div className="h-16 animate-pulse rounded-2xl bg-slate-100" />
+          <div className="h-16 animate-pulse rounded-2xl bg-white/[0.07]" />
         ) : log.length === 0 ? (
-          <p className="rounded-2xl bg-slate-50 px-4 py-3 text-sm text-slate-500">Aucun message pour l'instant : ils apparaîtront ici dès votre prochaine commande.</p>
+          <p className="rounded-2xl bg-white/[0.04] px-4 py-3 text-sm text-white/55">Aucun message pour l'instant : ils apparaîtront ici dès votre prochaine commande.</p>
         ) : (
-          <ul className="divide-y divide-slate-100 overflow-hidden rounded-2xl ring-1 ring-slate-200/70">
+          <ul className="divide-y divide-white/[0.06] overflow-hidden rounded-2xl ring-1 ring-white/10">
             {log.map((n, i) => {
               const meta = EVENT_LABELS[n.event] || { label: n.event, to: '' };
               const st = STATUS[n.status] || STATUS.pending;
               return (
-                <motion.li key={n.id} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }} className="flex items-center gap-3 bg-white px-4 py-2.5 text-sm">
+                <motion.li key={n.id} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }} className="flex items-center gap-3 bg-white/[0.05] px-4 py-2.5 text-sm">
                   <span className="min-w-0 flex-1">
-                    <span className="font-semibold text-slate-800">{meta.label}</span>
-                    <span className="ml-2 text-xs text-slate-400">{meta.to} · {timeAgo(n.created_at)}</span>
+                    <span className="font-semibold text-white">{meta.label}</span>
+                    <span className="ml-2 text-xs text-white/45">{meta.to} · {timeAgo(n.created_at)}</span>
                   </span>
                   <span title={n.last_error || ''} className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold ring-1 ${st.cls}`}>
                     <st.icon className="h-3 w-3" /> {st.label}
@@ -133,7 +133,7 @@ export function DirectoryToggle({ location, onChange, showToast }) {
         disabled={saving}
       />
       {location?.is_public && (
-        <a href="/boutiques" target="_blank" rel="noreferrer" className="mt-2 inline-block text-xs font-bold text-brand-700 underline underline-offset-2">Voir l'annuaire →</a>
+        <a href="/boutiques" target="_blank" rel="noreferrer" className="mt-2 inline-block text-xs font-bold text-[#b3a8ff] underline underline-offset-2">Voir l'annuaire →</a>
       )}
     </div>
   );

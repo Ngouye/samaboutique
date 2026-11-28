@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Crown, Store, TrendingUp, Sparkles, LoaderCircle, CalendarDays, Gift } from 'lucide-react';
 import { PLAN_META } from './ShopsMap';
+import { NIGHT_PLAN } from '../night/theme';
 
 const PLANS = [
   { id: 'debutant', icon: Store, price: 0, text: '10 produits, 1 livreur' },
@@ -58,28 +59,28 @@ export default function SubscriptionDialog({ merchant, onClose, onSave }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 30 }}
           transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-          className="relative flex max-h-[92dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-[1.75rem] bg-white shadow-2xl sm:rounded-[1.75rem]"
+          className="relative flex max-h-[92dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-[1.75rem] bg-[#100e2a] text-white shadow-2xl ring-1 ring-white/10 sm:rounded-[1.75rem]"
         >
-          <div className="flex items-center gap-3 border-b border-slate-100 px-6 py-5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-700"><Crown className="h-5 w-5" /></span>
+          <div className="flex items-center gap-3 border-b border-white/[0.06] px-6 py-5">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-400/10 text-amber-200"><Crown className="h-5 w-5" /></span>
             <div className="min-w-0 flex-1">
-              <h2 id="sub-title" className="font-ledger text-2xl leading-tight text-ink">Changer l'offre</h2>
-              <p className="truncate text-sm text-slate-500">{merchant.shop_name} · actuellement {PLAN_META[merchant.subscription_plan]?.label || 'Débutant'}{merchant.subscription_end_date ? ` jusqu'au ${dateFr(merchant.subscription_end_date)}` : ''}</p>
+              <h2 id="sub-title" className="font-ledger text-2xl leading-tight text-white">Changer l'offre</h2>
+              <p className="truncate text-sm text-white/55">{merchant.shop_name} · actuellement {PLAN_META[merchant.subscription_plan]?.label || 'Débutant'}{merchant.subscription_end_date ? ` jusqu'au ${dateFr(merchant.subscription_end_date)}` : ''}</p>
             </div>
-            <button onClick={onClose} disabled={saving} className="rounded-full bg-slate-100 p-2 text-slate-500 hover:bg-slate-200" aria-label="Fermer"><X className="h-5 w-5" /></button>
+            <button onClick={onClose} disabled={saving} className="rounded-full bg-white/[0.07] p-2 text-white/55 hover:bg-white/15" aria-label="Fermer"><X className="h-5 w-5" /></button>
           </div>
 
           <div className="space-y-5 overflow-y-auto px-6 py-5">
             <fieldset>
-              <legend className="mb-2 text-sm font-semibold text-slate-800">Forfait</legend>
+              <legend className="mb-2 text-sm font-semibold text-white">Forfait</legend>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-3" role="radiogroup">
                 {PLANS.map((p) => {
                   const active = plan === p.id;
                   return (
                     <button key={p.id} type="button" role="radio" aria-checked={active} onClick={() => setPlan(p.id)}
-                      className={`rounded-xl border p-3 text-left transition-colors ${active ? 'border-brand-500 bg-brand-50 ring-1 ring-brand-500' : 'border-slate-200 hover:border-slate-300'}`}>
-                      <span className="flex items-center gap-2 text-sm font-bold text-ink"><p.icon className="h-4 w-4" style={{ color: PLAN_META[p.id].color }} /> {PLAN_META[p.id].label}</span>
-                      <span className="mt-0.5 block text-xs text-slate-500">{p.price ? `${fmt(p.price)} F / mois` : 'Gratuit'} · {p.text}</span>
+                      className={`rounded-xl border p-3 text-left transition-colors ${active ? 'border-brand-500 bg-[#8a7cf1]/15 ring-1 ring-brand-500' : 'border-white/10 hover:border-white/25'}`}>
+                      <span className="flex items-center gap-2 text-sm font-bold text-white"><p.icon className="h-4 w-4" style={{ color: NIGHT_PLAN[p.id] }} /> {PLAN_META[p.id].label}</span>
+                      <span className="mt-0.5 block text-xs text-white/55">{p.price ? `${fmt(p.price)} F / mois` : 'Gratuit'} · {p.text}</span>
                     </button>
                   );
                 })}
@@ -88,11 +89,11 @@ export default function SubscriptionDialog({ merchant, onClose, onSave }) {
 
             {plan !== 'debutant' && (
               <fieldset>
-                <legend className="mb-2 text-sm font-semibold text-slate-800">Durée ajoutée</legend>
+                <legend className="mb-2 text-sm font-semibold text-white">Durée ajoutée</legend>
                 <div className="grid grid-cols-4 gap-2">
                   {MONTHS.map((m) => (
                     <button key={m} type="button" onClick={() => setMonths(m)} aria-pressed={months === m}
-                      className={`rounded-xl border py-2.5 text-sm font-bold transition-colors ${months === m ? 'border-ink bg-ink text-white' : 'border-slate-200 text-slate-700 hover:border-slate-300'}`}>
+                      className={`rounded-xl border py-2.5 text-sm font-bold transition-colors ${months === m ? 'border-[#f6c768] bg-[#f6c768]/15 text-[#f9d784]' : 'border-white/10 text-white/85 hover:border-white/25'}`}>
                       {m} mois
                     </button>
                   ))}
@@ -100,22 +101,22 @@ export default function SubscriptionDialog({ merchant, onClose, onSave }) {
               </fieldset>
             )}
 
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm">
+            <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4 text-sm">
               {plan === 'debutant' ? (
-                <p className="text-slate-700">La boutique repasse sur le forfait gratuit, sans date de fin. Au-delà de 10 produits, elle ne pourra plus en ajouter.</p>
+                <p className="text-white/85">La boutique repasse sur le forfait gratuit, sans date de fin. Au-delà de 10 produits, elle ne pourra plus en ajouter.</p>
               ) : (
                 <>
-                  <p className="flex items-center gap-2 font-semibold text-slate-800"><CalendarDays className="h-4 w-4 text-brand-600" /> Nouvelle fin : {dateFr(end)}</p>
-                  <p className="mt-1 flex items-center gap-2 text-slate-600"><Gift className="h-4 w-4 text-amber-600" /> Offert : {fmt(value)} FCFA de forfait, sans paiement de la boutique.</p>
+                  <p className="flex items-center gap-2 font-semibold text-white"><CalendarDays className="h-4 w-4 text-[#b3a8ff]" /> Nouvelle fin : {dateFr(end)}</p>
+                  <p className="mt-1 flex items-center gap-2 text-white/70"><Gift className="h-4 w-4 text-amber-300" /> Offert : {fmt(value)} FCFA de forfait, sans paiement de la boutique.</p>
                 </>
               )}
-              <p className="mt-2 text-xs text-slate-400">L'action est notée dans le journal de l'administration.</p>
+              <p className="mt-2 text-xs text-white/45">L'action est notée dans le journal de l'administration.</p>
             </div>
           </div>
 
-          <div className="flex flex-col-reverse gap-2 border-t border-slate-100 bg-slate-50 px-6 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:flex-row sm:justify-end">
-            <button onClick={onClose} disabled={saving} className="rounded-full px-5 py-3 text-sm font-bold text-slate-500 hover:bg-slate-100">Annuler</button>
-            <button onClick={submit} disabled={saving} className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-bold text-white hover:bg-brand-800 disabled:opacity-60">
+          <div className="flex flex-col-reverse gap-2 border-t border-white/[0.06] bg-white/[0.04] px-6 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:flex-row sm:justify-end">
+            <button onClick={onClose} disabled={saving} className="rounded-full px-5 py-3 text-sm font-bold text-white/55 hover:bg-white/10">Annuler</button>
+            <button onClick={submit} disabled={saving} className="inline-flex items-center justify-center gap-2 btn-gold rounded-full px-5 py-3 text-sm font-extrabold disabled:opacity-60">
               {saving ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Crown className="h-4 w-4" />} Appliquer l'offre
             </button>
           </div>

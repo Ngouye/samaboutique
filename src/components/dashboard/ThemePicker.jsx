@@ -11,7 +11,7 @@ export default function ThemePicker({ value, onChange, shopUrl }) {
       {SHOP_THEMES.map((t) => {
         const active = value === t.id;
         return (
-          <div key={t.id} className={`group relative overflow-hidden rounded-2xl border-2 bg-white transition-colors ${active ? 'border-brand-600' : 'border-slate-200 hover:border-slate-300'}`}>
+          <div key={t.id} className={`group relative overflow-hidden rounded-2xl border-2 bg-white/[0.05] transition-colors ${active ? 'border-brand-600' : 'border-white/10 hover:border-white/25'}`}>
             <motion.button
               type="button"
               role="radio"
@@ -52,10 +52,10 @@ export default function ThemePicker({ value, onChange, shopUrl }) {
               <span className="block px-3 pb-3 pt-2.5 sm:px-3.5 sm:pb-3.5 sm:pt-3">
                 <span className="flex items-center gap-2">
                   <span className="h-3 w-3 rounded-full ring-1 ring-black/10" style={{ background: t.accent }} />
-                  <span className="truncate font-bold text-slate-900">{t.name}</span>
+                  <span className="truncate font-bold text-white">{t.name}</span>
                 </span>
-                <span className="mt-0.5 block text-xs text-slate-500">{t.style}</span>
-                <span className="mt-1 block text-xs font-semibold leading-snug text-slate-700">Idéal : {t.idealFor}</span>
+                <span className="mt-0.5 block text-xs text-white/55">{t.style}</span>
+                <span className="mt-1 block text-xs font-semibold leading-snug text-white/85">Idéal : {t.idealFor}</span>
               </span>
             </motion.button>
             {shopUrl && (
@@ -63,7 +63,7 @@ export default function ThemePicker({ value, onChange, shopUrl }) {
                 href={`${shopUrl}?theme=${t.id}`}
                 target="_blank"
                 rel="noreferrer"
-                className="absolute left-1.5 top-1.5 inline-flex min-h-9 items-center gap-1 rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold text-slate-800 shadow-sm backdrop-blur transition-colors hover:bg-white"
+                className="absolute left-1.5 top-1.5 inline-flex min-h-9 items-center gap-1 rounded-full bg-[#0c0a24]/75 ring-1 ring-white/15 backdrop-blur px-3 py-1.5 text-xs font-bold text-white shadow-sm backdrop-blur transition-colors hover:bg-white/[0.09]"
               >
                 Aperçu <ExternalLink className="h-3 w-3" />
               </a>

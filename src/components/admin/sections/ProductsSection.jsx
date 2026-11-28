@@ -1,35 +1,33 @@
 import { useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
 import { Package, Eye, PackageX, TrendingUp, ImageOff, Star, Pencil, CalendarDays } from 'lucide-react';
 import { StatGrid, StatTile, Toolbar, SearchBox, Select, Chips, DataTable } from '../AdminKit';
-import { ChartCard, BarList } from '../../dashboard/Charts';
-import { rise } from '../../dashboard/ui';
+import { NightPanel, RankList } from '../../night/NightKit';
+import { NIGHT } from '../../night/theme';
 import { fmt, compact } from '../../dashboard/analytics';
-import { BRAND } from '../../../utils/brand';
 import { productState, formatSchedule } from '../../../utils/productVisibility';
 import { thumbUrl, fallbackToFull } from '../../../utils/imageUpload';
 import { productsSummary } from '../../../utils/adminData';
 
 function Visibility({ product }) {
   const st = productState(product);
-  if (st === 'live') return <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> En ligne</span>;
-  if (st === 'scheduled') return <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-800"><CalendarDays className="h-3 w-3" /> {formatSchedule(product.publish_at)}</span>;
-  return <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600"><Pencil className="h-3 w-3" /> Brouillon</span>;
+  if (st === 'live') return <span className="inline-flex items-center gap-1 rounded-full bg-emerald-400/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-300"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> En ligne</span>;
+  if (st === 'scheduled') return <span className="inline-flex items-center gap-1 rounded-full bg-[#8a7cf1]/15 px-2 py-0.5 text-[11px] font-semibold text-[#c9c1ff]"><CalendarDays className="h-3 w-3" /> {formatSchedule(product.publish_at)}</span>;
+  return <span className="inline-flex items-center gap-1 rounded-full bg-white/[0.07] px-2 py-0.5 text-[11px] font-semibold text-white/70"><Pencil className="h-3 w-3" /> Brouillon</span>;
 }
 
 function Thumb({ product }) {
   return (
-    <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-slate-100">
+    <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white/[0.07]">
       {product.image_url
         ? <img src={thumbUrl(product.image_url)} onError={fallbackToFull(product.image_url)} alt="" loading="lazy" className="h-full w-full object-cover" />
-        : <ImageOff className="h-5 w-5 text-slate-300" />}
+        : <ImageOff className="h-5 w-5 text-white/30" />}
     </span>
   );
 }
 
 function StockTag({ stock }) {
   const n = Number(stock) || 0;
-  const cls = n <= 0 ? 'bg-red-50 text-red-700' : n <= 5 ? 'bg-amber-50 text-amber-800' : 'bg-slate-100 text-slate-700';
+  const cls = n <= 0 ? 'bg-red-400/10 text-red-300' : n <= 5 ? 'bg-amber-400/10 text-amber-200' : 'bg-white/[0.07] text-white/85';
   return <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-bold ${cls}`}>{n <= 0 ? 'Rupture' : n}</span>;
 }
 
@@ -73,17 +71,13 @@ export default function ProductsSection({ products, onOpenMerchant }) {
         <StatTile label="Articles vendus" value={fmt(s.unitsSold)} sub={`${s.neverSold} produit${s.neverSold > 1 ? 's' : ''} jamais vendu${s.neverSold > 1 ? 's' : ''}`} icon={TrendingUp} gradient="amber" />
       </StatGrid>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <motion.div variants={rise}>
-          <ChartCard className="h-full" title="Produits les plus vendus" subtitle="Articles livrés, toutes boutiques" table={{ columns: [{ key: 'label', label: 'Produit' }, { key: 'shop', label: 'Boutique' }, { key: 'value', label: 'Vendus', align: 'right' }], rows: s.topSold }}>
-            <BarList items={s.topSold} color={BRAND.signature} formatValue={(v) => `${v}`} detail={(p) => `${p.shop} · ${compact(p.revenue)} F`} emptyText="Aucune vente livrée pour le moment." animationKey="top-products" />
-          </ChartCard>
-        </motion.div>
-        <motion.div variants={rise}>
-          <ChartCard className="h-full" title="Catégories" subtitle="Nombre de produits" table={{ columns: [{ key: 'label', label: 'Catégorie' }, { key: 'value', label: 'Produits', align: 'right' }], rows: s.categories }}>
-            <BarList items={s.categories} color="#2a78d6" formatValue={(v) => `${v}`} detail={(c) => `${Math.round((c.value / Math.max(1, s.total)) * 100)} % du catalogue`} emptyText="Aucun produit." animationKey="categories" />
-          </ChartCard>
-        </motion.div>
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <NightPanel title="Produits les plus vendus" dot={NIGHT.gold} subtitle="Articles livrés, toutes boutiques" table={{ columns: [{ key: 'label', label: 'Produit' }, { key: 'shop', label: 'Boutique' }, { key: 'value', label: 'Vendus', align: 'right' }], rows: s.topSold }}>
+          <RankList items={s.topSold.map((p, i) => ({ ...p, key: `${i}-${p.label}` }))} color={NIGHT.gold} format={(v) => fmt(v)} detail={(p) => `${compact(p.revenue)} F`} empty="Aucune vente livrée pour le moment." />
+        </NightPanel>
+        <NightPanel title="Catégories" dot={NIGHT.indigo} subtitle="Nombre de produits" table={{ columns: [{ key: 'label', label: 'Catégorie' }, { key: 'value', label: 'Produits', align: 'right' }], rows: s.categories }}>
+          <RankList items={s.categories} color={NIGHT.indigo} format={(v) => fmt(v)} detail={(c) => `${Math.round((c.value / Math.max(1, s.total)) * 100)} %`} empty="Aucun produit." />
+        </NightPanel>
       </div>
 
       <Toolbar>
@@ -114,23 +108,23 @@ export default function ProductsSection({ products, onOpenMerchant }) {
         onRowClick={(p) => onOpenMerchant(p.merchant_id)}
         empty="Aucun produit ne correspond."
         columns={[
-          { key: 'name', label: 'Produit', render: (p) => <div className="flex items-center gap-3"><Thumb product={p} /><div className="min-w-0"><p className="max-w-[220px] truncate font-bold text-slate-900">{p.name}</p><p className="text-xs text-slate-500">{p.category || 'Sans catégorie'}</p></div></div> },
+          { key: 'name', label: 'Produit', render: (p) => <div className="flex items-center gap-3"><Thumb product={p} /><div className="min-w-0"><p className="max-w-[220px] truncate font-bold text-white">{p.name}</p><p className="text-xs text-white/55">{p.category || 'Sans catégorie'}</p></div></div> },
           { key: 'shop', label: 'Boutique', render: (p) => <p className="max-w-[160px] truncate text-sm font-semibold">{p.shop_name}</p> },
           { key: 'price', label: 'Prix', align: 'right', render: (p) => <p className="font-semibold">{fmt(p.price_fcfa)} F</p> },
           { key: 'stock', label: 'Stock', align: 'right', render: (p) => <StockTag stock={p.stock} /> },
-          { key: 'sold', label: 'Ventes', align: 'right', render: (p) => <><p className="font-bold">{fmt(p.units_sold)}</p><p className="text-xs text-slate-500">{compact(p.revenue_fcfa)} F</p></> },
-          { key: 'rating', label: 'Avis', align: 'right', render: (p) => (Number(p.reviews_count) ? <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-700"><Star className="h-3.5 w-3.5 fill-current" /> {Number(p.rating).toFixed(1).replace('.', ',')} <span className="font-normal text-slate-400">({p.reviews_count})</span></span> : <span className="text-xs text-slate-400">—</span>) },
+          { key: 'sold', label: 'Ventes', align: 'right', render: (p) => <><p className="font-bold">{fmt(p.units_sold)}</p><p className="text-xs text-white/55">{compact(p.revenue_fcfa)} F</p></> },
+          { key: 'rating', label: 'Avis', align: 'right', render: (p) => (Number(p.reviews_count) ? <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-200"><Star className="h-3.5 w-3.5 fill-current" /> {Number(p.rating).toFixed(1).replace('.', ',')} <span className="font-normal text-white/45">({p.reviews_count})</span></span> : <span className="text-xs text-white/45">—</span>) },
           { key: 'vis', label: 'Visibilité', render: (p) => <Visibility product={p} /> },
         ]}
         mobileRow={(p) => (
           <div className="flex items-center gap-3">
             <Thumb product={p} />
             <div className="min-w-0 flex-1">
-              <p className="truncate font-bold text-slate-900">{p.name}</p>
-              <p className="truncate text-xs text-slate-500">{p.shop_name} · {fmt(p.price_fcfa)} F</p>
+              <p className="truncate font-bold text-white">{p.name}</p>
+              <p className="truncate text-xs text-white/55">{p.shop_name} · {fmt(p.price_fcfa)} F</p>
               <div className="mt-1.5 flex flex-wrap items-center gap-1.5"><Visibility product={p} /><StockTag stock={p.stock} /></div>
             </div>
-            <div className="shrink-0 text-right"><p className="font-figures font-bold">{fmt(p.units_sold)}</p><p className="text-[11px] text-slate-500">vendus</p></div>
+            <div className="shrink-0 text-right"><p className="font-figures font-bold">{fmt(p.units_sold)}</p><p className="text-[11px] text-white/55">vendus</p></div>
           </div>
         )}
       />

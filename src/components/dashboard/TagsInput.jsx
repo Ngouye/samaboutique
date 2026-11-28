@@ -11,7 +11,7 @@ export function TagsInput({ value = [], onChange }) {
     setDraft('');
   };
   return (
-    <div className="flex min-h-[50px] flex-wrap items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-2.5 py-2 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition focus-within:border-brand-600 focus-within:ring-4 focus-within:ring-brand-600/15">
+    <div className="flex min-h-[50px] flex-wrap items-center gap-1.5 rounded-xl border border-white/20 bg-white/[0.05] px-2.5 py-2 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition focus-within:border-brand-600 focus-within:ring-4 focus-within:ring-brand-600/15">
       <AnimatePresence initial={false}>
         {value.map((tag) => (
           <motion.span
@@ -20,11 +20,11 @@ export function TagsInput({ value = [], onChange }) {
             initial={{ scale: 0.6, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.6, opacity: 0 }}
-            className="inline-flex items-center gap-1 rounded-lg bg-brand-50 px-2 py-1 text-xs font-bold text-brand-800 ring-1 ring-brand-200"
+            className="inline-flex items-center gap-1 rounded-lg bg-[#8a7cf1]/15 px-2 py-1 text-xs font-bold text-[#c9c1ff] ring-1 ring-[#8a7cf1]/35"
           >
             <Hash className="h-3 w-3 opacity-60" />
             {tag}
-            <button type="button" onClick={() => onChange(value.filter((t) => t !== tag))} className="rounded p-0.5 hover:bg-brand-100" aria-label={`Retirer ${tag}`}>
+            <button type="button" onClick={() => onChange(value.filter((t) => t !== tag))} className="rounded p-0.5 hover:bg-[#8a7cf1]/25" aria-label={`Retirer ${tag}`}>
               <X className="h-3 w-3" />
             </button>
           </motion.span>
@@ -43,7 +43,7 @@ export function TagsInput({ value = [], onChange }) {
         }}
         onBlur={add}
         placeholder={value.length ? 'Ajouter…' : 'Ex : boubou, tabaski, bazin'}
-        className="min-h-9 min-w-[8rem] flex-1 bg-transparent px-1 py-1 text-base outline-none placeholder:text-slate-400 md:text-sm"
+        className="min-h-9 min-w-[8rem] flex-1 bg-transparent px-1 py-1 text-base outline-none placeholder:text-white/35 md:text-sm"
       />
     </div>
   );
