@@ -262,7 +262,7 @@ function FootContact({ href, external, icon: Icon, label, value }) {
     <>
       <span className={FOOT_TILE}><Icon className="h-4 w-4" /></span>
       <span className="min-w-0">
-        <span className="block text-[11px] font-bold uppercase tracking-wider text-white/40">{label}</span>
+        <span className="block text-[11px] font-bold uppercase tracking-wider text-white/60">{label}</span>
         <span className="block truncate font-semibold text-white/85 group-hover:text-white">{value}</span>
       </span>
     </>
@@ -285,7 +285,7 @@ export function ShopFooter({ merchant, contact, socials, rating, rayons, zones, 
   const cta = 'sh-r-md inline-flex min-h-11 flex-1 items-center justify-center gap-2 px-4 text-sm font-extrabold transition sm:flex-none';
 
   return (
-    <footer className="sh-panel relative overflow-hidden pb-10 pt-12 md:pt-14">
+    <footer id="pied-de-page" className="sh-panel relative overflow-hidden pb-10 pt-12 md:pt-14">
       <div aria-hidden="true" className="pointer-events-none absolute -top-48 left-1/2 h-96 w-[56rem] max-w-[160%] -translate-x-1/2 rounded-full opacity-20 blur-3xl" style={{ background: 'var(--shop-panel-accent)' }} />
 
       {/* Bandeau « une question ? » */}
@@ -296,7 +296,7 @@ export function ShopFooter({ merchant, contact, socials, rating, rayons, zones, 
               <span className="theme-gradient sh-r-md flex h-12 w-12 shrink-0 items-center justify-center shadow-lg"><ChatText className="h-6 w-6" /></span>
               <div>
                 <p className="text-lg font-extrabold text-white md:text-xl">Une question avant de commander ?</p>
-                <p className="mt-0.5 text-sm text-white/60">{name} vous répond par WhatsApp, téléphone ou e-mail.</p>
+                <p className="mt-0.5 text-sm text-white/70">{name} vous répond par WhatsApp, téléphone ou e-mail.</p>
               </div>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -308,7 +308,7 @@ export function ShopFooter({ merchant, contact, socials, rating, rayons, zones, 
         </div>
       )}
 
-      <div className="relative mx-auto mt-12 grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-4 text-sm text-white/60 sm:px-6 md:grid-cols-4 lg:grid-cols-12 lg:px-8">
+      <div className="relative mx-auto mt-12 grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-4 text-sm text-white/75 sm:px-6 md:grid-cols-4 lg:grid-cols-12 lg:px-8">
         {/* Identité */}
         <div className="col-span-2 md:col-span-4 lg:col-span-3">
           <div className="flex items-center gap-3">
@@ -319,7 +319,7 @@ export function ShopFooter({ merchant, contact, socials, rating, rayons, zones, 
             <p className="mt-3 flex items-center gap-1.5 text-white/80">
               {[1, 2, 3, 4, 5].map((i) => <Star key={i} className={`h-4 w-4 ${i <= Math.round(rating.avg) ? 'text-amber-300' : 'text-white/20'}`} />)}
               <span className="ml-1 font-bold text-white">{ratingLabel(rating)}</span>
-              <span className="text-white/50">· {rating.count} avis</span>
+              <span className="text-white/65">· {rating.count} avis</span>
             </p>
           )}
           <p className="mt-4 line-clamp-3 max-w-sm leading-relaxed">{merchant?.description || 'Découvrez notre sélection de produits, commandez en ligne et faites-vous livrer.'}</p>
@@ -344,7 +344,7 @@ export function ShopFooter({ merchant, contact, socials, rating, rayons, zones, 
                 return (
                   <li key={r.name} className="min-w-0">
                     <button type="button" onClick={() => onCategory(r.name)} className={FOOT_LINK}>
-                      <Icon className="h-4 w-4 shrink-0 text-white/40" /><span className="truncate">{r.name}</span>
+                      <Icon className="h-4 w-4 shrink-0 text-white/55" /><span className="truncate">{r.name}</span>
                     </button>
                   </li>
                 );
@@ -387,11 +387,11 @@ export function ShopFooter({ merchant, contact, socials, rating, rayons, zones, 
       <div className="relative mx-auto mt-12 max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 border-t border-white/10 pt-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-1 w-full text-[11px] font-bold uppercase tracking-widest text-white/40 sm:w-auto">Paiements acceptés</span>
+            <span className="mr-1 w-full text-[11px] font-bold uppercase tracking-widest text-white/60 sm:w-auto">Paiements acceptés</span>
             <span className={FOOT_CHIP}><span className="flex h-6 w-6 items-center justify-center rounded-lg bg-white/10"><Banknote className="h-4 w-4" /></span> À la livraison</span>
             {MOBILE_CHANNELS.map((c) => <span key={c.id} className={FOOT_CHIP}><PayLogo channel={c} size="h-6 w-6" /> {c.label}</span>)}
           </div>
-          <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-white/60">
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-white/75">
             {zones.length > 0 && (
               <button type="button" onClick={onDelivery} className="inline-flex items-center gap-2 transition-colors hover:text-white">
                 <Truck className="h-4 w-4" /> Livraison dans {plural(zones.length, 'zone')}{minPrice ? ` · dès ${fmtF(minPrice)}` : ''}
@@ -402,7 +402,7 @@ export function ShopFooter({ merchant, contact, socials, rating, rayons, zones, 
         </div>
       </div>
 
-      <div className="relative mx-auto mt-8 flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-white/10 px-4 pt-6 text-xs text-white/50 sm:px-6 md:flex-row lg:px-8">
+      <div className="relative mx-auto mt-8 flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-white/10 px-4 pt-6 text-xs text-white/65 sm:px-6 md:flex-row lg:px-8">
         <p>&copy; {new Date().getFullYear()} {name}. Tous droits réservés.</p>
         <div className="flex flex-wrap items-center justify-center gap-2">
           <button type="button" onClick={onShare} className="inline-flex items-center gap-2 rounded-full bg-white/5 px-4 py-2 transition-colors hover:bg-white/10 hover:text-white">

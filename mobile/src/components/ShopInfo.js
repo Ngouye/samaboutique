@@ -8,6 +8,7 @@ import { categoryIcon, categoryToneIndex } from '../lib/categories';
 import { MOBILE_CHANNELS, DEPOSIT_PERCENT } from '../lib/shared';
 import { depositAvailable } from '../lib/order';
 import { COLORS, RADIUS, SHADOW, SOFT, sheet } from '../theme';
+import { onColor } from '../lib/format';
 import OperatorBadge from './OperatorBadge';
 
 // Pastilles des réseaux, aux couleurs des marques
@@ -36,24 +37,24 @@ export function SocialBadge({ network, size = 40 }) {
 // Ouvre un lien (WhatsApp, appel, e-mail, carte, réseau) ; prévient si le téléphone ne sait pas l'ouvrir.
 export const openLink = (url) => Linking.openURL(url).catch(() => Alert.alert('Lien impossible à ouvrir', 'Aucune application de ce téléphone ne peut ouvrir ce lien.'));
 
-function ContactRow({ icon, tint, label, value, action, onPress, last }) {
+function ContactRow({ icon, tint, fg = '#fff', label, value, action, onPress, last }) {
   return (
     <Pressable onPress={onPress} style={({ pressed }) => [styles.row, !last && styles.rowLine, pressed && { opacity: 0.7 }]} accessibilityRole="button" accessibilityLabel={`${action} : ${value}`}>
-      <View style={[styles.rowIcon, { backgroundColor: tint }]}><Ionicons name={icon} size={19} color="#fff" /></View>
+      <View style={[styles.rowIcon, { backgroundColor: tint }]}><Ionicons name={icon} size={19} color={fg} /></View>
       <View style={{ flex: 1, minWidth: 0 }}>
         <Text style={styles.rowLabel}>{label}</Text>
         <Text style={styles.rowValue} numberOfLines={1}>{value}</Text>
       </View>
-      <View style={[styles.rowAction, { backgroundColor: tint }]}><Text style={styles.rowActionText}>{action}</Text></View>
+      <View style={[styles.rowAction, { backgroundColor: tint }]}><Text style={[styles.rowActionText, { color: fg }]}>{action}</Text></View>
     </Pressable>
   );
 }
 
-function Card({ icon, title, sub, children }) {
+function Card({ icon, title, sub, tint = COLORS.brand, children }) {
   return (
     <View style={styles.card}>
       <View style={styles.cardHead}>
-        <View style={styles.cardIcon}><Ionicons name={icon} size={18} color={COLORS.brand} /></View>
+        <View style={[styles.cardIcon, { backgroundColor: `${tint}26` }]}><Ionicons name={icon} size={18} color={tint} /></View>
         <View style={{ flex: 1 }}>
           <Text style={styles.cardTitle}>{title}</Text>
           {sub ? <Text style={styles.cardSub}>{sub}</Text> : null}
@@ -70,7 +71,7 @@ export default function ShopInfo({ merchant, contact, socials, rayons, accent, o
 
   const rows = [
     contact.whatsapp && { key: 'wa', icon: 'logo-whatsapp', tint: '#25D366', label: 'WhatsApp', value: contact.phoneLabel, action: 'Écrire', onPress: onWhatsApp },
-    contact.call && { key: 'tel', icon: 'call', tint: accent, label: 'Téléphone', value: contact.phoneLabel, action: 'Appeler', onPress: () => openLink(contact.call) },
+    contact.call && { key: 'tel', icon: 'call', tint: accent, fg: onColor(accent), label: 'Téléphone', value: contact.phoneLabel, action: 'Appeler', onPress: () => openLink(contact.call) },
     contact.mail && { key: 'mail', icon: 'mail', tint: '#0ea5e9', label: 'E-mail', value: contact.email, action: 'Écrire', onPress: () => openLink(contact.mail) },
     contact.address && { key: 'map', icon: 'location', tint: '#f59e0b', label: 'Adresse', value: contact.address, action: 'Itinéraire', onPress: () => openLink(contact.directions) },
   ].filter(Boolean);
@@ -83,13 +84,13 @@ export default function ShopInfo({ merchant, contact, socials, rayons, accent, o
       </View>
 
       {rows.length ? (
-        <Card icon="chatbubble-ellipses-outline" title="Coordonnées" sub="Réponse la plus rapide sur WhatsApp">
+        <Card tint={accent} icon="chatbubble-ellipses-outline" title="Coordonnées" sub="Réponse la plus rapide sur WhatsApp">
           {rows.map(({ key, ...r }, i) => <ContactRow key={key} {...r} last={i === rows.length - 1} />)}
         </Card>
       ) : null}
 
       {socials.length ? (
-        <Card icon="share-social-outline" title="Suivez-nous" sub="Nouveautés, promotions et coulisses">
+        <Card tint={accent} icon="share-social-outline" title="Suivez-nous" sub="Nouveautés, promotions et coulisses">
           <View style={{ gap: 8 }}>
             {socials.map((s) => (
               <Pressable key={s.key} onPress={() => openLink(s.url)} style={({ pressed }) => [styles.social, pressed && { opacity: 0.75 }]} accessibilityRole="link" accessibilityLabel={`${merchant.shop_name} sur ${s.label}`}>
@@ -106,7 +107,7 @@ export default function ShopInfo({ merchant, contact, socials, rayons, accent, o
       ) : null}
 
       {rayons.length ? (
-        <Card icon="grid-outline" title="Nos rayons" sub={`${rayons.reduce((t, r) => t + r.count, 0)} articles rangés en ${rayons.length} rayon${rayons.length > 1 ? 's' : ''}`}>
+        <Card tint={accent} icon="grid-outline" title="Nos rayons" sub={`${rayons.reduce((t, r) => t + r.count, 0)} articles rangés en ${rayons.length} rayon${rayons.length > 1 ? 's' : ''}`}>
           <View style={styles.rayons}>
             {rayons.map((r) => {
               const tone = SOFT[categoryToneIndex(r.name) % SOFT.length];
@@ -124,7 +125,7 @@ export default function ShopInfo({ merchant, contact, socials, rayons, accent, o
         </Card>
       ) : null}
 
-      <Card icon="wallet-outline" title="Paiement" sub="Choisissez au moment de commander">
+      <Card tint={accent} icon="wallet-outline" title="Paiement" sub="Choisissez au moment de commander">
         <View style={styles.cash}>
           <View style={[styles.rowIcon, { backgroundColor: COLORS.goldSoft }]}><Ionicons name="cash-outline" size={19} color={COLORS.goldInk} /></View>
           <View style={{ flex: 1 }}>

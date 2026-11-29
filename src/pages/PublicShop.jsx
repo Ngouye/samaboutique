@@ -26,7 +26,7 @@ import MyOrders from '../components/shop/MyOrders';
 // Icônes Phosphor duotone, communes à toute la plateforme (générées par scripts/dashboard-icons.mjs).
 import {
   Package, Search, Store, Heart, Star, Plus, Minus, X, ArrowRight, ChevronRight, Phone, ShoppingBag,
-  Truck, Eye, MessageCircle, Smartphone,
+  Truck, Eye, Smartphone,
   Sparkles, ClipboardCheck, PackageOpen, Bike,
   PartyPopper, Info, Lock, ShieldCheck, LocateFixed, House, Flame, Check, CircleCheck, CircleX, TriangleAlert,
   LoaderCircle, User, Send, ChevronDown, Palette, WifiOff, RotateCw, HeartFill, Share2, History,
@@ -180,7 +180,7 @@ function ShopProductCard({ product, isNew, isFavorite, justAdded, onOpen, onAdd,
   return (
     <div className="sh-reveal group h-full">
       <div onClick={onOpen} className="sh-card sh-card-hover relative flex h-full cursor-pointer flex-col overflow-hidden">
-        <div className="sh-fill relative aspect-[4/5] shrink-0 overflow-hidden">
+        <div className={`${product.image_url ? 'sh-photo' : 'sh-fill'} relative aspect-[4/5] shrink-0 overflow-hidden`}>
           {product.image_url ? (
             <img src={thumbUrl(product.image_url)} onError={fallbackToFull(product.image_url)} alt={product.name} loading="lazy" decoding="async" className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${out ? 'grayscale' : ''}`} />
           ) : (
@@ -297,7 +297,7 @@ function ShopProductCard({ product, isNew, isFavorite, justAdded, onOpen, onAdd,
 function MiniProduct({ product, onOpen, small = false }) {
   return (
     <button type="button" onClick={onOpen} className={`sh-card sh-card-hover group shrink-0 overflow-hidden text-left ${small ? 'w-32' : 'w-36 md:w-44'}`}>
-      <span className="sh-fill block aspect-square overflow-hidden">
+      <span className={`${product.image_url ? 'sh-photo' : 'sh-fill'} block aspect-square overflow-hidden`}>
         {product.image_url ? (
           <img src={thumbUrl(product.image_url)} onError={fallbackToFull(product.image_url)} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
         ) : (
@@ -328,7 +328,7 @@ function ProductRail({ id, icon: Icon, title, subtitle, items, ratingOf, onOpen,
           return (
             <div key={p.id} className="sh-card sh-card-hover group relative w-[44%] shrink-0 snap-start overflow-hidden sm:w-52 lg:w-56">
               <button type="button" onClick={() => onOpen(p)} className="block w-full text-left">
-                <span className="sh-fill relative block aspect-[4/5] overflow-hidden">
+                <span className={`${p.image_url ? 'sh-photo' : 'sh-fill'} relative block aspect-[4/5] overflow-hidden`}>
                   {p.image_url ? (
                     <img src={thumbUrl(p.image_url)} onError={fallbackToFull(p.image_url)} alt={p.name} loading="lazy" decoding="async" className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${out ? 'grayscale' : ''}`} />
                   ) : (
@@ -428,6 +428,7 @@ export default function PublicShop() {
   const [deliveryOpen, setDeliveryOpen] = useState(false);
   const [filters, setFilters] = useState(NO_FILTERS);
   const [ratings, setRatings] = useState({ byId: {}, shop: null }); // notes des clients, par produit et pour la boutique
+  const [footerInView, setFooterInView] = useState(false); // pied de page visible : le bouton WhatsApp flottant s'efface
   const [flyer, setFlyer] = useState(null); // photo qui « vole » vers le panier
   const flyerCount = useRef(0);
   const [myOrders, setMyOrders] = useState(() => store.get(`orders_${shopName}`, []));
@@ -813,6 +814,15 @@ export default function PublicShop() {
       setCheckoutData(prev => ({ ...prev, zone: activeZones[0].name }));
     }
   }, [merchant, activeZones, checkoutData.zone]);
+
+  // Pied de page à l'écran : il a ses propres boutons de contact, le bouton flottant ne le cache plus.
+  useEffect(() => {
+    const el = document.getElementById('pied-de-page');
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const io = new IntersectionObserver(([entry]) => setFooterInView(entry.isIntersecting), { rootMargin: '0px 0px -60px 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [merchant]);
 
   const getDeliveryPrice = () => activeZones.find(z => z.name === checkoutData.zone)?.price || 0;
   // À la livraison : acompte en ligne, sauf tant que la base ne le gère pas (paiement classique).
@@ -1274,25 +1284,28 @@ export default function PublicShop() {
             )}
             <span className="min-w-0">
               <span className="sh-display sh-ink block truncate text-lg md:text-xl">{merchant?.shop_name || 'Boutique'}</span>
-              <span className="sh-muted flex items-center gap-1.5 text-[11px] font-medium">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              <span className="sh-muted flex items-center gap-1.5 whitespace-nowrap text-[11px] font-medium">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
                 Boutique en ligne
               </span>
             </span>
           </button>
 
-          <button type="button" onClick={() => setSearchOpen(true)} className="sh-search relative mx-auto hidden max-w-xl flex-1 items-center py-3 pl-12 pr-3 text-left text-sm font-medium md:flex" aria-label="Rechercher un produit">
+          <button type="button" onClick={() => setSearchOpen(true)} className="sh-search relative mx-auto hidden max-w-xl flex-1 items-center py-3 pl-12 pr-3 text-left text-sm font-medium lg:flex" aria-label="Rechercher un produit">
             <Search className="sh-faint pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2" />
             <span className={`truncate ${searchQuery ? 'sh-ink' : 'sh-faint'}`}>{searchQuery || searchPlaceholder}</span>
             <kbd className="sh-fill sh-muted ml-auto hidden shrink-0 rounded-md px-2 py-0.5 font-sans text-[11px] font-bold lg:block" aria-hidden="true">/</kbd>
           </button>
 
-          <div className="ml-auto hidden items-center gap-1 md:flex">
-            <button onClick={() => openTab('order-tracking')} className={`sh-r-sm flex items-center gap-2 px-3 py-2 text-sm font-semibold transition-colors ${activeTab === 'order-tracking' ? 'theme-soft theme-text' : 'sh-muted sh-hover'}`}>
-              <Package className="h-4 w-4" /> Suivi
+          <div className="ml-auto hidden shrink-0 items-center gap-1 md:flex">
+            <button type="button" onClick={() => setSearchOpen(true)} className="sh-muted sh-hover sh-r-sm p-2.5 lg:hidden" aria-label="Rechercher un produit" title="Rechercher">
+              <Search className="h-5 w-5" />
             </button>
-            <button onClick={() => openTab('profile')} className={`sh-r-sm flex items-center gap-2 px-3 py-2 text-sm font-semibold transition-colors ${activeTab === 'profile' ? 'theme-soft theme-text' : 'sh-muted sh-hover'}`}>
-              <Info className="h-4 w-4" /> Contact
+            <button onClick={() => openTab('order-tracking')} aria-label="Suivre ma commande" title="Suivre ma commande" className={`sh-r-sm flex items-center gap-2 p-2.5 text-sm font-semibold transition-colors lg:px-3 lg:py-2 ${activeTab === 'order-tracking' ? 'theme-soft theme-text' : 'sh-muted sh-hover'}`}>
+              <Package className="h-5 w-5 lg:h-4 lg:w-4" /> <span className="hidden lg:inline">Suivi</span>
+            </button>
+            <button onClick={() => openTab('profile')} aria-label="Infos et contact" title="Infos et contact" className={`sh-r-sm flex items-center gap-2 p-2.5 text-sm font-semibold transition-colors lg:px-3 lg:py-2 ${activeTab === 'profile' ? 'theme-soft theme-text' : 'sh-muted sh-hover'}`}>
+              <Info className="h-5 w-5 lg:h-4 lg:w-4" /> <span className="hidden lg:inline">Contact</span>
             </button>
             <button onClick={toggleFavoritesView} className="sh-muted sh-hover sh-r-sm relative p-2.5" aria-label="Mes favoris">
               {showFavoritesOnly ? <HeartFill className="h-5 w-5 text-rose-500" /> : <Heart className="h-5 w-5" />}
@@ -1301,8 +1314,8 @@ export default function PublicShop() {
             <Link to={`/livreur/${encodeURIComponent(shopName)}`} className="sh-muted sh-hover sh-r-sm p-2.5" title="Accès livreur" aria-label="Accès livreur">
               <Bike className="h-5 w-5" />
             </Link>
-            <motion.button data-cart-target whileTap={{ scale: 0.95 }} onClick={() => setIsCartOpen(true)} className="theme-gradient theme-glow sh-r-md ml-2 flex items-center gap-2 px-4 py-2.5 text-sm font-bold">
-              <ShoppingBag className="h-5 w-5" /> Panier
+            <motion.button data-cart-target whileTap={{ scale: 0.95 }} onClick={() => setIsCartOpen(true)} className="theme-gradient theme-glow sh-r-md ml-2 flex items-center gap-2 px-3 py-2.5 text-sm font-bold lg:px-4" aria-label="Panier">
+              <ShoppingBag className="h-5 w-5" /> <span className="hidden lg:inline">Panier</span>
               <motion.span key={cartItemsCount} initial={{ scale: 1.6 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 500, damping: 15 }} className="flex h-6 min-w-6 items-center justify-center rounded-full bg-white/25 px-1.5 text-xs">
                 {cartItemsCount}
               </motion.span>
@@ -1614,20 +1627,17 @@ export default function PublicShop() {
 
             {/* POURQUOI NOUS : bande compacte qui défile sur téléphone */}
             {!loading && (
-              <section className="sh-defer scrollbar-hide -mx-4 mt-14 flex gap-3 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 md:mx-0 md:mt-16 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:px-0" aria-label="Nos engagements">
+              <section className="sh-defer sh-card mt-12 grid grid-cols-1 divide-y divide-[color:var(--shop-line)] overflow-hidden sm:grid-cols-3 sm:divide-x sm:divide-y-0 md:mt-14" aria-label="Nos engagements">
                 {[
                   { icon: Truck, title: 'Livraison rapide', text: `${activeZones.length} zone${activeZones.length > 1 ? 's' : ''} desservie${activeZones.length > 1 ? 's' : ''}` },
-                  { icon: Smartphone, title: 'Paiement mobile', text: 'Wave, Orange Money, Free Money, Wizall ou à la livraison' },
-                  { icon: ShieldCheck, title: 'Code PIN', text: 'Votre colis n\'est remis qu\'à vous' },
-                  { icon: MessageCircle, title: 'Contact direct', text: 'Une question ? Écrivez-nous sur WhatsApp' },
+                  { icon: ShieldCheck, title: 'Code PIN à la livraison', text: 'Votre colis n\'est remis qu\'à vous' },
+                  { icon: HandCoins, title: 'Payez à la réception', text: 'Ou par Wave, Orange Money…' },
                 ].map((f) => (
-                  <div key={f.title} className="sh-card sh-reveal flex w-[72%] shrink-0 items-start gap-3 p-4 sm:w-64 md:w-auto md:flex-col md:gap-0 md:p-6">
-                    <span className="theme-soft theme-text sh-r-sm flex h-11 w-11 shrink-0 items-center justify-center md:mb-4 md:h-12 md:w-12">
-                      <f.icon className="h-5 w-5 md:h-6 md:w-6" />
-                    </span>
+                  <div key={f.title} className="flex items-center gap-3 px-4 py-3.5 md:px-5">
+                    <span className="theme-soft theme-text sh-r-sm flex h-10 w-10 shrink-0 items-center justify-center"><f.icon className="h-5 w-5" /></span>
                     <span className="min-w-0">
-                      <span className="sh-ink block font-bold">{f.title}</span>
-                      <span className="sh-muted mt-0.5 block text-sm">{f.text}</span>
+                      <span className="sh-ink block text-sm font-bold">{f.title}</span>
+                      <span className="sh-muted block text-xs">{f.text}</span>
                     </span>
                   </div>
                 ))}
@@ -2342,11 +2352,14 @@ export default function PublicShop() {
       </AnimatePresence>
 
       {/* BOUTON WHATSAPP FLOTTANT */}
-      {merchant?.phone_number && (
+      <AnimatePresence>
+      {merchant?.phone_number && !footerInView && (
         <motion.a
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          transition={{ delay: 1, type: 'spring' }}
+          key="whatsapp-flottant"
+          initial={{ scale: 0, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          exit={{ scale: 0, opacity: 0 }}
+          transition={{ delay: 0.2, type: 'spring', stiffness: 380, damping: 24 }}
           whileHover={{ scale: 1.08 }}
           href={`https://wa.me/${whatsappNumber(merchant.phone_number)}`}
           target="_blank"
@@ -2360,6 +2373,7 @@ export default function PublicShop() {
           </span>
         </motion.a>
       )}
+      </AnimatePresence>
 
       {/* NAVIGATION MOBILE */}
       <nav className="fixed inset-x-3 bottom-3 z-50 md:hidden" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }} aria-label="Navigation de la boutique">

@@ -2,7 +2,7 @@
 // puis la fiche « Infos et contact » (coordonnées, réseaux sociaux, rayons, paiement).
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ActivityIndicator, Animated, FlatList, Pressable, RefreshControl, ScrollView, Share, StyleSheet, Text, View, useWindowDimensions,
+  Animated, Pressable, RefreshControl, ScrollView, Share, StyleSheet, Text, View, useWindowDimensions,
 } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -19,7 +19,9 @@ import { accentOf, fmt, initials, onColor, ratingLabel, thumbUrl } from '../../s
 import { COLORS, RADIUS, SHADOW, sheet } from '../../src/theme';
 import { LinearGradient } from 'expo-linear-gradient';
 import { setStatusBarStyle } from 'expo-status-bar';
-import { FadeIn, Glass, GradientButton, gradientOf } from '../../src/components/ui';
+import { FadeIn, Glass, GradientButton, accentInk, gradientOf } from '../../src/components/ui';
+import Skeleton from '../../src/components/Skeleton';
+import { categoryIcon } from '../../src/lib/categories';
 import LayoutToggle from '../../src/components/LayoutToggle';
 import { useProductLayout } from '../../src/lib/layout';
 
@@ -47,6 +49,8 @@ export default function ShopScreen() {
   const scrollY = useRef(new Animated.Value(0)).current;
   const listRef = useRef(null);
   const productsY = useRef(0); // position de la rubrique « Produits » dans la page
+  const chipsRef = useRef(null);
+  const chipX = useRef({}); // position de chaque onglet de rayon, pour montrer celui qui est choisi
   useEffect(() => { setStatusBarStyle('light'); }, []);
 
   const load = useCallback(async (force = false) => {
@@ -79,6 +83,8 @@ export default function ShopScreen() {
   const zones = useMemo(() => zonesOf(merchant), [merchant]);
   const accent = accentOf(merchant?.theme_color);
   const accentText = onColor(accent);
+  const ink = accentInk(accent); // couleur de la boutique, lisible sur le fond nuit
+  const inkText = onColor(ink);
   const shopUrl = `${SITE_URL}/boutique/${encodeURIComponent(merchant?.shop_name || shopName)}`;
   const phone = whatsappNumber(merchant?.phone_number);
   const contact = useMemo(() => shopContact(merchant), [merchant]);
@@ -95,6 +101,10 @@ export default function ShopScreen() {
     setCategory(name);
     listRef.current?.scrollToOffset({ offset: Math.max(0, productsY.current - insets.top - 56), animated: true });
   }, [insets.top]);
+  useEffect(() => {
+    const x = chipX.current[category || 'all'];
+    if (typeof x === 'number') chipsRef.current?.scrollTo({ x: Math.max(0, x - SIDE), animated: true });
+  }, [category]);
   const showInfo = useCallback(() => listRef.current?.scrollToEnd({ animated: true }), []);
   const share = useCallback(() => {
     Share.share({ message: `Découvrez ${merchant.shop_name} sur SamaBoutik : ${shopUrl}` });
@@ -141,13 +151,26 @@ export default function ShopScreen() {
 
   if (status === 'loading' || status === 'missing' || status === 'error') {
     return (
-      <View style={[styles.center, { paddingTop: insets.top }]}>
-        {topButtons(true)}
+      <View style={status === 'loading' ? styles.screen : [styles.center, { paddingTop: insets.top }]}>
         {status === 'loading' ? (
-          <>
-            <ActivityIndicator size="large" color={COLORS.brand} />
-            <Text style={styles.centerText}>Ouverture de la boutique…</Text>
-          </>
+          <View accessibilityLabel="Ouverture de la boutique" accessible>
+            <Skeleton height={230 + insets.top} radius={0} />
+            <View style={[styles.infoCard, { paddingTop: 0 }]}>
+              <Skeleton width={76} height={76} radius={22} style={{ marginTop: -34 }} />
+              <Skeleton width="62%" height={22} style={{ marginTop: 14 }} />
+              <Skeleton width="44%" height={14} style={{ marginTop: 10 }} />
+              <Skeleton height={12} style={{ marginTop: 16 }} />
+              <Skeleton width="80%" height={12} style={{ marginTop: 8 }} />
+              <View style={[styles.actions, { marginTop: 18 }]}>
+                <Skeleton height={48} radius={RADIUS.md} style={{ flex: 1 }} />
+                <Skeleton height={48} radius={RADIUS.md} style={{ flex: 1 }} />
+              </View>
+            </View>
+            <View style={[styles.row, { flexDirection: 'row', marginTop: 22 }]}>
+              <Skeleton width={cardWidth} height={cardWidth + 70} radius={RADIUS.md} />
+              <Skeleton width={cardWidth} height={cardWidth + 70} radius={RADIUS.md} />
+            </View>
+          </View>
         ) : (
           <>
             <Ionicons name={status === 'missing' ? 'storefront-outline' : 'cloud-offline-outline'} size={44} color={COLORS.faint} />
@@ -160,6 +183,7 @@ export default function ShopScreen() {
             ) : null}
           </>
         )}
+        {topButtons(status !== 'loading')}
       </View>
     );
   }
@@ -196,7 +220,7 @@ export default function ShopScreen() {
             <Text style={styles.statText}>{rating ? `${ratingLabel(rating.average)} · ${rating.count} avis` : 'Nouvelle boutique'}</Text>
           </View>
           <View style={styles.stat}>
-            <Ionicons name="pricetags-outline" size={13} color={COLORS.brand} />
+            <Ionicons name="pricetags-outline" size={13} color={ink} />
             <Text style={styles.statText}>{products.length} produit{products.length > 1 ? 's' : ''}</Text>
           </View>
         </View>
@@ -204,7 +228,7 @@ export default function ShopScreen() {
         {merchant.description ? (
           <Pressable onPress={() => setShowFullDescription((v) => !v)}>
             <Text style={styles.description} numberOfLines={showFullDescription ? undefined : 3}>{merchant.description}</Text>
-            {merchant.description.length > 140 ? <Text style={[styles.more, { color: COLORS.brand }]}>{showFullDescription ? 'Voir moins' : 'Lire la suite'}</Text> : null}
+            {merchant.description.length > 140 ? <Text style={[styles.more, { color: ink }]}>{showFullDescription ? 'Voir moins' : 'Lire la suite'}</Text> : null}
           </Pressable>
         ) : null}
 
@@ -221,8 +245,8 @@ export default function ShopScreen() {
               <Ionicons name="logo-whatsapp" size={19} color="#fff" />
               <Text style={styles.whatsappText}>WhatsApp</Text>
             </Pressable>
-            <Pressable onPress={call} style={({ pressed }) => [styles.callButton, pressed && { opacity: 0.85 }]}>
-              <Ionicons name="call-outline" size={18} color={COLORS.ink} />
+            <Pressable onPress={call} style={({ pressed }) => [styles.callButton, { borderColor: `${ink}66` }, pressed && { opacity: 0.85 }]}>
+              <Ionicons name="call-outline" size={18} color={ink} />
               <Text style={styles.callText}>Appeler</Text>
             </Pressable>
           </View>
@@ -231,16 +255,16 @@ export default function ShopScreen() {
         <View style={styles.quick}>
           {contact.mail ? (
             <Pressable onPress={() => openLink(contact.mail)} style={({ pressed }) => [styles.quickPill, pressed && { opacity: 0.8 }]}>
-              <Ionicons name="mail-outline" size={15} color={COLORS.ink} /><Text style={styles.quickText}>E-mail</Text>
+              <Ionicons name="mail-outline" size={15} color={ink} /><Text style={styles.quickText}>E-mail</Text>
             </Pressable>
           ) : null}
           {contact.directions ? (
             <Pressable onPress={() => openLink(contact.directions)} style={({ pressed }) => [styles.quickPill, pressed && { opacity: 0.8 }]}>
-              <Ionicons name="navigate-outline" size={15} color={COLORS.ink} /><Text style={styles.quickText}>Itinéraire</Text>
+              <Ionicons name="navigate-outline" size={15} color={ink} /><Text style={styles.quickText}>Itinéraire</Text>
             </Pressable>
           ) : null}
           <Pressable onPress={showInfo} style={({ pressed }) => [styles.quickPill, pressed && { opacity: 0.8 }]}>
-            <Ionicons name="information-circle-outline" size={15} color={COLORS.ink} /><Text style={styles.quickText}>Infos et contact</Text>
+            <Ionicons name="information-circle-outline" size={15} color={ink} /><Text style={styles.quickText}>Infos et contact</Text>
           </Pressable>
         </View>
 
@@ -258,7 +282,7 @@ export default function ShopScreen() {
       {zones.length ? (
         <View style={styles.section}>
           <View style={styles.sectionHead}>
-            <Ionicons name="bicycle-outline" size={18} color={COLORS.ink} />
+            <Ionicons name="bicycle-outline" size={18} color={ink} />
             <Text style={styles.sectionTitle}>Livraison</Text>
             <Text style={styles.sectionHint}>dès {fmt(zones[0].price)} F</Text>
           </View>
@@ -266,7 +290,7 @@ export default function ShopScreen() {
             {zones.map((z) => (
               <View key={z.name} style={styles.zone}>
                 <Text style={styles.zoneName} numberOfLines={1}>{z.name}</Text>
-                <Text style={styles.zonePrice}>{fmt(z.price)} F</Text>
+                <Text style={[styles.zonePrice, { color: ink }]}>{fmt(z.price)} F</Text>
               </View>
             ))}
           </ScrollView>
@@ -275,18 +299,26 @@ export default function ShopScreen() {
 
       <View style={[styles.section, { marginBottom: 4 }]} onLayout={(e) => { productsY.current = e.nativeEvent.layout.y; }}>
         <View style={styles.sectionHead}>
-          <Ionicons name="bag-handle-outline" size={18} color={COLORS.ink} />
+          <Ionicons name="bag-handle-outline" size={18} color={ink} />
           <Text style={styles.sectionTitle}>Produits</Text>
           <Text style={styles.sectionHint}>{visible.length}</Text>
           <LayoutToggle value={layout} onChange={setLayout} style={{ marginLeft: 10 }} />
         </View>
         {categories.length > 1 ? (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+          <ScrollView ref={chipsRef} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
             {[null, ...categories].map((c) => {
               const on = category === c;
               return (
-                <Pressable key={c || 'all'} onPress={() => setCategory(c)} style={[styles.chip, on && { backgroundColor: accent, borderColor: accent }]}>
-                  <Text style={[styles.chipText, on && { color: accentText }]}>{c || 'Tout'}</Text>
+                <Pressable
+                  key={c || 'all'}
+                  onPress={() => setCategory(c)}
+                  onLayout={(e) => { chipX.current[c || 'all'] = e.nativeEvent.layout.x; }}
+                  style={[styles.chip, on && { backgroundColor: ink, borderColor: ink }]}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: on }}
+                >
+                  <Ionicons name={c ? categoryIcon(c) : 'grid-outline'} size={14} color={on ? inkText : COLORS.muted} />
+                  <Text style={[styles.chipText, on && { color: inkText }]}>{c || 'Tout'}</Text>
                 </Pressable>
               );
             })}
@@ -316,7 +348,7 @@ export default function ShopScreen() {
           </FadeIn>
         )}
         ListHeaderComponent={header}
-        ListFooterComponent={<ShopInfo merchant={merchant} contact={contact} socials={socials} rayons={rayons} accent={accent} onWhatsApp={openWhatsApp} onCategory={pickRayon} />}
+        ListFooterComponent={<ShopInfo merchant={merchant} contact={contact} socials={socials} rayons={rayons} accent={ink} onWhatsApp={openWhatsApp} onCategory={pickRayon} />}
         ListEmptyComponent={
           <View style={styles.empty}>
             <Ionicons name="bag-outline" size={38} color={COLORS.faint} />
@@ -396,7 +428,7 @@ const styles = sheet({
   zoneName: { color: COLORS.ink, fontSize: 12.5, fontWeight: '700' },
   zonePrice: { color: COLORS.brand, fontSize: 13.5, fontWeight: '900', marginTop: 2 },
   chips: { gap: 8, paddingBottom: 12, paddingRight: SIDE },
-  chip: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, backgroundColor: COLORS.card, borderWidth: 1, borderColor: COLORS.line },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 13, paddingVertical: 8, borderRadius: 999, backgroundColor: COLORS.card, borderWidth: 1, borderColor: COLORS.line },
   chipText: { color: COLORS.ink, fontSize: 13, fontWeight: '700' },
   inlineError: { color: COLORS.danger, fontSize: 12.5, marginBottom: 10 },
   row: { paddingHorizontal: SIDE, justifyContent: 'space-between' },

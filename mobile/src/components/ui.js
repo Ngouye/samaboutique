@@ -19,6 +19,18 @@ const tooDark = (hex) => {
   const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) || 0);
   return 0.2126 * r + 0.7152 * g + 0.0722 * b < 48;
 };
+// Couleur de la boutique pour les icônes, prix et onglets sur le fond nuit : éclaircie si elle est trop sombre
+// pour s'y lire ; sans couleur propre, l'indigo de la plateforme.
+export const accentInk = (accent) => {
+  if (!accent || DEFAULT_ACCENTS.includes(accent)) return COLORS.brand;
+  let h = String(accent).replace('#', '');
+  if (h.length === 3) h = h.split('').map((c) => c + c).join('');
+  const rgb = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) || 0);
+  const light = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+  if (light >= 120) return `#${h}`;
+  const t = Math.min(0.72, (120 - light) / 150);
+  return `#${rgb.map((v) => Math.round(v + (255 - v) * t).toString(16).padStart(2, '0')).join('')}`;
+};
 export const gradientOf = (accent) => (!accent || DEFAULT_ACCENTS.includes(accent) || tooDark(accent) ? GRADIENTS.gold : [accent, shade(accent, 0.22)]);
 
 // Grand bouton d'action : dégradé, icône, texte, montant à droite.

@@ -440,7 +440,7 @@
   --shop-ink: #0b1f17;
   --shop-ink-2: #26352f;
   --shop-muted: #56665f;
-  --shop-faint: #879690;
+  --shop-faint: #6b7a74;
   --shop-line: #e1e8e4;
   --shop-input-line: #c9d4ce;
   --shop-panel: #0b1f17;
@@ -469,7 +469,7 @@
   --shop-ink: #f4efe6;
   --shop-ink-2: #e4ddd0;
   --shop-muted: #a9a39b;
-  --shop-faint: #7b7670;
+  --shop-faint: #837e78;
   --shop-line: #2a2a2e;
   --shop-input-line: #3b3b40;
   --shop-panel: #050505;
@@ -493,7 +493,7 @@
   --shop-ink: #3b1d12;
   --shop-ink-2: #4a2a1d;
   --shop-muted: #7a5849;
-  --shop-faint: #a88b7d;
+  --shop-faint: #8e6e60;
   --shop-line: #eddccf;
   --shop-input-line: #dcc5b4;
   --shop-panel: #3b1d12;
@@ -512,7 +512,7 @@
   --shop-ink: #0c2340;
   --shop-ink-2: #1d3554;
   --shop-muted: #4f6378;
-  --shop-faint: #8295a8;
+  --shop-faint: #64788c;
   --shop-line: #dbe5ee;
   --shop-input-line: #c3d1df;
   --shop-panel: #0c2340;
@@ -531,7 +531,7 @@
   --shop-ink: #3f1d2b;
   --shop-ink-2: #4f2a39;
   --shop-muted: #866170;
-  --shop-faint: #b394a0;
+  --shop-faint: #906c7b;
   --shop-line: #f2dfe5;
   --shop-input-line: #e5c8d1;
   --shop-panel: #3f1d2b;
@@ -551,7 +551,7 @@
   --shop-ink: #0a0a0a;
   --shop-ink-2: #262626;
   --shop-muted: #666666;
-  --shop-faint: #999999;
+  --shop-faint: #767676;
   --shop-line: #e5e5e5;
   --shop-input-line: #d0d0d0;
   --shop-panel: #0a0a0a;
@@ -596,6 +596,11 @@
 .sh-search:focus { background-color: var(--shop-surface); border-color: var(--shop-line); box-shadow: 0 0 0 4px color-mix(in srgb, var(--shop) 16%, transparent); }
 .sh-chip { background-color: var(--shop-fill); color: var(--shop-ink-2); transition: background-color 0.2s; }
 .sh-chip:hover { background-color: var(--shop-fill-2); }
+/* Photos produits : le même fond clair pour toutes les cartes. Le blanc des photos détourées s'y fond
+   (multiplication), les photos en situation restent inchangées : la grille paraît homogène. */
+.sh-photo { background-color: #f3f2ef; isolation: isolate; }
+.sh-photo img { mix-blend-mode: multiply; }
+.shop-root[data-shop-tone="dark"] .sh-photo { background-color: #e8e6e1; }
 @media (prefers-reduced-motion: reduce) { .sh-card-hover, .sh-card-hover:hover { transform: none; } }
 
 /* Bandeau du haut de la vitrine : sombre (photo + voile) ou clair selon le thème */

@@ -4,7 +4,14 @@ import { supabase, configError } from './supabase';
 import { isLive } from './shared';
 
 // Colonnes publiques de la fiche boutique (les autres sont réservées au commerçant).
-const MERCHANT_COLUMNS = 'id, shop_name, phone_number, email, address, logo_url, banner_url, description, theme_color, social_links, delivery_zones';
+const MERCHANT_COLUMNS = 'id, shop_name, phone_number, email, address, logo_url, banner_url, description, theme_color, layout_style, social_links, delivery_zones';
+
+// Couleur principale de chaque thème de vitrine (src/components/shop/themes.js, champ « accent »).
+// Une boutique sans couleur propre prend celle de son thème : l'application a les mêmes couleurs que le site.
+const THEME_ACCENTS = { emeraude: '#059669', minuit: '#c9a24a', terracotta: '#c2410c', ocean: '#0284c7', rose: '#b4436c', epure: '#0a0a0a' };
+const withThemeColor = (merchant) => (merchant && !merchant.theme_color && THEME_ACCENTS[merchant.layout_style]
+  ? { ...merchant, theme_color: THEME_ACCENTS[merchant.layout_style] }
+  : merchant);
 
 // Zones utilisées quand le commerçant n'a rien réglé (mêmes valeurs que la base et le site).
 export const DEFAULT_ZONES = [
@@ -78,6 +85,7 @@ async function loadShop(name) {
     rows = data || [];
   }
   delete merchant.products;
+  merchant = withThemeColor(merchant);
   // Brouillons et produits programmés plus tard restent cachés, comme sur la vitrine du site.
   const products = [...rows].sort(byNewest).filter((p) => isLive(p));
 
@@ -141,7 +149,7 @@ export async function fetchProduct(id) {
   let merchant = cachedProduct(id)?.merchant || null;
   if (!merchant || merchant.id !== product.merchant_id) {
     const { data } = await supabase.from('merchants').select(MERCHANT_COLUMNS).eq('id', product.merchant_id).maybeSingle();
-    merchant = data;
+    merchant = withThemeColor(data);
   }
   const { data: reviews } = await supabase
     .from('reviews')
