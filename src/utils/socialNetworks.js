@@ -22,7 +22,7 @@ export function socialUrl(key, value) {
   let url = raw;
   if (/^https?:\/\//i.test(raw)) url = raw;
   else if (/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/|$)/i.test(raw)) url = `https://${raw}`; // « instagram.com/… », « monsite.sn »
-  else if (network && /^@?[\w.\-]{2,60}$/.test(raw)) url = network.base + raw.replace(/^@/, '');
+  else if (network && /^@?[\w.-]{2,60}$/.test(raw)) url = network.base + raw.replace(/^@/, '');
   else return null;
   try {
     const parsed = new URL(url);

@@ -4,7 +4,7 @@ import { supabase, configError } from './supabase';
 import { isLive } from './shared';
 
 // Colonnes publiques de la fiche boutique (les autres sont réservées au commerçant).
-const MERCHANT_COLUMNS = 'id, shop_name, phone_number, address, logo_url, banner_url, description, theme_color, social_links, delivery_zones';
+const MERCHANT_COLUMNS = 'id, shop_name, phone_number, email, address, logo_url, banner_url, description, theme_color, social_links, delivery_zones';
 
 // Zones utilisées quand le commerçant n'a rien réglé (mêmes valeurs que la base et le site).
 export const DEFAULT_ZONES = [

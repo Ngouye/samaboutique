@@ -18,27 +18,11 @@ import { store } from '../../src/lib/storage';
 import { GradientButton, gradientOf } from '../../src/components/ui';
 import { addressIcon, defaultAddress, listAddresses, locateMe } from '../../src/lib/profile';
 import { buzzLight } from '../../src/lib/feedback';
-
-// Logos des opérateurs (mêmes images que le site) ; les autres ont une pastille de couleur.
-const LOGOS = {
-  wave: require('../../assets/logos/wave.png'),
-  orange_money: require('../../assets/logos/orange-money.svg'),
-};
+import OperatorBadge from '../../src/components/OperatorBadge';
 
 // Coordonnées gardées sur le téléphone : pas besoin de les retaper d'une commande à l'autre.
 // gps : position du téléphone jointe à l'adresse (le livreur reçoit l'itinéraire exact).
 const EMPTY_FORM = { name: '', phone: '', address: '', zone: '', gps: null };
-
-function OperatorBadge({ channel, size = 30 }) {
-  const logo = LOGOS[channel.id];
-  return logo ? (
-    <View style={[styles.opLogo, { width: size, height: size }]}><Image source={logo} style={{ width: size - 6, height: size - 6 }} contentFit="contain" /></View>
-  ) : (
-    <View style={[styles.opLogo, { width: size, height: size, backgroundColor: channel.tint }]}>
-      <Text style={{ color: channel.ink, fontSize: size * 0.34, fontFamily: FONTS.extrabold }}>{channel.monogram}</Text>
-    </View>
-  );
-}
 
 function Field({ label, error, ...input }) {
   return (

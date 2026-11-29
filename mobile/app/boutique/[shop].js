@@ -1,7 +1,8 @@
-// Page d'une boutique : bannière, logo, description, note, contact WhatsApp, livraison et produits.
+// Page d'une boutique : bannière, logo, description, note, contacts et réseaux, livraison, produits,
+// puis la fiche « Infos et contact » (coordonnées, réseaux sociaux, rayons, paiement).
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ActivityIndicator, Animated, FlatList, Linking, Pressable, RefreshControl, ScrollView, Share, StyleSheet, Text, View, useWindowDimensions,
+  ActivityIndicator, Animated, FlatList, Pressable, RefreshControl, ScrollView, Share, StyleSheet, Text, View, useWindowDimensions,
 } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -12,7 +13,8 @@ import { cachedShop, fetchShop, productCategories, rememberShop, zonesOf } from 
 import { useCart } from '../../src/lib/cart';
 import { useFavorites } from '../../src/lib/favorites';
 import HeartButton from '../../src/components/HeartButton';
-import { whatsappNumber } from '../../src/lib/shared';
+import { shopContact, shopSocials, whatsappNumber } from '../../src/lib/shared';
+import ShopInfo, { SocialBadge, openLink } from '../../src/components/ShopInfo';
 import { accentOf, fmt, initials, onColor, ratingLabel, thumbUrl } from '../../src/lib/format';
 import { COLORS, RADIUS, SHADOW, sheet } from '../../src/theme';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -43,6 +45,8 @@ export default function ShopScreen() {
   const [category, setCategory] = useState(null);
   const [showFullDescription, setShowFullDescription] = useState(false);
   const scrollY = useRef(new Animated.Value(0)).current;
+  const listRef = useRef(null);
+  const productsY = useRef(0); // position de la rubrique « Produits » dans la page
   useEffect(() => { setStatusBarStyle('light'); }, []);
 
   const load = useCallback(async (force = false) => {
@@ -77,12 +81,21 @@ export default function ShopScreen() {
   const accentText = onColor(accent);
   const shopUrl = `${SITE_URL}/boutique/${encodeURIComponent(merchant?.shop_name || shopName)}`;
   const phone = whatsappNumber(merchant?.phone_number);
+  const contact = useMemo(() => shopContact(merchant), [merchant]);
+  const socials = useMemo(() => shopSocials(merchant?.social_links), [merchant]);
+  const rayons = useMemo(() => categories.map((name) => ({ name, count: products.filter((p) => (p.category || 'Autres') === name).length })), [categories, products]);
 
   const openWhatsApp = useCallback(() => {
     const text = `Bonjour ${merchant.shop_name}, je vous contacte depuis l'application SamaBoutik.`;
-    Linking.openURL(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`);
+    openLink(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`);
   }, [merchant, phone]);
-  const call = useCallback(() => Linking.openURL(`tel:+${phone}`), [phone]);
+  const call = useCallback(() => openLink(contact.call || `tel:+${phone}`), [contact, phone]);
+  // Rayon choisi dans la fiche du bas : la liste remonte aux produits de ce rayon.
+  const pickRayon = useCallback((name) => {
+    setCategory(name);
+    listRef.current?.scrollToOffset({ offset: Math.max(0, productsY.current - insets.top - 56), animated: true });
+  }, [insets.top]);
+  const showInfo = useCallback(() => listRef.current?.scrollToEnd({ animated: true }), []);
   const share = useCallback(() => {
     Share.share({ message: `Découvrez ${merchant.shop_name} sur SamaBoutik : ${shopUrl}` });
   }, [merchant, shopUrl]);
@@ -214,6 +227,32 @@ export default function ShopScreen() {
             </Pressable>
           </View>
         ) : null}
+
+        <View style={styles.quick}>
+          {contact.mail ? (
+            <Pressable onPress={() => openLink(contact.mail)} style={({ pressed }) => [styles.quickPill, pressed && { opacity: 0.8 }]}>
+              <Ionicons name="mail-outline" size={15} color={COLORS.ink} /><Text style={styles.quickText}>E-mail</Text>
+            </Pressable>
+          ) : null}
+          {contact.directions ? (
+            <Pressable onPress={() => openLink(contact.directions)} style={({ pressed }) => [styles.quickPill, pressed && { opacity: 0.8 }]}>
+              <Ionicons name="navigate-outline" size={15} color={COLORS.ink} /><Text style={styles.quickText}>Itinéraire</Text>
+            </Pressable>
+          ) : null}
+          <Pressable onPress={showInfo} style={({ pressed }) => [styles.quickPill, pressed && { opacity: 0.8 }]}>
+            <Ionicons name="information-circle-outline" size={15} color={COLORS.ink} /><Text style={styles.quickText}>Infos et contact</Text>
+          </Pressable>
+        </View>
+
+        {socials.length ? (
+          <View style={styles.socialRow}>
+            {socials.map((s) => (
+              <Pressable key={s.key} onPress={() => openLink(s.url)} accessibilityRole="link" accessibilityLabel={`${merchant.shop_name} sur ${s.label}`} hitSlop={4} style={({ pressed }) => pressed && { opacity: 0.75 }}>
+                <SocialBadge network={s.key} size={36} />
+              </Pressable>
+            ))}
+          </View>
+        ) : null}
       </View>
 
       {zones.length ? (
@@ -234,7 +273,7 @@ export default function ShopScreen() {
         </View>
       ) : null}
 
-      <View style={[styles.section, { marginBottom: 4 }]}>
+      <View style={[styles.section, { marginBottom: 4 }]} onLayout={(e) => { productsY.current = e.nativeEvent.layout.y; }}>
         <View style={styles.sectionHead}>
           <Ionicons name="bag-handle-outline" size={18} color={COLORS.ink} />
           <Text style={styles.sectionTitle}>Produits</Text>
@@ -261,6 +300,7 @@ export default function ShopScreen() {
   return (
     <View style={styles.screen}>
       <Animated.FlatList
+        ref={listRef}
         data={visible}
         scrollEventThrottle={16}
         onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: true })}
@@ -276,6 +316,7 @@ export default function ShopScreen() {
           </FadeIn>
         )}
         ListHeaderComponent={header}
+        ListFooterComponent={<ShopInfo merchant={merchant} contact={contact} socials={socials} rayons={rayons} accent={accent} onWhatsApp={openWhatsApp} onCategory={pickRayon} />}
         ListEmptyComponent={
           <View style={styles.empty}>
             <Ionicons name="bag-outline" size={38} color={COLORS.faint} />
@@ -342,6 +383,10 @@ const styles = sheet({
   whatsappText: { color: '#fff', fontWeight: '800', fontSize: 15 },
   callButton: { flex: 1, height: 48, borderRadius: RADIUS.md, borderWidth: 1, borderColor: COLORS.line, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: COLORS.card },
   callText: { color: COLORS.ink, fontWeight: '800', fontSize: 15 },
+  quick: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10 },
+  quickPill: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: COLORS.raised, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 8 },
+  quickText: { color: COLORS.ink, fontSize: 12.5, fontWeight: '700' },
+  socialRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 },
   section: { marginTop: 22, paddingHorizontal: SIDE },
   sectionHead: { flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 10 },
   sectionTitle: { color: COLORS.ink, fontSize: 18, fontWeight: '900', letterSpacing: -0.3 },

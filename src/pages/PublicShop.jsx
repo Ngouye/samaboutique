@@ -19,15 +19,18 @@ import SearchOverlay from '../components/shop/SearchOverlay';
 import FilterSheet from '../components/shop/FilterSheet';
 import ProductGallery from '../components/shop/ProductGallery';
 import DeliverySheet from '../components/shop/DeliverySheet';
+import { ShopAbout, ShopFooter } from '../components/shop/ShopInfo';
+import { shopContact } from '../utils/shopContact';
+import { shopSocials } from '../utils/socialNetworks';
 import MyOrders from '../components/shop/MyOrders';
 // Icônes Phosphor duotone, communes à toute la plateforme (générées par scripts/dashboard-icons.mjs).
 import {
-  Package, MapPin, Search, Store, Heart, Star, Plus, Minus, X, ArrowRight, ChevronRight, Phone, Mail, ShoppingBag,
+  Package, Search, Store, Heart, Star, Plus, Minus, X, ArrowRight, ChevronRight, Phone, ShoppingBag,
   Truck, Eye, MessageCircle, Smartphone,
   Sparkles, ClipboardCheck, PackageOpen, Bike,
   PartyPopper, Info, Lock, ShieldCheck, LocateFixed, House, Flame, Check, CircleCheck, CircleX, TriangleAlert,
   LoaderCircle, User, Send, ChevronDown, Palette, WifiOff, RotateCw, HeartFill, Share2, History,
-  WhatsApp, Facebook, Instagram, TikTok, SlidersHorizontal, Banknote, Wallet, Images, Medal, Ruler, PackageCheck, HandCoins,
+  WhatsApp, SlidersHorizontal, Banknote, Wallet, Images, Medal, Ruler, PackageCheck, HandCoins,
 } from '../components/dashboard/icons';
 
 // Nom de boutique de l'adresse, lisible même si l'adresse contient un « % » isolé.
@@ -287,32 +290,6 @@ function ShopProductCard({ product, isNew, isFavorite, justAdded, onOpen, onAdd,
           </div>
         </div>
       </div>
-    </div>
-  );
-}
-
-function SocialLinks({ links, dark = false }) {
-  const items = [
-    { key: 'facebook', label: 'Facebook', cls: 'bg-[#1877F2]', icon: <Facebook className="h-5 w-5" /> },
-    { key: 'instagram', label: 'Instagram', cls: 'bg-gradient-to-br from-amber-400 via-pink-500 to-purple-600', icon: <Instagram className="h-5 w-5" /> },
-    { key: 'tiktok', label: 'TikTok', cls: dark ? 'bg-white/10' : 'bg-slate-900', icon: <TikTok className="h-5 w-5" /> },
-  ].filter((s) => links?.[s.key]);
-  if (!items.length) return null;
-  return (
-    <div className="flex gap-2">
-      {items.map((s) => (
-        <motion.a
-          key={s.key}
-          href={links[s.key]}
-          target="_blank"
-          rel="noreferrer"
-          whileHover={{ y: -3 }}
-          className={`flex h-10 w-10 items-center justify-center rounded-xl text-white shadow-md ${s.cls}`}
-          aria-label={s.label}
-        >
-          {s.icon}
-        </motion.a>
-      ))}
     </div>
   );
 }
@@ -1139,7 +1116,15 @@ export default function PublicShop() {
     );
   }
 
-  const socialLinks = merchant?.social_links || {};
+  // Infos et contact (onglet dédié et pied de page)
+  const contact = shopContact(merchant);
+  const socials = shopSocials(merchant?.social_links);
+  const rayons = categories.slice(1)
+    .map((name) => ({ name, count: products.filter((p) => (p.category || 'Autres') === name).length }))
+    .sort((a, b) => b.count - a.count);
+  const copyText = async (text, message) => {
+    try { await navigator.clipboard.writeText(text); showToast(message); } catch { window.prompt('Copiez :', text); }
+  };
   const paymentOk = paymentStatusMessage?.includes('réussi');
   // Bannière du marchand, sinon la photo d'ambiance du thème.
   const heroImage = merchant?.banner_url ? { src: merchant.banner_url } : theme.banner;
@@ -1307,7 +1292,7 @@ export default function PublicShop() {
               <Package className="h-4 w-4" /> Suivi
             </button>
             <button onClick={() => openTab('profile')} className={`sh-r-sm flex items-center gap-2 px-3 py-2 text-sm font-semibold transition-colors ${activeTab === 'profile' ? 'theme-soft theme-text' : 'sh-muted sh-hover'}`}>
-              <Info className="h-4 w-4" /> À propos
+              <Info className="h-4 w-4" /> Contact
             </button>
             <button onClick={toggleFavoritesView} className="sh-muted sh-hover sh-r-sm relative p-2.5" aria-label="Mes favoris">
               {showFavoritesOnly ? <HeartFill className="h-5 w-5 text-rose-500" /> : <Heart className="h-5 w-5" />}
@@ -1806,113 +1791,42 @@ export default function PublicShop() {
           </div>
         )}
 
-        {/* À PROPOS */}
+        {/* INFOS ET CONTACT */}
         {activeTab === 'profile' && (
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ ease: EASE, duration: 0.6 }} className="mx-auto max-w-4xl py-2 md:py-6">
-            <div className="sh-card overflow-hidden">
-              <div className="sh-panel relative h-52 overflow-hidden md:h-64">
-                <img src={heroImage.src} srcSet={heroImage.srcSet} sizes={heroImage.srcSet ? '(min-width: 896px) 896px, 100vw' : undefined} alt="" loading="lazy" decoding="async" className="ken-burns absolute inset-0 h-full w-full object-cover opacity-75" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-              </div>
-              <div className="relative flex flex-col items-center px-6 pb-12 text-center md:px-10">
-                <div className="sh-r-lg -mt-16 h-32 w-32 overflow-hidden border-4 bg-white shadow-xl" style={{ borderColor: 'var(--shop-surface)' }}>
-                  {merchant?.logo_url ? (
-                    <img src={merchant.logo_url} alt="Logo" loading="lazy" decoding="async" className="h-full w-full object-cover" />
-                  ) : (
-                    <span className="theme-gradient flex h-full w-full items-center justify-center"><Store className="h-14 w-14" /></span>
-                  )}
-                </div>
-                <h2 className="sh-display sh-ink mt-6 text-4xl">{merchant?.shop_name}</h2>
-                <p className="sh-muted mt-3 max-w-lg text-lg leading-relaxed">{merchant?.description || "Une boutique d'exception."}</p>
-
-                <div className="mt-8 grid w-full max-w-lg grid-cols-3 gap-3">
-                  {[
-                    { value: products.length, label: 'Produits' },
-                    { value: categories.length - 1, label: 'Catégories' },
-                    { value: activeZones.length, label: 'Zones livrées' },
-                  ].map((s) => (
-                    <div key={s.label} className="theme-soft sh-r-md py-4">
-                      <p className="theme-text text-2xl font-extrabold">{s.value}</p>
-                      <p className="sh-muted text-xs font-semibold">{s.label}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-8 grid w-full gap-3 text-left md:grid-cols-2">
-                  {merchant?.phone_number && (
-                    <a href={`https://wa.me/${whatsappNumber(merchant.phone_number)}`} target="_blank" rel="noreferrer" className="sh-fill sh-border sh-r-md sh-card-hover flex items-center gap-4 p-4">
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#25D366] text-white shadow-md"><img src="/logos/whatsapp.svg" alt="" className="h-6 w-6 brightness-0 invert" /></span>
-                      <span><span className="sh-faint block text-xs font-semibold">WhatsApp</span><span className="sh-ink font-bold">{merchant.phone_number}</span></span>
-                    </a>
-                  )}
-                  {merchant?.phone_number && (
-                    <a href={`tel:${merchant.phone_number.replace(/\s+/g, '')}`} className="sh-fill sh-border sh-r-md sh-card-hover flex items-center gap-4 p-4">
-                      <span className="theme-gradient flex h-12 w-12 shrink-0 items-center justify-center rounded-xl shadow-md"><Phone className="h-5 w-5" /></span>
-                      <span><span className="sh-faint block text-xs font-semibold">Téléphone</span><span className="sh-ink font-bold">{merchant.phone_number}</span></span>
-                    </a>
-                  )}
-                  {merchant?.email && (
-                    <a href={`mailto:${merchant.email}`} className="sh-fill sh-border sh-r-md sh-card-hover flex items-center gap-4 p-4">
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sky-500 text-white shadow-md"><Mail className="h-5 w-5" /></span>
-                      <span className="min-w-0"><span className="sh-faint block text-xs font-semibold">Email</span><span className="sh-ink block truncate font-bold">{merchant.email}</span></span>
-                    </a>
-                  )}
-                  {merchant?.address && (
-                    <div className="sh-fill sh-border sh-r-md flex items-center gap-4 p-4">
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-white shadow-md"><MapPin className="h-5 w-5" /></span>
-                      <span><span className="sh-faint block text-xs font-semibold">Adresse</span><span className="sh-ink font-bold">{merchant.address}</span></span>
-                    </div>
-                  )}
-                </div>
-                <div className="mt-8"><SocialLinks links={socialLinks} /></div>
-              </div>
-            </div>
-          </motion.div>
+          <ShopAbout
+            merchant={merchant}
+            contact={contact}
+            socials={socials}
+            heroImage={heroImage}
+            rating={ratings.shop}
+            productCount={products.length}
+            rayons={rayons}
+            zones={activeZones}
+            depositOn={depositOn}
+            onCategory={pickCategory}
+            onDelivery={() => setDeliveryOpen(true)}
+            onShare={shareShop}
+            onCopy={copyText}
+          />
         )}
       </main>
 
       {/* PIED DE PAGE */}
-      <footer className="sh-panel relative overflow-hidden pb-10 pt-16">
-        <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 text-white/60 sm:px-6 md:grid-cols-4 lg:px-8">
-          <div className="md:col-span-2">
-            <div className="mb-5 flex items-center gap-3">
-              {merchant?.logo_url ? (
-                <img src={merchant.logo_url} alt={merchant.shop_name} loading="lazy" decoding="async" className="sh-r-sm h-12 w-12 bg-white object-cover" />
-              ) : (
-                <span className="theme-gradient sh-r-sm flex h-12 w-12 items-center justify-center"><Store className="h-6 w-6" /></span>
-              )}
-              <span className="sh-display text-2xl text-white">{merchant?.shop_name || 'Boutique'}</span>
-            </div>
-            <p className="mb-6 max-w-sm">{merchant?.description || 'Découvrez notre sélection de produits. Qualité garantie et livraison rapide.'}</p>
-            <SocialLinks links={socialLinks} dark />
-          </div>
-          <div>
-            <h4 className="mb-4 text-sm font-bold uppercase tracking-widest text-white">Boutique</h4>
-            <ul className="space-y-3">
-              <li><button onClick={goToCatalog} className="inline-flex min-h-9 items-center transition-colors hover:text-white">Nos produits</button></li>
-              <li><button onClick={() => openTab('order-tracking')} className="inline-flex min-h-9 items-center transition-colors hover:text-white">Suivre ma commande</button></li>
-              <li><button onClick={() => openTab('profile')} className="inline-flex min-h-9 items-center transition-colors hover:text-white">À propos</button></li>
-              <li><button onClick={() => setIsCartOpen(true)} className="inline-flex min-h-9 items-center transition-colors hover:text-white">Panier</button></li>
-              {activeZones.length > 0 && <li><button onClick={() => setDeliveryOpen(true)} className="inline-flex min-h-9 items-center transition-colors hover:text-white">Zones de livraison</button></li>}
-              <li><Link to={`/livreur/${encodeURIComponent(shopName)}`} className="inline-flex min-h-9 items-center transition-colors hover:text-white">Espace livreur</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="mb-4 text-sm font-bold uppercase tracking-widest text-white">Contact</h4>
-            <ul className="space-y-3">
-              {merchant?.phone_number && <li className="flex items-start gap-3"><Phone className="mt-0.5 h-4 w-4 shrink-0" /> {merchant.phone_number}</li>}
-              {merchant?.email && <li className="flex items-start gap-3 break-all"><Mail className="mt-0.5 h-4 w-4 shrink-0" /> {merchant.email}</li>}
-              {merchant?.address && <li className="flex items-start gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0" /> {merchant.address}</li>}
-            </ul>
-          </div>
-        </div>
-        <div className="relative mx-auto mt-12 flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-white/10 px-4 pt-8 text-sm text-white/60 sm:px-6 md:flex-row lg:px-8">
-          <p>&copy; {new Date().getFullYear()} {merchant?.shop_name || 'Boutique'}. Tous droits réservés.</p>
-          <a href="/" className="flex items-center gap-2 rounded-full bg-white/5 px-4 py-2 transition-colors hover:bg-white/10">
-            Propulsé par <span className="font-extrabold text-white">SamaBoutik</span>
-          </a>
-        </div>
-      </footer>
+      <ShopFooter
+        merchant={merchant}
+        contact={contact}
+        socials={socials}
+        rating={ratings.shop}
+        rayons={rayons}
+        zones={activeZones}
+        onCatalog={goToCatalog}
+        onCategory={pickCategory}
+        onTab={openTab}
+        onCart={() => setIsCartOpen(true)}
+        onDelivery={() => setDeliveryOpen(true)}
+        onShare={shareShop}
+        driverHref={`/livreur/${encodeURIComponent(shopName)}`}
+      />
 
       {/* PANIER */}
       <AnimatePresence>

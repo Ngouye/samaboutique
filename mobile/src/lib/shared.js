@@ -7,3 +7,5 @@ export {
   MOBILE_CHANNELS, isMobileChannel, DEPOSIT_PERCENT, depositFor, isDeposit, depositAmount, depositPaid,
 } from '../../../src/utils/payments';
 export { customerTimeline, trackingNotice } from '../../../src/utils/orderHistory';
+export { shopSocials, socialUrl } from '../../../src/utils/socialNetworks';
+export { shopContact } from '../../../src/utils/shopContact';

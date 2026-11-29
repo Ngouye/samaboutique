@@ -99,7 +99,7 @@ export function ShopAbout({ merchant, contact, socials, heroImage, rating, produ
           <div className="mt-5 flex flex-wrap justify-center gap-2">
             {rating && (
               <span className="sh-fill sh-ink-2 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold">
-                <Star className="h-3.5 w-3.5 text-amber-400" /> {ratingLabel(rating)}/5 · {plural(rating.count, 'avis').replace('aviss', 'avis')}
+                <Star className="h-3.5 w-3.5 text-amber-400" /> {ratingLabel(rating)}/5 · {rating.count} avis
               </span>
             )}
             <span className="sh-fill sh-ink-2 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold"><Package className="h-3.5 w-3.5" /> {plural(productCount, 'article')}</span>
@@ -107,7 +107,7 @@ export function ShopAbout({ merchant, contact, socials, heroImage, rating, produ
             {zones.length > 0 && <span className="sh-fill sh-ink-2 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold"><Truck className="h-3.5 w-3.5" /> Livraison dans {plural(zones.length, 'zone')}</span>}
           </div>
 
-          <div className="mt-6 flex w-full max-w-2xl flex-wrap justify-center gap-2.5">
+          <div className="mt-6 flex w-full max-w-3xl flex-wrap justify-center gap-2.5">
             {contact.whatsapp && (
               <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className={`${btn} bg-[#25D366] text-white shadow-lg shadow-green-600/25 hover:brightness-105`}>
                 <WhatsApp className="h-5 w-5" /> Écrire sur WhatsApp
@@ -122,9 +122,9 @@ export function ShopAbout({ merchant, contact, socials, heroImage, rating, produ
 
       {/* Coordonnées et réseaux sociaux */}
       {(hasCoords || socials.length > 0) && (
-        <div className="grid gap-5 md:grid-cols-5">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-5">
           {hasCoords && (
-            <section className={`sh-card p-5 md:p-6 ${socials.length ? 'md:col-span-3' : 'md:col-span-5'}`}>
+            <section className={`sh-card min-w-0 p-5 md:p-6 ${socials.length ? 'md:col-span-3' : 'md:col-span-5'}`}>
               <Head icon={ChatText} title="Coordonnées" sub="Réponse la plus rapide sur WhatsApp" />
               <ul className="mt-5 divide-y divide-[color:var(--shop-line)]">
                 {contact.whatsapp && (
@@ -156,9 +156,9 @@ export function ShopAbout({ merchant, contact, socials, heroImage, rating, produ
           )}
 
           {socials.length > 0 && (
-            <section className={`sh-card p-5 md:p-6 ${hasCoords ? 'md:col-span-2' : 'md:col-span-5'}`}>
+            <section className={`sh-card min-w-0 p-5 md:p-6 ${hasCoords ? 'md:col-span-2' : 'md:col-span-5'}`}>
               <Head icon={Share2} title="Suivez-nous" sub="Nouveautés, promotions et coulisses" />
-              <ul className={`mt-5 grid gap-2 ${hasCoords ? '' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>
+              <ul className={`mt-5 grid grid-cols-1 gap-2 ${hasCoords ? '' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>
                 {socials.map((s) => (
                   <li key={s.key}>
                     <a href={s.url} target="_blank" rel="noopener noreferrer" className="sh-fill sh-r-md group flex items-center gap-3 p-2.5 pr-3 transition hover:brightness-[0.97]">
@@ -199,14 +199,13 @@ export function ShopAbout({ merchant, contact, socials, heroImage, rating, produ
       )}
 
       {/* Livraison et paiement */}
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {sortedZones.length > 0 && (
           <section className="sh-card p-5 md:p-6">
             <Head
               icon={Truck}
               title="Livraison"
               sub={`${plural(sortedZones.length, 'zone')} · dès ${fmtF(sortedZones[0].price)}`}
-              action={sortedZones.length > 5 && <button type="button" onClick={onDelivery} className="theme-text shrink-0 text-xs font-bold">Tout voir</button>}
             />
             <ul className="mt-5 space-y-2">
               {sortedZones.slice(0, 5).map((z) => (
@@ -224,7 +223,7 @@ export function ShopAbout({ merchant, contact, socials, heroImage, rating, produ
           </section>
         )}
 
-        <section className={`sh-card p-5 md:p-6 ${sortedZones.length ? '' : 'md:col-span-2'}`}>
+        <section className={`sh-card min-w-0 p-5 md:p-6 ${sortedZones.length ? '' : 'md:col-span-2'}`}>
           <Head icon={Wallet} title="Paiement" sub="Choisissez au moment de commander" />
           <div className="sh-fill sh-r-md mt-5 flex items-center gap-3 p-3">
             <span className="theme-gradient sh-r-sm flex h-10 w-10 shrink-0 items-center justify-center"><Banknote className="h-5 w-5" /></span>
@@ -292,7 +291,7 @@ export function ShopFooter({ merchant, contact, socials, rating, rayons, zones, 
       {/* Bandeau « une question ? » */}
       {hasCta && (
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="sh-r-lg flex flex-col gap-5 bg-white/[0.06] p-5 ring-1 ring-white/10 md:flex-row md:items-center md:justify-between md:p-7">
+          <div className="sh-r-lg flex flex-col gap-5 bg-white/[0.06] p-5 ring-1 ring-white/10 md:p-7 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-center gap-4">
               <span className="theme-gradient sh-r-md flex h-12 w-12 shrink-0 items-center justify-center shadow-lg"><ChatText className="h-6 w-6" /></span>
               <div>
@@ -309,9 +308,9 @@ export function ShopFooter({ merchant, contact, socials, rating, rayons, zones, 
         </div>
       )}
 
-      <div className="relative mx-auto mt-12 grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-4 text-sm text-white/60 sm:px-6 md:grid-cols-12 lg:px-8">
+      <div className="relative mx-auto mt-12 grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-4 text-sm text-white/60 sm:px-6 md:grid-cols-4 lg:grid-cols-12 lg:px-8">
         {/* Identité */}
-        <div className="col-span-2 md:col-span-4">
+        <div className="col-span-2 md:col-span-4 lg:col-span-3">
           <div className="flex items-center gap-3">
             <ShopLogo merchant={merchant} className="sh-r-sm h-12 w-12 ring-1 ring-white/15" iconClassName="h-6 w-6" />
             <span className="sh-display min-w-0 text-2xl leading-tight text-white [overflow-wrap:anywhere]">{name}</span>
@@ -337,7 +336,7 @@ export function ShopFooter({ merchant, contact, socials, rating, rayons, zones, 
 
         {/* Rayons */}
         {rayons.length > 0 && (
-          <div className="col-span-1 min-w-0 md:col-span-3">
+          <div className="col-span-1 min-w-0 lg:col-span-3">
             <h4 className={H4}>Nos rayons</h4>
             <ul className="space-y-0.5">
               {rayons.slice(0, 6).map((r) => {
@@ -358,7 +357,7 @@ export function ShopFooter({ merchant, contact, socials, rating, rayons, zones, 
         )}
 
         {/* Liens */}
-        <div className="col-span-1 min-w-0 md:col-span-2">
+        <div className="col-span-1 min-w-0 lg:col-span-2">
           <h4 className={H4}>La boutique</h4>
           <ul className="space-y-0.5">
             <li><button type="button" onClick={onCatalog} className={FOOT_LINK}>Nos produits</button></li>
@@ -372,7 +371,7 @@ export function ShopFooter({ merchant, contact, socials, rating, rayons, zones, 
 
         {/* Contact */}
         {(contact.phone || contact.email || contact.address) && (
-          <div className="col-span-2 min-w-0 md:col-span-3">
+          <div className="col-span-2 min-w-0 lg:col-span-4">
             <h4 className={H4}>Contact</h4>
             <ul className="space-y-3">
               {contact.call && <FootContact href={contact.call} icon={Phone} label="Téléphone" value={contact.phoneLabel} />}
