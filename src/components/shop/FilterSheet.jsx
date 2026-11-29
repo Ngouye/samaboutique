@@ -4,13 +4,16 @@ import React, { useState } from 'react';
 import ShopSheet from './ShopSheet';
 import { SlidersHorizontal, Check } from '../dashboard/icons';
 import { priceBuckets, NO_FILTERS } from '../../utils/searchText';
+import { swatchOf } from '../../utils/productLook';
 
 const toAmount = (v) => {
   const n = parseInt(String(v).replace(/\D/g, ''), 10);
   return Number.isFinite(n) ? n : null;
 };
 
-export default function FilterSheet({ filters, sortBy, sorts, prices, countFor, onApply, onClose }) {
+const toggle = (list, value) => (list.includes(value) ? list.filter((x) => x !== value) : [...list, value]);
+
+export default function FilterSheet({ filters, sortBy, sorts, prices, options = { sizes: [], colors: [] }, countFor, onApply, onClose }) {
   const [draft, setDraft] = useState(filters);
   const [sort, setSort] = useState(sortBy);
   const buckets = priceBuckets(prices);
@@ -70,6 +73,37 @@ export default function FilterSheet({ filters, sortBy, sorts, prices, countFor, 
           </label>
         </div>
       </fieldset>
+
+      {options.sizes.length > 0 && (
+        <fieldset className="mb-6">
+          <legend className="mb-2.5 text-sm font-bold">Tailles</legend>
+          <div className="flex flex-wrap gap-2">
+            {options.sizes.map((sz) => {
+              const on = draft.sizes.includes(sz);
+              return (
+                <button key={sz} type="button" aria-pressed={on} onClick={() => set({ sizes: toggle(draft.sizes, sz) })} className={`sh-r-sm min-w-11 px-3 py-2 text-sm font-bold transition-colors ${on ? 'theme-gradient' : 'sh-chip'}`}>{sz}</button>
+              );
+            })}
+          </div>
+        </fieldset>
+      )}
+
+      {options.colors.length > 0 && (
+        <fieldset className="mb-6">
+          <legend className="mb-2.5 text-sm font-bold">Couleurs</legend>
+          <div className="flex flex-wrap gap-2">
+            {options.colors.map((c) => {
+              const on = draft.colors.includes(c);
+              return (
+                <button key={c} type="button" aria-pressed={on} onClick={() => set({ colors: toggle(draft.colors, c) })} className={`sh-r-sm inline-flex items-center gap-2 py-2 pl-2 pr-3 text-sm font-bold transition-colors ${on ? 'theme-gradient' : 'sh-chip'}`}>
+                  <span className="h-5 w-5 rounded-full ring-1 ring-black/10" style={{ background: swatchOf(c) || 'conic-gradient(#ef4444, #f59e0b, #22c55e, #3b82f6, #a855f7, #ef4444)' }} />
+                  {c}
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
+      )}
 
       <button type="button" role="switch" aria-checked={draft.inStock} onClick={() => set({ inStock: !draft.inStock })} className="sh-fill sh-r-md flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left">
         <span>

@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ShoppingBag } from 'lucide-react';
-import Icon3D from './Icon3D';
+import { X, ShoppingBag, Flame } from 'lucide-react';
 import { thumbUrl, fallbackToFull } from '../utils/imageUpload';
 
 export default function StoreStories({ products = [], onProductClick }) {
@@ -128,7 +127,7 @@ export default function StoreStories({ products = [], onProductClick }) {
               {/* Header Info */}
               <div className="absolute top-8 left-0 w-full px-4 flex items-center justify-between z-20">
                 <div className="flex items-center gap-2">
-                  <Icon3D name="fire" className="w-6 h-6 drop-shadow-md" />
+                  <Flame className="h-5 w-5 text-orange-400 drop-shadow-md" fill="currentColor" />
                   <span className="text-white font-bold text-sm drop-shadow-md">Nouveauté</span>
                 </div>
                 <button 

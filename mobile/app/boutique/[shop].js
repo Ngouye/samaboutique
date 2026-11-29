@@ -308,17 +308,22 @@ export default function ShopScreen() {
           <ScrollView ref={chipsRef} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
             {[null, ...categories].map((c) => {
               const on = category === c;
+              const rayon = c ? rayons.find((r) => r.name === c) : null;
               return (
                 <Pressable
                   key={c || 'all'}
                   onPress={() => setCategory(c)}
                   onLayout={(e) => { chipX.current[c || 'all'] = e.nativeEvent.layout.x; }}
-                  style={[styles.chip, on && { backgroundColor: ink, borderColor: ink }]}
+                  style={({ pressed }) => [styles.circle, pressed && { transform: [{ scale: 0.95 }] }]}
                   accessibilityRole="button"
                   accessibilityState={{ selected: on }}
+                  accessibilityLabel={`${c || 'Tous les produits'}, ${rayon ? rayon.count : products.length} articles`}
                 >
-                  <Ionicons name={c ? categoryIcon(c) : 'grid-outline'} size={14} color={on ? inkText : COLORS.muted} />
-                  <Text style={[styles.chipText, on && { color: inkText }]}>{c || 'Tout'}</Text>
+                  <View style={[styles.circleIcon, on && { backgroundColor: ink, borderColor: ink }]}>
+                    <Ionicons name={c ? categoryIcon(c) : 'grid'} size={22} color={on ? inkText : ink} />
+                    <View style={[styles.circleCount, on && { backgroundColor: ink, borderColor: ink }]}><Text style={[styles.circleCountText, on && { color: inkText }]}>{rayon ? rayon.count : products.length}</Text></View>
+                  </View>
+                  <Text style={[styles.circleText, on && { color: ink }]} numberOfLines={2}>{c || 'Tout'}</Text>
                 </Pressable>
               );
             })}
@@ -427,7 +432,12 @@ const styles = sheet({
   zone: { backgroundColor: COLORS.card, borderRadius: RADIUS.md, borderWidth: 1, borderColor: COLORS.line, paddingHorizontal: 12, paddingVertical: 9, maxWidth: 220 },
   zoneName: { color: COLORS.ink, fontSize: 12.5, fontWeight: '700' },
   zonePrice: { color: COLORS.brand, fontSize: 13.5, fontWeight: '900', marginTop: 2 },
-  chips: { gap: 8, paddingBottom: 12, paddingRight: SIDE },
+  chips: { gap: 6, paddingBottom: 12, paddingRight: SIDE },
+  circle: { width: 70, alignItems: 'center', gap: 6 },
+  circleIcon: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.card, borderWidth: 1, borderColor: COLORS.line },
+  circleCount: { position: 'absolute', top: -4, right: -4, minWidth: 19, height: 19, borderRadius: 10, paddingHorizontal: 4, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.raised, borderWidth: 1, borderColor: COLORS.line },
+  circleCountText: { color: COLORS.ink, fontSize: 10, fontWeight: '900' },
+  circleText: { color: COLORS.muted, fontSize: 11.5, fontWeight: '700', textAlign: 'center', lineHeight: 14 },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 13, paddingVertical: 8, borderRadius: 999, backgroundColor: COLORS.card, borderWidth: 1, borderColor: COLORS.line },
   chipText: { color: COLORS.ink, fontSize: 13, fontWeight: '700' },
   inlineError: { color: COLORS.danger, fontSize: 12.5, marginBottom: 10 },

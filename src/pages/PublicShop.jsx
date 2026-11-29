@@ -14,7 +14,8 @@ import StatusScreen from '../components/StatusScreen';
 import { PAYMENT_CHOICES, MOBILE_CHANNELS, isMobileChannel, depositFor, isDeposit, depositAmount, depositPaid, DEPOSIT_PERCENT } from '../utils/payments';
 import { COMMANDES_API } from '../utils/apiUrls';
 import { productOptions, needsChoice } from '../utils/productOptions';
-import { searchScore, matchesFilters, activeFilterCount, NO_FILTERS } from '../utils/searchText';
+import { searchScore, matchesFilters, activeFilterCount, NO_FILTERS, catalogOptions } from '../utils/searchText';
+import FilterSidebar from '../components/shop/FilterSidebar';
 import SearchOverlay from '../components/shop/SearchOverlay';
 import FilterSheet from '../components/shop/FilterSheet';
 import ProductGallery from '../components/shop/ProductGallery';
@@ -415,6 +416,7 @@ export default function PublicShop() {
   const [selectedProduct, setSelectedProduct] = useState(null); // Quick View Modal
   const [quickViewSize, setQuickViewSize] = useState(null);
   const [quickViewColor, setQuickViewColor] = useState(null);
+  const [quickQty, setQuickQty] = useState(1); // quantité choisie dans la fiche produit
 
   const [productReviews, setProductReviews] = useState([]);
   const [reviewModalOpen, setReviewModalOpen] = useState(false);
@@ -509,6 +511,7 @@ export default function PublicShop() {
       const options = productOptions(selectedProduct);
       setQuickViewSize(options.sizes[0] || null);
       setQuickViewColor(options.colors[0] || null);
+      setQuickQty(1);
 
       const fetchReviews = async () => {
          const { data } = await supabase.from('reviews').select('id, product_id, rating, comment, customer_name, verified, created_at').eq('product_id', selectedProduct.id).order('created_at', { ascending: false });
@@ -730,7 +733,7 @@ export default function PublicShop() {
     setTimeout(() => setToastMessage(null), 3000);
   };
 
-  const addToCart = (product, size = null, color = null, { openCart = true } = {}) => {
+  const addToCart = (product, size = null, color = null, { openCart = true, quantity = 1 } = {}) => {
     let variantDesc = '';
     if (size) variantDesc += size;
     if (size && color) variantDesc += ' - ';
@@ -739,21 +742,24 @@ export default function PublicShop() {
     const cartKey = variantDesc ? `${product.id}-${variantDesc}` : product.id;
 
     // Le panier ne dépasse pas le stock (la base refuse de toute façon une commande au-delà).
-    if (quantityInCart(cart, product.id) >= stockLeft(product)) {
+    const room = stockLeft(product) - quantityInCart(cart, product.id);
+    if (room <= 0) {
       showToast(stockMessage(product), { warn: true });
       return false;
     }
+    const added = Math.max(1, Math.min(quantity, room));
 
     setCart(prev => ({
       ...prev,
       [cartKey]: {
         product,
         variant: variantDesc,
-        quantity: (prev[cartKey]?.quantity || 0) + 1
+        quantity: (prev[cartKey]?.quantity || 0) + added
       }
     }));
 
-    showToast(`${product.name} ajouté au panier`, { cart: true });
+    if (added < quantity) showToast(stockMessage(product), { warn: true });
+    else showToast(added > 1 ? `${added} × ${product.name} ajoutés au panier` : `${product.name} ajouté au panier`, { cart: true });
     if (openCart) setIsCartOpen(true);
     if (selectedProduct) setSelectedProduct(null);
     return true;
@@ -1059,6 +1065,8 @@ export default function PublicShop() {
     && matchesFilters(p, f);
   let processedProducts = products.filter((p) => matchesView(p, filters));
   const filterCount = activeFilterCount(filters);
+  const catalogOpts = catalogOptions(products); // tailles et couleurs proposées dans les filtres
+  const countInCategory = (cat) => (cat === 'Tous' ? products.length : products.filter((p) => (p.category || 'Autres') === cat).length);
   const sorts = ratings.shop ? [...SORTS, RATING_SORT] : SORTS;
   const ratingOf = (p) => ratings.byId[p.id] || { avg: 0, count: 0 };
 
@@ -1230,6 +1238,7 @@ export default function PublicShop() {
             sortBy={sortBy}
             sorts={sorts}
             prices={products.map((p) => p.price_fcfa)}
+            options={catalogOpts}
             countFor={(f) => products.filter((p) => matchesView(p, f)).length}
             onApply={(f, sort) => { setFilters(f); setSortBy(sort); setFilterOpen(false); }}
             onClose={closeFilters}
@@ -1495,31 +1504,45 @@ export default function PublicShop() {
             {/* CATALOGUE */}
             <section id="shop-grid" className="scroll-mt-[8.5rem] md:scroll-mt-24">
               {/* Catégories : barre collée sous l'en-tête pendant le défilement (téléphone) */}
-              <div className="sh-catbar mb-5 md:mb-6">
-                <div className="scrollbar-hide flex gap-2 overflow-x-auto md:flex-wrap md:gap-3">
+              <div className="sh-catbar mb-5 md:mb-6 lg:hidden">
+                <div className="scrollbar-hide flex gap-1.5 overflow-x-auto md:flex-wrap md:gap-3">
                   {categories.map((cat) => {
-                    const Icon = categoryIcon(cat);
                     const active = selectedCategory === cat;
-                    const count = cat === 'Tous' ? products.length : products.filter((p) => (p.category || 'Autres') === cat).length;
+                    const count = countInCategory(cat);
                     return (
                       <button
                         key={cat}
                         type="button"
                         onClick={() => setSelectedCategory(cat)}
                         aria-pressed={active}
-                        className={`flex shrink-0 items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 text-sm font-bold transition-colors active:scale-[0.97] ${active ? 'theme-gradient theme-glow' : 'sh-surface sh-border sh-ink-2 hover:border-[color:var(--shop-faint)]'}`}
+                        aria-label={`${cat === 'Tous' ? 'Tous les produits' : cat}, ${count} article${count > 1 ? 's' : ''}`}
+                        className="group flex w-[4.4rem] shrink-0 flex-col items-center gap-1.5 md:w-[5.5rem]"
                       >
-                        <span className={`flex h-8 w-8 items-center justify-center rounded-full ${active ? 'bg-white/20' : 'theme-soft theme-text'}`}>
-                          <Icon className="h-4 w-4" />
+                        <span className={`relative flex h-14 w-14 items-center justify-center rounded-full transition-all duration-300 md:h-16 md:w-16 ${active ? 'theme-gradient theme-glow' : 'theme-soft theme-text group-hover:-translate-y-0.5 group-active:scale-95'}`}>
+                          {React.createElement(categoryIcon(cat), { className: 'h-6 w-6 transition-transform duration-300 group-hover:scale-110 md:h-7 md:w-7' })}
+                          <span className={`absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[10px] font-extrabold shadow-sm ${active ? 'bg-white text-slate-900' : 'sh-invert'}`}>{count}</span>
                         </span>
-                        {cat}
-                        <span className={`text-xs font-semibold ${active ? 'opacity-75' : 'sh-faint'}`}>{count}</span>
+                        <span className={`line-clamp-2 text-center text-[11px] font-bold leading-tight md:text-xs ${active ? 'theme-text' : 'sh-ink-2'}`}>{cat === 'Tous' ? 'Tout' : cat}</span>
                       </button>
                     );
                   })}
                 </div>
               </div>
 
+              <div className="lg:flex lg:items-start lg:gap-8">
+              <FilterSidebar
+                categories={categories}
+                countOf={countInCategory}
+                selectedCategory={selectedCategory}
+                onCategory={(cat) => { setSelectedCategory(cat); setShowFavoritesOnly(false); }}
+                filters={filters}
+                onFilters={setFilters}
+                prices={products.map((p) => Number(p.price_fcfa) || 0)}
+                options={catalogOpts}
+                resultCount={processedProducts.length}
+                onReset={resetCatalog}
+              />
+              <div className="min-w-0 flex-1">
               <div className="mb-5 flex flex-wrap items-center justify-between gap-3 md:mb-6">
                 <div className="min-w-0">
                   <h2 className="sh-display sh-ink text-2xl md:text-3xl">
@@ -1543,7 +1566,7 @@ export default function PublicShop() {
                   <button
                     type="button"
                     onClick={() => setFilterOpen(true)}
-                    className={`sh-r-md flex shrink-0 items-center gap-2 whitespace-nowrap px-3.5 py-2.5 text-sm font-bold transition-colors active:scale-[0.97] ${filterCount ? 'theme-gradient' : 'sh-surface sh-border sh-muted'}`}
+                    className={`sh-r-md flex shrink-0 items-center gap-2 whitespace-nowrap px-3.5 py-2.5 text-sm font-bold transition-colors active:scale-[0.97] lg:hidden ${filterCount ? 'theme-gradient' : 'sh-surface sh-border sh-muted'}`}
                   >
                     <SlidersHorizontal className="h-4 w-4" /> <span className="md:hidden">Trier et filtrer</span><span className="hidden md:inline">Filtres</span>
                     {filterCount > 0 && <span className="rounded-full bg-white/25 px-1.5 text-xs">{filterCount}</span>}
@@ -1571,6 +1594,16 @@ export default function PublicShop() {
                       {priceRangeLabel(filters)} <X className="h-3.5 w-3.5" />
                     </button>
                   )}
+                  {filters.sizes.map((s) => (
+                    <button key={`t-${s}`} type="button" onClick={() => setFilters((f) => ({ ...f, sizes: f.sizes.filter((x) => x !== s) }))} className="theme-soft theme-text sh-r-sm inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold" aria-label={`Retirer la taille ${s}`}>
+                      Taille {s} <X className="h-3.5 w-3.5" />
+                    </button>
+                  ))}
+                  {filters.colors.map((c) => (
+                    <button key={`c-${c}`} type="button" onClick={() => setFilters((f) => ({ ...f, colors: f.colors.filter((x) => x !== c) }))} className="theme-soft theme-text sh-r-sm inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold" aria-label={`Retirer la couleur ${c}`}>
+                      {c} <X className="h-3.5 w-3.5" />
+                    </button>
+                  ))}
                   {filters.inStock && (
                     <button type="button" onClick={() => setFilters((f) => ({ ...f, inStock: false }))} className="theme-soft theme-text sh-r-sm inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold" aria-label="Retirer le filtre « en stock »">
                       En stock <X className="h-3.5 w-3.5" />
@@ -1580,7 +1613,7 @@ export default function PublicShop() {
               )}
 
               {loading ? (
-                <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6 xl:grid-cols-4">
+                <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6 lg:gap-5">
                   {[...Array(8)].map((_, i) => (
                     <div key={i} className="sh-card overflow-hidden">
                       <div className="sh-fill aspect-[4/5] animate-pulse" />
@@ -1593,7 +1626,7 @@ export default function PublicShop() {
                 </div>
               ) : processedProducts.length > 0 ? (
                 <>
-                  <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6 xl:grid-cols-4">
+                  <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6 lg:gap-5">
                     {processedProducts.slice(0, limit).map((p) => (
                       <ShopProductCard
                         key={p.id}
@@ -1623,6 +1656,8 @@ export default function PublicShop() {
                   </button>
                 </div>
               )}
+              </div>
+              </div>
             </section>
 
             {/* POURQUOI NOUS : bande compacte qui défile sur téléphone */}
@@ -2187,12 +2222,30 @@ export default function PublicShop() {
                     <span className="sh-muted">Pas encore d'avis</span>
                   )}
                 </div>
-                <p className="theme-text mt-5 text-4xl font-extrabold tracking-tight">{fmt(selectedProduct.price_fcfa)} <span className="text-lg">FCFA</span></p>
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+                  <p className="theme-text text-4xl font-extrabold tracking-tight">{fmt(selectedProduct.price_fcfa)} <span className="text-lg">FCFA</span></p>
+                  {!selectedOut && (
+                    <div className="sh-border sh-r-md flex items-center" role="group" aria-label="Quantité">
+                      <button type="button" onClick={() => setQuickQty((q) => Math.max(1, q - 1))} disabled={quickQty <= 1} className="flex h-11 w-11 items-center justify-center disabled:opacity-35" aria-label="Un de moins"><Minus className="h-4 w-4" /></button>
+                      <span className="w-8 text-center text-lg font-extrabold tabular-nums" aria-live="polite">{quickQty}</span>
+                      <button type="button" onClick={() => setQuickQty((q) => Math.min(Math.max(1, stockLeft(selectedProduct) - quantityInCart(cart, selectedProduct.id)), q + 1))} disabled={quickQty >= stockLeft(selectedProduct) - quantityInCart(cart, selectedProduct.id)} className="flex h-11 w-11 items-center justify-center disabled:opacity-35" aria-label="Un de plus"><Plus className="h-4 w-4" /></button>
+                    </div>
+                  )}
+                </div>
                 {typeof selectedProduct.stock === 'number' && (
                   <p className={`mt-2 flex items-center gap-1.5 text-sm font-semibold ${selectedOut ? 'sh-muted' : selectedProduct.stock <= 5 ? 'text-amber-600' : 'text-emerald-600'}`}>
                     {selectedOut ? <CircleX className="h-4 w-4" /> : selectedProduct.stock <= 5 ? <Flame className="h-4 w-4" /> : <CircleCheck className="h-4 w-4" />}
                     {selectedOut ? 'Épuisé pour le moment' : selectedProduct.stock <= 5 ? `Plus que ${selectedProduct.stock} en stock` : 'En stock'}
                   </p>
+                )}
+                {activeZones.length > 0 && (
+                  <div className="sh-fill sh-r-md mt-5 flex items-center gap-3 p-3.5">
+                    <span className="theme-soft theme-text sh-r-sm flex h-12 w-12 shrink-0 items-center justify-center"><Truck className="h-6 w-6" /></span>
+                    <span className="min-w-0">
+                      <span className="sh-ink block text-sm font-bold">Livraison dans {activeZones.length} zone{activeZones.length > 1 ? 's' : ''} · dès {fmt(Math.min(...activeZones.map((z) => Number(z.price) || 0)))} F</span>
+                      <span className="sh-muted block text-xs">Payez à la réception{depositOn ? ' (acompte de 10 % en ligne)' : ''} ou par Wave, Orange Money, Free Money, Wizall</span>
+                    </span>
+                  </div>
                 )}
                 <p className="sh-muted mt-6 leading-relaxed">{selectedProduct.description || 'Aucune description disponible pour ce produit.'}</p>
 
@@ -2226,7 +2279,8 @@ export default function PublicShop() {
                         <p className="mb-2.5 text-sm font-bold">Couleur</p>
                         <div className="flex flex-wrap gap-2">
                           {selectedOptions.colors.map(c => (
-                            <motion.button whileTap={{ scale: 0.92 }} key={c} onClick={() => setQuickViewColor(c)} aria-pressed={quickViewColor === c} className={`sh-r-sm px-4 py-2 text-sm font-bold transition-all ${quickViewColor === c ? 'theme-gradient' : 'sh-chip'}`}>
+                            <motion.button whileTap={{ scale: 0.92 }} key={c} onClick={() => setQuickViewColor(c)} aria-pressed={quickViewColor === c} className={`sh-r-sm inline-flex items-center gap-2 py-2 pl-2.5 pr-4 text-sm font-bold transition-all ${quickViewColor === c ? 'theme-gradient' : 'sh-chip'}`}>
+                              <span className="h-4 w-4 shrink-0 rounded-full ring-1 ring-black/15" style={{ background: swatchOf(c) || 'conic-gradient(#ef4444, #f59e0b, #22c55e, #3b82f6, #a855f7, #ef4444)' }} aria-hidden="true" />
                               {c}
                             </motion.button>
                           ))}
@@ -2236,9 +2290,17 @@ export default function PublicShop() {
                   </div>
                 )}
 
-                <div className="mt-6 grid grid-cols-3 gap-2 text-center text-[11px] font-semibold">
-                  {[{ icon: Truck, t: 'Livraison rapide' }, { icon: Lock, t: 'Code PIN' }, { icon: Smartphone, t: 'Paiement mobile' }].map((b) => (
-                    <span key={b.t} className="sh-fill sh-ink-2 sh-r-md flex flex-col items-center gap-1.5 py-3"><b.icon className="theme-text h-5 w-5" /> {b.t}</span>
+                <div className="mt-6 grid grid-cols-3 gap-2 text-center">
+                  {[
+                    { icon: Truck, t: 'Livraison rapide', s: 'Suivie en direct' },
+                    { icon: Lock, t: 'Code PIN', s: 'Remis à vous seul' },
+                    { icon: Smartphone, t: 'Paiement mobile', s: 'Ou à la livraison' },
+                  ].map((b) => (
+                    <span key={b.t} className="sh-fill sh-r-md flex flex-col items-center gap-1 px-1 py-3">
+                      <span className="theme-soft theme-text flex h-10 w-10 items-center justify-center rounded-full"><b.icon className="h-5 w-5" /></span>
+                      <span className="sh-ink mt-1 text-[11px] font-bold leading-tight">{b.t}</span>
+                      <span className="sh-muted text-[10px] leading-tight">{b.s}</span>
+                    </span>
                   ))}
                 </div>
 
@@ -2273,10 +2335,10 @@ export default function PublicShop() {
                   <motion.button
                     whileTap={{ scale: 0.97 }}
                     disabled={selectedOut}
-                    onClick={() => addToCart(selectedProduct, quickViewSize, quickViewColor)}
+                    onClick={() => addToCart(selectedProduct, quickViewSize, quickViewColor, { quantity: quickQty })}
                     className="theme-gradient theme-glow sh-r-md flex min-w-0 flex-1 items-center justify-center gap-2 py-4 font-bold disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    <ShoppingBag className="h-5 w-5 shrink-0" /> <span className="truncate">{selectedOut ? 'Épuisé' : `Ajouter · ${fmt(selectedProduct.price_fcfa)} F`}</span>
+                    <ShoppingBag className="h-5 w-5 shrink-0" /> <span className="truncate">{selectedOut ? 'Épuisé' : `Ajouter${quickQty > 1 ? ` ${quickQty}` : ''} · ${fmt(selectedProduct.price_fcfa * quickQty)} F`}</span>
                   </motion.button>
                   <FavoriteButton active={favorites.includes(selectedProduct.id)} onToggle={() => toggleFavorite(selectedProduct.id)} className="sh-border !h-14 !w-14 shrink-0 !rounded-2xl" />
                   <motion.button whileTap={{ scale: 0.9 }} onClick={() => shareProduct(selectedProduct)} className="sh-border sh-surface flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl" aria-label="Partager ce produit">

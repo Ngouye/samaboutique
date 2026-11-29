@@ -59,5 +59,25 @@ describe('filtres', () => {
     expect(matchesFilters({ price_fcfa: 100 }, { ...NO_FILTERS, inStock: true })).toBe(true); // stock non suivi
     expect(activeFilterCount({ minPrice: 0, maxPrice: null, inStock: true })).toBe(2);
     expect(activeFilterCount(NO_FILTERS)).toBe(0);
+    const robe = { price_fcfa: 18500, variants: { sizes: ['S', 'M'], colors: ['Noir', 'Wax imprimé'] } };
+    expect(matchesFilters(robe, { ...NO_FILTERS, sizes: ['m'] })).toBe(true);
+    expect(matchesFilters(robe, { ...NO_FILTERS, sizes: ['XL'] })).toBe(false);
+    expect(matchesFilters(robe, { ...NO_FILTERS, colors: ['noir'] })).toBe(true);
+    expect(matchesFilters({ price_fcfa: 100 }, { ...NO_FILTERS, colors: ['Noir'] })).toBe(false);
+    expect(activeFilterCount({ ...NO_FILTERS, sizes: ['M'], colors: ['Noir'] })).toBe(2);
+  });
+});
+
+describe('options du catalogue', () => {
+  it('liste les tailles dans l’ordre habituel et les couleurs les plus fréquentes d’abord', async () => {
+    const { catalogOptions } = await import('../../src/utils/searchText');
+    const products = [
+      { variants: { sizes: ['XL', 'S', 'M'], colors: ['Bleu', 'Noir'] } },
+      { variants: { sizes: ['m', '42', '38'], colors: ['Noir'] } },
+      { variants: ['Matière: Wax', 'Taille libre'] },
+    ];
+    const o = catalogOptions(products);
+    expect(o.sizes).toEqual(['S', 'M', 'XL', '38', '42']);
+    expect(o.colors).toEqual(['Noir', 'Bleu']);
   });
 });

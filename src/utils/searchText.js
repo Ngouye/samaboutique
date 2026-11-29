@@ -1,3 +1,5 @@
+import { productOptions } from './productOptions';
+
 // Recherche de la vitrine, tolérante : sans accents ni majuscules (« epices » trouve « Épices »),
 // sur le nom, les mots-clés, la catégorie et la description. Chaque mot tapé doit être trouvé quelque part.
 export const normalize = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
@@ -46,12 +48,44 @@ export function priceBuckets(prices) {
 }
 
 // Filtres du catalogue (prix, disponibilité), en plus de la catégorie, des favoris et de la recherche.
-export const NO_FILTERS = { minPrice: null, maxPrice: null, inStock: false };
-export const activeFilterCount = (f) => ((f.minPrice != null || f.maxPrice != null) ? 1 : 0) + (f.inStock ? 1 : 0);
+export const NO_FILTERS = { minPrice: null, maxPrice: null, inStock: false, sizes: [], colors: [] };
+export const activeFilterCount = (f) => ((f.minPrice != null || f.maxPrice != null) ? 1 : 0) + (f.inStock ? 1 : 0)
+  + (f.sizes?.length ? 1 : 0) + (f.colors?.length ? 1 : 0);
 export function matchesFilters(product, f) {
   const price = Number(product?.price_fcfa) || 0;
   if (f.minPrice != null && price < f.minPrice) return false;
   if (f.maxPrice != null && price > f.maxPrice) return false;
   if (f.inStock && typeof product?.stock === 'number' && product.stock <= 0) return false;
+  // Tailles et couleurs : le produit doit proposer au moins une de celles choisies
+  if (f.sizes?.length || f.colors?.length) {
+    const o = productOptions(product);
+    if (f.sizes?.length && !o.sizes.some((x) => f.sizes.some((w) => normalize(w) === normalize(x)))) return false;
+    if (f.colors?.length && !o.colors.some((x) => f.colors.some((w) => normalize(w) === normalize(x)))) return false;
+  }
   return true;
+}
+
+// Tailles et couleurs proposées dans un catalogue (filtres de la vitrine).
+// Tailles dans l'ordre habituel (XS, S, M…, puis pointures et âges croissants), couleurs les plus fréquentes d'abord.
+const SIZE_ORDER = ['xxs', 'xs', 's', 'm', 'l', 'xl', 'xxl', 'xxxl', '2xl', '3xl', '4xl', 'taille unique', 'unique'];
+const sizeRank = (s) => {
+  const k = normalize(s);
+  const i = SIZE_ORDER.indexOf(k);
+  if (i >= 0) return [0, i];
+  const n = parseFloat(k.replace(',', '.'));
+  return Number.isFinite(n) ? [1, n] : [2, 0];
+};
+export function catalogOptions(products, limit = 18) {
+  const sizes = new Map();
+  const colors = new Map();
+  for (const p of products || []) {
+    const o = productOptions(p);
+    if (o.legacyList) continue; // anciennes listes libres : pas des tailles fiables
+    for (const s of o.sizes) { const k = normalize(s); if (k && !sizes.has(k)) sizes.set(k, String(s).trim()); }
+    for (const c of o.colors) { const k = normalize(c); if (k) colors.set(k, { label: colors.get(k)?.label || String(c).trim(), n: (colors.get(k)?.n || 0) + 1 }); }
+  }
+  return {
+    sizes: [...sizes.values()].sort((a, b) => { const [ga, va] = sizeRank(a); const [gb, vb] = sizeRank(b); return ga - gb || va - vb || a.localeCompare(b, 'fr'); }).slice(0, limit),
+    colors: [...colors.values()].sort((a, b) => b.n - a.n || a.label.localeCompare(b.label, 'fr')).map((c) => c.label).slice(0, limit),
+  };
 }

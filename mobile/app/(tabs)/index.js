@@ -175,12 +175,14 @@ function Home() {
         </View>
 
         {categories.length ? (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.pills} style={{ marginHorizontal: -SIDE }}>
-            <Pressable onPress={() => explore()} style={[styles.pill, styles.pillOn]}><Text style={[styles.pillText, styles.pillTextOn]}>Tout</Text></Pressable>
-            {categories.map((c) => (
-              <Pressable key={c.name} onPress={() => explore({ categorie: c.name })} style={styles.pill}>
-                <Text style={styles.pillText}>{c.name}</Text>
-              </Pressable>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.circles} style={{ marginHorizontal: -SIDE }}>
+            {[{ name: 'Tout', all: true }, ...categories].map((c) => (
+              <PressScale key={c.name} onPress={() => (c.all ? explore() : explore({ categorie: c.name }))} style={styles.circle} accessibilityLabel={c.all ? 'Tous les produits' : `Rayon ${c.name}`}>
+                <View style={[styles.circleIcon, c.all && styles.circleIconOn]}>
+                  <Ionicons name={c.all ? 'grid' : categoryIcon(c.name)} size={24} color={c.all ? COLORS.ctaInk : COLORS.goldInk} />
+                </View>
+                <Text style={[styles.circleText, c.all && { color: COLORS.goldInk }]} numberOfLines={2}>{c.name}</Text>
+              </PressScale>
             ))}
           </ScrollView>
         ) : null}
@@ -199,6 +201,17 @@ function Home() {
 
       {status === 'ready' ? (
         <>
+          {/* Services de la plateforme */}
+          <FadeIn>
+            <View style={styles.services}>
+              {[['bicycle', 'Livraison', 'rapide', SOFT[0]], ['cash-outline', 'Payez à', 'la réception', SOFT[2]], ['key-outline', 'Code PIN', 'sécurisé', SOFT[5]], ['phone-portrait-outline', 'Wave et', 'Orange Money', SOFT[4]]].map(([icon, a, b, tone]) => (
+                <View key={icon} style={styles.service}>
+                  <View style={[styles.serviceIcon, { backgroundColor: tone.bg }]}><Ionicons name={icon} size={22} color={tone.fg} /></View>
+                  <Text style={styles.serviceText} numberOfLines={2}>{a}{'\n'}{b}</Text>
+                </View>
+              ))}
+            </View>
+          </FadeIn>
           {/* Bannière « Nouvelle collection » : gros titre, nombre d'articles, photos des derniers produits */}
           {withPhoto.length ? (
             <FadeIn>
@@ -407,6 +420,15 @@ const styles = sheet({
   searchText: { flex: 1, color: 'rgba(255,255,255,0.5)', fontSize: 14.5 },
   filterButton: { width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
   pills: { gap: 8, paddingHorizontal: SIDE, paddingTop: 16 },
+  circles: { gap: 6, paddingHorizontal: SIDE, paddingTop: 18 },
+  circle: { width: 72, alignItems: 'center', gap: 6 },
+  circleIcon: { width: 58, height: 58, borderRadius: 29, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.08)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)' },
+  circleIconOn: { backgroundColor: COLORS.cta, borderColor: COLORS.cta },
+  circleText: { color: 'rgba(255,255,255,0.85)', fontSize: 11.5, fontWeight: '700', textAlign: 'center', lineHeight: 14 },
+  services: { flexDirection: 'row', justifyContent: 'space-between', marginHorizontal: SIDE, marginTop: 18, padding: 12, borderRadius: 22, backgroundColor: COLORS.card, ...SHADOW },
+  service: { flex: 1, alignItems: 'center', gap: 6 },
+  serviceIcon: { width: 46, height: 46, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  serviceText: { color: COLORS.ink, fontSize: 11, fontWeight: '700', textAlign: 'center', lineHeight: 14 },
   pill: { paddingHorizontal: 16, paddingVertical: 9, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.07)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)' },
   pillOn: { backgroundColor: COLORS.cta, borderColor: COLORS.cta },
   pillText: { color: 'rgba(255,255,255,0.82)', fontSize: 13.5, fontWeight: '700' },
