@@ -18,7 +18,7 @@ import HeartButton from '../../src/components/HeartButton';
 import Skeleton from '../../src/components/Skeleton';
 import { Editorial, FadeIn, Glow, PressScale, SectionHeader } from '../../src/components/ui';
 import { fetchCatalog, fetchShops } from '../../src/lib/shops';
-import { rememberProduct } from '../../src/lib/shop';
+import { prefetchShop, rememberProduct } from '../../src/lib/shop';
 import { categoryIcon } from '../../src/lib/categories';
 import { store } from '../../src/lib/storage';
 import { listRecent } from '../../src/lib/recent';
@@ -115,7 +115,7 @@ function Home() {
     return rated[0] || withPhoto[0] || null;
   }, [withPhoto]);
 
-  const openShop = useCallback((shop) => router.push({ pathname: '/boutique/[shop]', params: { shop: shop.shop_name } }), [router]);
+  const openShop = useCallback((shop) => { prefetchShop(shop.shop_name); router.push({ pathname: '/boutique/[shop]', params: { shop: shop.shop_name } }); }, [router]);
   const openProduct = useCallback((product) => {
     rememberProduct(product, product.shop);
     router.push({ pathname: '/produit/[id]', params: { id: String(product.id), shop: product.shop?.shop_name || '' } });

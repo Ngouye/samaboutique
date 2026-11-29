@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import {
@@ -14,10 +14,17 @@ import { nearestCity, distanceKm, DAKAR_CENTER } from '../components/admin/geo';
 import { getCurrentPosition } from '../utils/geolocation';
 import { whatsappNumber } from '../utils/phone';
 import { BlurWords } from '../components/landing/Magic';
-import DirectoryMap from '../components/directory/DirectoryMap';
+import { lazyWithRetry } from '../utils/lazyWithRetry';
+import { prefetchShop } from '../utils/shopCache';
+import { prefetchPage, whenIdle } from '../utils/prefetch';
 import { BRAND } from '../utils/brand';
 import { useTilt } from '../utils/motion';
 import Logo from '../components/brand/Logo';
+
+// Carte (Leaflet + fond vectoriel, le plus lourd de la page) : chargée seulement quand elle s'affiche,
+// après la liste. Sur téléphone, uniquement si l'on choisit « Carte ».
+const DirectoryMap = lazyWithRetry(() => import('../components/directory/DirectoryMap'));
+const WIDE = '(min-width: 1024px)';
 
 const EASE = [0.16, 1, 0.3, 1];
 const fmt = (n) => Math.round(n || 0).toLocaleString('fr-FR');
@@ -168,6 +175,15 @@ function ShopRadar({ shops, me, onPick }) {
 }
 
 // Fiche d'une vraie boutique : photos, description, adresse, chiffres clés et actions directes
+// Emplacement de la carte pendant son chargement (même taille : la page ne saute pas).
+function MapPlaceholder() {
+  return (
+    <div className="flex h-[75vh] items-center justify-center rounded-[1.75rem] bg-[#100e2e] ring-1 ring-white/10 supports-[height:100dvh]:h-[75dvh] lg:h-[calc(100vh-8rem)]" aria-hidden="true">
+      <span className="h-10 w-10 animate-spin rounded-full border-2 border-white/15 border-t-[#f6c768]" />
+    </div>
+  );
+}
+
 function ShopCard({ shop, index, selected, onHover, onSelect, onShowOnMap }) {
   const color = safeColor(shop.theme_color);
   const covers = shop.cover_images?.length ? shop.cover_images : shop.banner_url ? [shop.banner_url] : [];
@@ -204,6 +220,8 @@ function ShopCard({ shop, index, selected, onHover, onSelect, onShowOnMap }) {
   };
 
   const stop = (e) => e.stopPropagation();
+  // La vitrine se prépare dès que le doigt ou la souris se pose : le clic l'ouvre sans attente.
+  const warm = () => { prefetchPage('shop'); prefetchShop(shop.shop_name); };
 
   return (
     <motion.article
@@ -213,6 +231,9 @@ function ShopCard({ shop, index, selected, onHover, onSelect, onShowOnMap }) {
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.45, ease: EASE, delay: Math.min(index, 8) * 0.04 }}
       onMouseEnter={() => onHover && onHover(shop)}
+      onPointerEnter={warm}
+      onTouchStart={warm}
+      onFocusCapture={warm}
       onClick={() => onSelect && onSelect(shop)}
       style={tilt.style}
       onMouseMove={tilt.handlers.onMouseMove}
@@ -406,6 +427,17 @@ export default function Directory() {
   const [selected, setSelected] = useState(null);
   const [focus, setFocus] = useState(null); // boutique à montrer sur la carte (vol + fiche ouverte)
   const [mobileView, setMobileView] = useState('list'); // 'list' | 'map'
+  // Grand écran : la carte s'affiche à côté de la liste, une fois la liste à l'écran.
+  const [wide, setWide] = useState(() => typeof window !== 'undefined' && Boolean(window.matchMedia?.(WIDE).matches));
+  const [mapReady, setMapReady] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia?.(WIDE);
+    const onChange = (e) => setWide(e.matches);
+    mq?.addEventListener?.('change', onChange);
+    whenIdle(() => { setMapReady(true); prefetchPage('shop'); });
+    return () => mq?.removeEventListener?.('change', onChange);
+  }, []);
+  const showMap = mobileView === 'map' || (wide && mapReady);
 
   const isDesktop = () => window.matchMedia('(min-width: 1024px)').matches;
   // « Voir sur la carte » : sur téléphone, on passe à la vue carte
@@ -989,15 +1021,19 @@ export default function Directory() {
               {/* Colonne Carte Interactive (Sticky sur écran large) */}
               <div className={`min-w-0 ${mobileView === 'list' ? 'hidden lg:block' : 'block'}`}>
                 <div className="lg:sticky lg:top-24">
-                  <DirectoryMap
-                    key={mobileView}
-                    shops={visible}
-                    me={me}
-                    selected={selected}
-                    focus={focus}
-                    onSelect={setSelected}
-                    className="h-[75vh] supports-[height:100dvh]:h-[75dvh] lg:h-[calc(100vh-8rem)]"
-                  />
+                  {showMap ? (
+                    <Suspense fallback={<MapPlaceholder />}>
+                      <DirectoryMap
+                        key={mobileView}
+                        shops={visible}
+                        me={me}
+                        selected={selected}
+                        focus={focus}
+                        onSelect={setSelected}
+                        className="h-[75vh] supports-[height:100dvh]:h-[75dvh] lg:h-[calc(100vh-8rem)]"
+                      />
+                    </Suspense>
+                  ) : <MapPlaceholder />}
                 </div>
               </div>
             </div>

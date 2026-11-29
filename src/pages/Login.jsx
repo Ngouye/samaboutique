@@ -8,6 +8,7 @@ import { AuthShell, HeaderLink, Field, PasswordField, SubmitButton, ErrorBanner,
 import { authErrorMessage } from '../utils/authErrors';
 import { peekLoggedOut, clearLoggedOut } from '../utils/farewell';
 import Turnstile, { captchaRequired } from '../components/auth/Turnstile';
+import { prefetchWhenIdle } from '../utils/prefetch';
 
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 
@@ -50,6 +51,9 @@ export default function Login() {
   const [captchaKey, setCaptchaKey] = useState(0);
   const captchaMissing = captchaRequired && !captchaToken;
   const [bye, setBye] = useState(null); // message après une déconnexion
+
+  // Pendant la saisie du mot de passe, le tableau de bord se télécharge : il s'ouvre sans attente.
+  useEffect(() => { prefetchWhenIdle('dashboard'); }, []);
 
   // Lu juste après l'arrivée sur la page (la déconnexion l'enregistre au même moment).
   useEffect(() => {

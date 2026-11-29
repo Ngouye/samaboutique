@@ -949,3 +949,19 @@
     font-size: 16px;
   }
 }
+
+/* Vitrines : apparitions légères, en CSS (aucun calcul en JavaScript pendant le défilement) */
+@keyframes sh-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.sh-rise { animation: sh-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+/* Cartes produits : elles apparaissent en entrant à l'écran (navigateurs récents ; sinon, affichées tout de suite) */
+@supports (animation-timeline: view()) {
+  .sh-reveal { animation: sh-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
+}
+@media (prefers-reduced-motion: reduce) { .sh-rise, .sh-reveal { animation: none !important; } }
+/* Sections sous la ligne de flottaison : dessinées seulement quand on s'en approche */
+.sh-defer { content-visibility: auto; contain-intrinsic-size: auto 420px; }
+
+/* Barre des catégories : collée sous l'en-tête sur téléphone, dans la page sur grand écran */
+.sh-catbar { position: sticky; top: 68px; z-index: 40; margin-inline: -1rem; padding: 0.625rem 1rem; background-color: color-mix(in srgb, var(--shop-bg) 90%, transparent); border-bottom: 1px solid var(--shop-line); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+@media (min-width: 640px) { .sh-catbar { margin-inline: -1.5rem; padding-inline: 1.5rem; } }
+@media (min-width: 768px) { .sh-catbar { position: static; margin-inline: 0; padding: 0; background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; } }

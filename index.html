@@ -24,6 +24,12 @@
     <meta name="twitter:image" content="https://samaboutik-nine.vercel.app/og-image.jpg" />
     <!-- Police hébergée sur le site (aucune connexion à Google) et préchargée -->
     <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Connexion à la base ouverte d'avance : la première demande de données gagne plusieurs centaines de ms -->
+    <link rel="preconnect" href="%VITE_SUPABASE_URL%" crossorigin />
+    <!-- Vitrine ouverte par un lien : ses données sont demandées avant le code principal (adresse et clé publiques) -->
+    <meta name="sb-url" content="%VITE_SUPABASE_URL%" />
+    <meta name="sb-key" content="%VITE_SUPABASE_ANON_KEY%" />
+    <script src="/vitrine-rapide.js" async></script>
   </head>
   <body>
     <div id="root"></div>

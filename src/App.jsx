@@ -7,6 +7,7 @@ import NetworkStatus from './components/NetworkStatus';
 import FarewellHost from './components/FarewellHost';
 
 import { lazyWithRetry } from './utils/lazyWithRetry';
+import { prefetchWhenIdle } from './utils/prefetch';
 import { Suspense } from 'react';
 
 // Lazy loading sécurisé pour empêcher les erreurs "ChunkLoadError" de Vercel
@@ -56,10 +57,9 @@ const AdminRoute = ({ children }) => {
   return children;
 };
 
-const whenIdle = (fn) => (window.requestIdleCallback ? window.requestIdleCallback(fn, { timeout: 3000 }) : setTimeout(fn, 1500));
 
 // Changement de page : retour en haut, fondu doux (sauf au premier affichage, pour ne pas
-// retarder l'accueil), et préchargement des pages Connexion / Inscription depuis l'accueil.
+// retarder l'accueil), et préchargement des pages probables depuis l'accueil (connexion, inscription, annuaire).
 function PageTransition({ children }) {
   const { pathname } = useLocation();
   const firstRender = useRef(true);
@@ -70,7 +70,7 @@ function PageTransition({ children }) {
   }, [pathname]);
 
   useEffect(() => {
-    if (window.location.pathname === '/') whenIdle(() => { import('./pages/Login'); import('./pages/Register'); });
+    if (window.location.pathname === '/') prefetchWhenIdle('login', 'register', 'directory');
   }, []);
 
   return (

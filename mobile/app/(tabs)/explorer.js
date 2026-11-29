@@ -12,7 +12,7 @@ import FilterSheet from '../../src/components/FilterSheet';
 import LayoutToggle from '../../src/components/LayoutToggle';
 import { useProductLayout } from '../../src/lib/layout';
 import { DEFAULT_REFINE, PRICES, SORTS, fetchCatalog, fetchShops, filterProducts, filterShops, refineCount, refineProducts } from '../../src/lib/shops';
-import { rememberProduct } from '../../src/lib/shop';
+import { prefetchShop, rememberProduct } from '../../src/lib/shop';
 import { categoryIcon } from '../../src/lib/categories';
 import { COLORS, RADIUS, sheet, TAB_SPACE } from '../../src/theme';
 
@@ -71,7 +71,7 @@ export default function Explorer() {
     rememberProduct(p, p.shop);
     router.push({ pathname: '/produit/[id]', params: { id: String(p.id), shop: p.shop?.shop_name || '' } });
   }, [router]);
-  const openShop = useCallback((s) => router.push({ pathname: '/boutique/[shop]', params: { shop: s.shop_name } }), [router]);
+  const openShop = useCallback((s) => { prefetchShop(s.shop_name); router.push({ pathname: '/boutique/[shop]', params: { shop: s.shop_name } }); }, [router]);
   const refresh = useCallback(async () => { setRefreshing(true); await load(true); setRefreshing(false); }, [load]);
 
   const header = (

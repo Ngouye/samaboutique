@@ -24,26 +24,62 @@ export const zonesOf = (merchant) => {
 // « 100 % » ou « _ » dans un nom de boutique ne doivent pas servir de joker dans la recherche.
 const escapeLike = (text) => String(text).replace(/[%_\\]/g, (c) => `\\${c}`);
 
-// Renvoie null si la boutique n'existe pas.
-export async function fetchShop(name) {
+// Boutiques déjà ouvertes : affichées tout de suite au retour, puis mises à jour en arrière-plan.
+const SHOP_FRESH_MS = 60 * 1000;
+const shopCache = new Map(); // nom (minuscules) → { at, data }
+const shopRequests = new Map();
+const shopKey = (name) => String(name || '').trim().toLowerCase();
+export const cachedShop = (name) => shopCache.get(shopKey(name))?.data || null;
+
+// Renvoie null si la boutique n'existe pas. Deux demandes simultanées partagent la même requête ;
+// une boutique chargée il y a moins d'une minute n'est pas redemandée (sauf force: true).
+export function fetchShop(name, { force = false } = {}) {
+  const key = shopKey(name);
+  const hit = shopCache.get(key);
+  if (!force && hit && Date.now() - hit.at < SHOP_FRESH_MS) return Promise.resolve(hit.data);
+  if (shopRequests.has(key)) return shopRequests.get(key);
+  const request = loadShop(name).then((data) => {
+    shopCache.set(key, { at: Date.now(), data });
+    return data;
+  });
+  shopRequests.set(key, request);
+  request.finally(() => shopRequests.delete(key)).catch(() => {});
+  return request;
+}
+
+// Prépare une boutique pendant l'animation d'ouverture de l'écran (ou avant le toucher).
+export function prefetchShop(name) {
+  if (!name) return;
+  fetchShop(name).catch(() => { /* l'écran réessaiera */ });
+}
+
+const byNewest = (a, b) => (Date.parse(b.created_at) || 0) - (Date.parse(a.created_at) || 0);
+
+async function loadShop(name) {
   if (configError) throw new Error(configError);
-  const { data: merchant, error } = await supabase
+  // Une seule requête : la boutique et ses produits
+  let { data: merchant, error } = await supabase
     .from('merchants')
-    .select(MERCHANT_COLUMNS)
+    .select(`${MERCHANT_COLUMNS}, products(*)`)
     .ilike('shop_name', escapeLike(name))
     .limit(1)
     .maybeSingle();
-  if (error) throw error;
+  if (error && error.code !== 'PGRST200') throw error;
+  if (error) {
+    // Lien boutique → produits indisponible : deux requêtes, comme avant.
+    ({ data: merchant, error } = await supabase.from('merchants').select(MERCHANT_COLUMNS).ilike('shop_name', escapeLike(name)).limit(1).maybeSingle());
+    if (error) throw error;
+  }
   if (!merchant) return null;
-
-  const { data: rows, error: productsError } = await supabase
-    .from('products')
-    .select('*')
-    .eq('merchant_id', merchant.id)
-    .order('created_at', { ascending: false });
-  if (productsError) throw productsError;
+  let rows = merchant.products;
+  if (!Array.isArray(rows)) {
+    const { data, error: productsError } = await supabase.from('products').select('*').eq('merchant_id', merchant.id);
+    if (productsError) throw productsError;
+    rows = data || [];
+  }
+  delete merchant.products;
   // Brouillons et produits programmés plus tard restent cachés, comme sur la vitrine du site.
-  const products = (rows || []).filter((p) => isLive(p));
+  const products = [...rows].sort(byNewest).filter((p) => isLive(p));
 
   // Notes : moyenne par produit et pour toute la boutique.
   const ratings = {};

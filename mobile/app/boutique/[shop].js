@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Image } from 'expo-image';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import ProductCard from '../../src/components/ProductCard';
-import { fetchShop, productCategories, rememberShop, zonesOf } from '../../src/lib/shop';
+import { cachedShop, fetchShop, productCategories, rememberShop, zonesOf } from '../../src/lib/shop';
 import { useCart } from '../../src/lib/cart';
 import { useFavorites } from '../../src/lib/favorites';
 import HeartButton from '../../src/components/HeartButton';
@@ -35,8 +35,9 @@ export default function ShopScreen() {
   const cardWidth = Math.floor((width - SIDE * 2 - GAP) / 2);
   const [layout, setLayout] = useProductLayout();
 
-  const [shop, setShop] = useState(null);
-  const [status, setStatus] = useState('loading'); // loading | ready | missing | error
+  // Boutique déjà ouverte (ou préparée pendant l'animation) : affichée tout de suite
+  const [shop, setShop] = useState(() => cachedShop(shopName));
+  const [status, setStatus] = useState(() => (cachedShop(shopName) ? 'ready' : 'loading')); // loading | ready | missing | error
   const [error, setError] = useState('');
   const [refreshing, setRefreshing] = useState(false);
   const [category, setCategory] = useState(null);
@@ -44,9 +45,9 @@ export default function ShopScreen() {
   const scrollY = useRef(new Animated.Value(0)).current;
   useEffect(() => { setStatusBarStyle('light'); }, []);
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (force = false) => {
     try {
-      const data = await fetchShop(shopName);
+      const data = await fetchShop(shopName, { force });
       if (data) rememberShop(data.merchant, data.products);
       setShop(data);
       setStatus(data ? 'ready' : 'missing');
@@ -61,7 +62,7 @@ export default function ShopScreen() {
 
   const refresh = useCallback(async () => {
     setRefreshing(true);
-    await load();
+    await load(true);
     setRefreshing(false);
   }, [load]);
 

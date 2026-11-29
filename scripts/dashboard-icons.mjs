@@ -52,7 +52,9 @@ const ICONS = [
   ['# Contact et réseaux'],
   ['Phone', 'Phone', D], ['Smartphone', 'DeviceMobile', D], ['Mail', 'EnvelopeSimple', D], ['Globe', 'Globe', D],
   ['MessageCircle', 'WhatsappLogo', D, 'utilisé pour WhatsApp'], ['WhatsApp', 'WhatsappLogo', D], ['Facebook', 'FacebookLogo', F],
-  ['Instagram', 'InstagramLogo', B], ['TikTok', 'TiktokLogo', F],
+  ['Instagram', 'InstagramLogo', B], ['TikTok', 'TiktokLogo', F], ['Snapchat', 'SnapchatLogo', F], ['YouTube', 'YoutubeLogo', F],
+  ['XSocial', 'XLogo', B], ['LinkedIn', 'LinkedinLogo', F], ['Telegram', 'TelegramLogo', F], ['PhoneCall', 'PhoneCall', D],
+  ['ChatText', 'ChatCircleText', D],
   ['# Menu : version pleine de l’icône de la page ouverte'],
   ['HouseFill', 'House', F], ['ShoppingBagFill', 'ShoppingBag', F], ['PackageFill', 'Package', F],
   ['TruckFill', 'Truck', F], ['UsersFill', 'UsersThree', F], ['SettingsFill', 'GearSix', F],
@@ -71,6 +73,15 @@ const ICONS = [
   ['Shirt', 'TShirt', D], ['Watch', 'Watch', D], ['Laptop', 'Laptop', D], ['Headphones', 'Headphones', D],
   ['Footprints', 'Sneaker', D], ['Gamepad2', 'GameController', D], ['Utensils', 'ForkKnife', D], ['Baby', 'Baby', D],
   ['Sofa', 'Couch', D], ['Dumbbell', 'Barbell', D], ['BookOpen', 'BookOpen', D],
+  ['# Vitrine : genre du produit (cartes produits)'],
+  ['Flower', 'Flower', D], ['Plant', 'Plant', D], ['Bread', 'Bread', D], ['Cake', 'Cake', D], ['Coffee', 'Coffee', D],
+  ['Juice', 'OrangeSlice', D], ['BowlFood', 'BowlFood', D], ['Groceries', 'Basket', D], ['Carrot', 'Carrot', D],
+  ['PawPrint', 'PawPrint', D], ['Hammer', 'Hammer', D], ['Wrench', 'Wrench', D], ['SolarPanel', 'SolarPanel', D],
+  ['Lightbulb', 'Lightbulb', D], ['Notebook', 'Notebook', D], ['PuzzlePiece', 'PuzzlePiece', D], ['PaintBrush', 'PaintBrush', D],
+  ['FirstAid', 'FirstAidKit', D], ['Scissors', 'Scissors', D], ['SprayBottle', 'SprayBottle', D], ['Handbag', 'Handbag', D],
+  ['Sunglasses', 'Sunglasses', D], ['Dress', 'Dress', D], ['Tv', 'Television', D],
+  ['# Vitrine : informations des cartes produits'],
+  ['Ruler', 'Ruler', D], ['Medal', 'Medal', D], ['PackageCheck', 'SealCheck', D],
 ];
 
 // Arbre d'éléments React -> [balise, attributs, enfants?]

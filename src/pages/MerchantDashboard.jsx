@@ -8,7 +8,7 @@ import {
   ImageOff, Pencil, Tag, Layers, Phone, MapPin, Smartphone, Bike, Car, ChevronDown, MessageCircle, CalendarDays,
   Check, Copy, ExternalLink, IdCard, TrendingUp, Rocket, Zap, Gem, LoaderCircle, Eye, Palette, ImagePlus, Upload,
   Mail, Wallet, Globe, Save, Download, Banknote, HandCoins, LocateFixed, House, ArrowUpRight, LayoutGrid, Minus,
-  Navigation, Megaphone, Motorcycle, Moped, Bicycle, Facebook, Instagram, TikTok, HouseFill, ShoppingBagFill, PackageFill,
+  Navigation, Megaphone, Motorcycle, Moped, Bicycle, HouseFill, ShoppingBagFill, PackageFill,
   TruckFill, UsersFill, SettingsFill, CreditCardFill, LayoutGridFill, PanelLeft,
 } from '../components/dashboard/icons';
 import { parseOrderAddress, orderMapsUrl } from '../utils/orderAddress';
@@ -20,7 +20,9 @@ import { uploadShopImage, savingsMessage, thumbUrl, fallbackToFull } from '../ut
 import ThemePicker from '../components/dashboard/ThemePicker';
 import { getShopTheme, isThemeId, DEFAULT_THEME_ID, PENDING_THEME_KEY } from '../components/shop/themes';
 import { QRCodeSVG } from 'qrcode.react';
-import { SHOP_CATEGORIES, CATEGORY_FEATURES } from '../utils/categories';
+import { SHOP_CATEGORIES, CATEGORY_GROUPS, CATEGORY_FEATURES } from '../utils/categories';
+import { SOCIAL_NETWORKS, socialUrl } from '../utils/socialNetworks';
+import SocialBadge from '../components/shop/SocialBadge';
 import { motion, AnimatePresence } from 'framer-motion';
 import Overview from '../components/dashboard/Overview';
 import { PageHeader, HeaderMeter, PrimaryButton, StatPill, EmptyState, Modal, FilePreview, Toggle, SectionCard, LogoutButton, rise, INPUT, LABEL, EASE } from '../components/dashboard/ui';
@@ -234,9 +236,7 @@ const DEFAULT_DELIVERY_ZONES = [
     banner_url: '',
     bannerFile: null,
     layout_style: DEFAULT_THEME_ID,
-    social_facebook: '',
-    social_instagram: '',
-    social_tiktok: '',
+    social: {}, // réseaux sociaux : { facebook, instagram, tiktok, snapchat, youtube, x, linkedin, telegram, website… }
     payout_providers: ['WAVE'],
     payout_phone_number: '',
     delivery_zones: [],
@@ -258,9 +258,7 @@ const DEFAULT_DELIVERY_ZONES = [
         banner_url: merchant.banner_url || '',
         bannerFile: null,
         layout_style: getShopTheme(merchant.layout_style).id,
-        social_facebook: merchant.social_links?.facebook || '',
-        social_instagram: merchant.social_links?.instagram || '',
-        social_tiktok: merchant.social_links?.tiktok || '',
+        social: { ...(merchant.social_links || {}) },
         payout_providers: parsePayoutProviders(merchant.payout_provider).length ? parsePayoutProviders(merchant.payout_provider) : ['WAVE'],
         payout_phone_number: merchant.payout_phone_number || '',
         delivery_zones: merchant.delivery_zones || DEFAULT_DELIVERY_ZONES,
@@ -462,6 +460,12 @@ const DEFAULT_DELIVERY_ZONES = [
 
   const handleSaveSettings = async (e) => {
     e.preventDefault();
+    // Réseaux sociaux : liens complets ou noms d'utilisateur ; un lien non reconnu n'est pas enregistré
+    const badSocial = SOCIAL_NETWORKS.find((n) => String(settingsForm.social?.[n.key] || '').trim() && !socialUrl(n.key, settingsForm.social[n.key]));
+    if (badSocial) {
+      showToast(`Lien ${badSocial.label} non reconnu : collez l'adresse de votre page ou votre nom d'utilisateur.`);
+      return;
+    }
     setSettingsForm(prev => ({ ...prev, isSaving: true }));
     try {
       let finalLogoUrl = settingsForm.logo_url;
@@ -489,11 +493,9 @@ const DEFAULT_DELIVERY_ZONES = [
         layout_style: settingsForm.layout_style,
         payout_provider: serializePayoutProviders(settingsForm.payout_providers),
         payout_phone_number: settingsForm.payout_phone_number,
-        social_links: {
-          facebook: settingsForm.social_facebook,
-          instagram: settingsForm.social_instagram,
-          tiktok: settingsForm.social_tiktok
-        },
+        social_links: Object.fromEntries(SOCIAL_NETWORKS
+          .map((n) => [n.key, socialUrl(n.key, settingsForm.social?.[n.key])])
+          .filter(([, url]) => url)),
         delivery_zones: settingsForm.delivery_zones
       }).eq('id', user.id);
 
@@ -577,16 +579,21 @@ const DEFAULT_DELIVERY_ZONES = [
       const previous = products.find((p) => p.id === editingProductId);
       if (draftsSupported) Object.assign(productData, visibilityPayload(newProduct.visibility || 'published', newProduct.publish_at, previous));
 
+      let saved = null;
       if (editingProductId) {
-        const { error } = await supabase.from('products').update(productData).eq('id', editingProductId);
+        const { data, error } = await supabase.from('products').update(productData).eq('id', editingProductId).select().single();
         if (error) throw error;
+        saved = data;
       } else {
-        const { error } = await supabase.from('products').insert([{
+        const { data, error } = await supabase.from('products').insert([{
           merchant_id: user.id,
           ...productData
-        }]);
+        }]).select().single();
         if (error) throw error;
+        saved = data;
       }
+      // Affiché tout de suite dans la liste (la base a renvoyé le produit enregistré)
+      if (saved) setProducts((list) => [saved, ...list.filter((p) => p.id !== saved.id)].sort((a, b) => (Date.parse(b.created_at) || 0) - (Date.parse(a.created_at) || 0)));
 
       const savedAs = draftsSupported ? newProduct.visibility : 'published';
       showToast(savedAs === 'draft'
@@ -637,11 +644,14 @@ const DEFAULT_DELIVERY_ZONES = [
 
   const deleteProduct = async (id) => {
     if (!window.confirm("Êtes-vous sûr de vouloir supprimer ce produit ?")) return;
+    const before = products;
+    setProducts((list) => list.filter((p) => p.id !== id)); // retiré tout de suite
     try {
       const { error } = await supabase.from('products').delete().eq('id', id);
       if (error) throw error;
-      fetchData();
+      showToast('Produit supprimé');
     } catch (err) {
+      setProducts(before);
       alert(friendlyError(err, "Le produit n'a pas pu être supprimé. Réessayez."));
     }
   };
@@ -665,17 +675,18 @@ const DEFAULT_DELIVERY_ZONES = [
     }
 
     try {
-      const { error } = await supabase.from('drivers').insert([{
+      const { data: added, error } = await supabase.from('drivers').insert([{
         merchant_id: user.id,
         full_name: newDriver.full_name,
         phone_number: newDriver.phone_number,
         vehicle_type: newDriver.vehicle_type,
         cni_number: newDriver.cni_number
-      }]);
+      }]).select().single();
       if (error) throw error;
       setShowDriverModal(false);
       setNewDriver({ full_name: '', phone_number: '', vehicle_type: 'Moto', cni_number: '' });
-      fetchData();
+      if (added) setTeam((list) => [added, ...list.filter((d) => d.id !== added.id)]);
+      else fetchData();
     } catch (err) {
       alert(friendlyError(err, "Le livreur n'a pas pu être ajouté. Réessayez."));
     }
@@ -683,11 +694,13 @@ const DEFAULT_DELIVERY_ZONES = [
 
   const deleteDriver = async (id) => {
     if (!window.confirm("Supprimer ce livreur ?")) return;
+    const before = team;
+    setTeam((list) => list.filter((d) => d.id !== id)); // retiré tout de suite
     try {
       const { error } = await supabase.from('drivers').delete().eq('id', id);
       if (error) throw error;
-      fetchData();
     } catch (err) {
+      setTeam(before);
       alert(friendlyError(err, "Le livreur n'a pas pu être supprimé. Réessayez."));
     }
   };
@@ -711,12 +724,17 @@ const DEFAULT_DELIVERY_ZONES = [
       if (question && !window.confirm(question)) return false;
     }
     selfUpdates.current.set(orderId, timestamp());
+    // Affiché tout de suite ; la base confirme ensuite (sinon, retour à l'état précédent).
+    const before = orders.find((o) => o.id === orderId);
+    const local = { status: newStatus, ...(newStatus === 'DELIVERED' && !before?.delivered_at ? { delivered_at: new Date().toISOString() } : {}) };
+    setOrders((list) => list.map((o) => (o.id === orderId ? { ...o, ...local } : o)));
     const { error } = await supabase.from('orders').update({ status: newStatus }).eq('id', orderId);
     if (error) {
+      if (before) setOrders((list) => list.map((o) => (o.id === orderId ? before : o)));
       alert(friendlyError(error, "Le statut n'a pas pu être mis à jour. Réessayez."));
       return false;
     }
-    fetchData();
+    fetchData(); // en arrière-plan : livreur, montants et notifications à jour
     return true;
   };
 
@@ -2259,18 +2277,30 @@ Merci de votre confiance ! 🙏`;
                 </div>
               </SectionCard>
 
-              <SectionCard icon={Globe} gradient="slate" title="Réseaux sociaux" subtitle="Liens affichés sur votre vitrine">
-                <div className="space-y-3">
-                  {[
-                    { key: 'social_facebook', label: 'Facebook', placeholder: 'https://facebook.com/...', badge: <Facebook className="h-5 w-5" />, cls: 'bg-[#1877F2]' },
-                    { key: 'social_instagram', label: 'Instagram', placeholder: 'https://instagram.com/...', badge: <Instagram className="h-5 w-5" />, cls: 'bg-gradient-to-br from-amber-400 via-pink-500 to-purple-600' },
-                    { key: 'social_tiktok', label: 'TikTok', placeholder: 'https://tiktok.com/@...', badge: <TikTok className="h-5 w-5" />, cls: 'bg-[#6a58e8]' },
-                  ].map((s) => (
-                    <div key={s.key} className="flex items-center gap-3">
-                      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white shadow-md ${s.cls}`} title={s.label}>{s.badge}</span>
-                      <input type="url" value={settingsForm[s.key]} onChange={(e) => setSettingsForm({ ...settingsForm, [s.key]: e.target.value })} placeholder={s.placeholder} className={INPUT} aria-label={s.label} />
-                    </div>
-                  ))}
+              <SectionCard icon={Globe} gradient="slate" title="Réseaux sociaux" subtitle="Affichés sur votre vitrine et dans l'application : collez le lien ou votre nom d'utilisateur (@…)">
+                <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+                  {SOCIAL_NETWORKS.map((n) => {
+                    const value = settingsForm.social?.[n.key] || '';
+                    const invalid = value.trim() && !socialUrl(n.key, value);
+                    return (
+                      <div key={n.key}>
+                        <div className="flex items-center gap-3">
+                          <SocialBadge network={n.key} className="h-11 w-11 rounded-xl" />
+                          <input
+                            type="text"
+                            inputMode="url"
+                            value={value}
+                            onChange={(e) => setSettingsForm({ ...settingsForm, social: { ...settingsForm.social, [n.key]: e.target.value } })}
+                            placeholder={n.placeholder}
+                            className={`${INPUT} ${invalid ? '!border-rose-400/60' : ''}`}
+                            aria-label={n.label}
+                            aria-invalid={Boolean(invalid)}
+                          />
+                        </div>
+                        {invalid && <p className="ml-14 mt-1 text-xs font-semibold text-rose-300">Lien {n.label} non reconnu</p>}
+                      </div>
+                    );
+                  })}
                 </div>
               </SectionCard>
 
@@ -2550,8 +2580,12 @@ Merci de votre confiance ! 🙏`;
             <label className={LABEL}>Catégorie</label>
             <div className="relative">
               <select className={`${INPUT} cursor-pointer appearance-none pr-10`} value={newProduct.category} onChange={(e) => setNewProduct({ ...newProduct, category: e.target.value, features: {} })}>
-                {SHOP_CATEGORIES.map((cat) => (
-                  <option key={cat.id} value={cat.name}>{cat.name}</option>
+                {CATEGORY_GROUPS.map((group) => (
+                  <optgroup key={group} label={group}>
+                    {SHOP_CATEGORIES.filter((cat) => cat.group === group).map((cat) => (
+                      <option key={cat.id} value={cat.name}>{cat.name}</option>
+                    ))}
+                  </optgroup>
                 ))}
               </select>
               <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/45" />

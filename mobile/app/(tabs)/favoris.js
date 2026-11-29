@@ -9,7 +9,7 @@ import ShopCard from '../../src/components/ShopCard';
 import { HEART_RED } from '../../src/components/HeartButton';
 import { useFavorites } from '../../src/lib/favorites';
 import { fetchCatalog, fetchShops } from '../../src/lib/shops';
-import { rememberProduct } from '../../src/lib/shop';
+import { prefetchShop, rememberProduct } from '../../src/lib/shop';
 import { COLORS, RADIUS, sheet, TAB_SPACE } from '../../src/theme';
 
 const SIDE = 16;
@@ -41,7 +41,7 @@ export default function Favorites() {
     rememberProduct(p, p.shop);
     router.push({ pathname: '/produit/[id]', params: { id: String(p.id), shop: p.shop?.shop_name || '' } });
   }, [router]);
-  const openShop = useCallback((s) => router.push({ pathname: '/boutique/[shop]', params: { shop: s.shop_name } }), [router]);
+  const openShop = useCallback((s) => { prefetchShop(s.shop_name); router.push({ pathname: '/boutique/[shop]', params: { shop: s.shop_name } }); }, [router]);
 
   const header = (
     <View>

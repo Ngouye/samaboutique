@@ -14,6 +14,7 @@ import { fetchShops } from '../src/lib/shops';
 import { accentOf, fmt, initials, onColor, ratingLabel, thumbUrl } from '../src/lib/format';
 import { buzzLight } from '../src/lib/feedback';
 import { COLORS, RADIUS, SHADOW, sheet } from '../src/theme';
+import { prefetchShop } from '../src/lib/shop';
 
 // Distance à vol d'oiseau en kilomètres.
 function distanceKm(a, b) {
@@ -123,7 +124,7 @@ export default function MapScreen() {
               const on = item.shop_name === selected;
               const reviews = Number(item.reviews_count) || 0;
               return (
-                <PressScale onPress={() => router.push({ pathname: '/boutique/[shop]', params: { shop: item.shop_name } })} style={[styles.card, { width: cardWidth }, on && styles.cardOn]}>
+                <PressScale onPress={() => { prefetchShop(item.shop_name); router.push({ pathname: '/boutique/[shop]', params: { shop: item.shop_name } }); }} style={[styles.card, { width: cardWidth }, on && styles.cardOn]}>
                   {item.logo_url ? (
                     <Image source={thumbUrl(item.logo_url)} style={styles.logo} contentFit="cover" />
                   ) : (
