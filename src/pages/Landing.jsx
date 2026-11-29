@@ -25,8 +25,8 @@ import {
 } from '../components/dashboard/icons';
 
 const EASE = [0.16, 1, 0.3, 1];
-// ?v=3 : captures refaites (tableau de bord « nuit de Dakar ») ; le numéro force les navigateurs à oublier les anciennes.
-const SCREEN = (name) => `/images/landing/screens/${name}.webp?v=3`;
+// ?v=4 : captures refaites (nouvelles vitrines, tableau de bord de nuit) ; le numéro force les navigateurs à oublier les anciennes.
+const SCREEN = (name) => `/images/landing/screens/${name}.webp?v=4`;
 const photoSet = (name) => `/images/landing/${name}-640.webp 640w, /images/landing/${name}-1024.webp 1024w, /images/landing/${name}.webp 1400w`;
 
 // Boutiques de démonstration affichées pour chaque thème (captures du vrai produit).

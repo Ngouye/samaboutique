@@ -41,7 +41,7 @@ export function MiniSpark({ values, color }) {
   const line = monotonePath(pts);
   const last = pts[pts.length - 1];
   return (
-    <svg width={W} height={H} aria-hidden="true" className="shrink-0 overflow-visible">
+    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} aria-hidden="true" className="h-auto max-w-full overflow-visible">
       <defs>
         <linearGradient id={`sp-${uid}`} x1="0" x2="0" y1="0" y2="1">
           <stop offset="0%" stopColor={color} stopOpacity="0.32" />
@@ -81,10 +81,11 @@ export function Kpi({ label, value, unit, color, icon: Icon, spark, delta, delta
         <Icon className="h-3.5 w-3.5 shrink-0" style={{ color }} /> <span className="truncate">{label}</span>
       </p>
       <div className="relative mt-2.5 flex items-end justify-between gap-2">
-        <p className="font-figures min-w-0 truncate text-[1.85rem] font-bold leading-none tracking-tight text-white">
+        {/* Le chiffre passe avant tout : jamais coupé ; le petit graphique se réduit pour lui laisser la place */}
+        <p className={`font-figures shrink-0 whitespace-nowrap font-bold leading-none tracking-tight text-white ${String(value).length > 7 ? 'text-[1.55rem]' : 'text-[1.85rem]'}`}>
           {value}{unit && <span className="ml-1 text-sm font-semibold text-white/40">{unit}</span>}
         </p>
-        {spark && <MiniSpark values={spark} color={color} />}
+        {spark && <span className="flex min-w-0 flex-1 justify-end"><MiniSpark values={spark} color={color} /></span>}
       </div>
       <div className="relative mt-2.5 min-h-5 text-xs">
         {deltaLabel ? <Delta value={delta} label={deltaLabel} points={points} /> : <span className="text-white/45">{hint}</span>}
