@@ -26,6 +26,7 @@ import { listOrders } from '../../src/lib/myOrders';
 import { useFavorites } from '../../src/lib/favorites';
 import { fmt, initials, ratingLabel, thumbUrl } from '../../src/lib/format';
 import { COLORS, GRADIENTS, RADIUS, SHADOW, SOFT, TAB_SPACE, sheet } from '../../src/theme';
+import { columnWidth, gridColumns } from '../../src/lib/layout';
 
 const SIDE = 16;
 const GAP = 12;
@@ -56,7 +57,7 @@ function Home() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const cardWidth = Math.floor((width - SIDE * 2 - GAP) / 2);
+  const cardWidth = columnWidth(width, gridColumns(width), SIDE, GAP); // 2 colonnes sur téléphone, 3 ou 4 sur tablette
   const favorites = useFavorites();
 
   const [shops, setShops] = useState([]);
@@ -468,7 +469,7 @@ const styles = sheet({
   starPriceLabel: { color: COLORS.faint, fontSize: 11.5, fontWeight: '700' },
   starPrice: { color: COLORS.ink, fontSize: 22, fontWeight: '900', letterSpacing: -0.5 },
   starCurrency: { fontSize: 14, color: COLORS.goldInk },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', paddingHorizontal: SIDE },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP, paddingHorizontal: SIDE },
   recent: { width: 112 },
   recentPhoto: { width: 112, height: 112, borderRadius: 18, overflow: 'hidden', backgroundColor: COLORS.raised, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: COLORS.line },
   recentName: { color: COLORS.ink, fontSize: 12.5, fontWeight: '700', marginTop: 6 },

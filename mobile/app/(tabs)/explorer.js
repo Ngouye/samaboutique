@@ -10,7 +10,7 @@ import ShopCard from '../../src/components/ShopCard';
 import Skeleton from '../../src/components/Skeleton';
 import FilterSheet from '../../src/components/FilterSheet';
 import LayoutToggle from '../../src/components/LayoutToggle';
-import { useProductLayout } from '../../src/lib/layout';
+import { columnWidth, gridColumns, useProductLayout } from '../../src/lib/layout';
 import { DEFAULT_REFINE, PRICES, SORTS, fetchCatalog, fetchShops, filterProducts, filterShops, refineCount, refineProducts } from '../../src/lib/shops';
 import { prefetchShop, rememberProduct } from '../../src/lib/shop';
 import { categoryIcon } from '../../src/lib/categories';
@@ -24,7 +24,8 @@ export default function Explorer() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const cardWidth = Math.floor((width - SIDE * 2 - GAP) / 2);
+  const cols = gridColumns(width); // 2 colonnes sur téléphone, 3 ou 4 sur tablette
+  const cardWidth = columnWidth(width, cols, SIDE, GAP);
   const input = useRef(null);
 
   const [shops, setShops] = useState([]);
@@ -156,12 +157,12 @@ export default function Explorer() {
   return tab === 'products' ? (
     <>
     <FlatList
-      key={`produits-${layout}`}
+      key={`produits-${layout}-${cols}`}
       style={styles.screen}
       data={loading ? [] : products}
       keyExtractor={(p) => String(p.id)}
-      numColumns={layout === 'list' ? 1 : 2}
-      {...(layout === 'list' ? {} : { columnWrapperStyle: { justifyContent: 'space-between' } })}
+      numColumns={layout === 'list' ? 1 : cols}
+      {...(layout === 'list' ? {} : { columnWrapperStyle: { gap: GAP } })}
       contentContainerStyle={{ paddingHorizontal: SIDE, paddingTop: insets.top + 10, paddingBottom: TAB_SPACE + insets.bottom }}
       ListHeaderComponent={header}
       ListEmptyComponent={empty}

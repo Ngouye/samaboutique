@@ -846,8 +846,9 @@ export default function AdminDashboard() {
               <PanelLeft className="h-[18px] w-[18px]" />
             </button>
             <div className="min-w-0 flex-1">
-              <p className={`truncate text-[11px] font-bold uppercase tracking-[0.14em] text-white/40`}>Administration · {current?.group}</p>
-              <h1 className={`truncate text-lg font-extrabold tracking-[-0.01em] text-white`}>{current?.label}</h1>
+              <p className={`truncate text-[11px] font-bold uppercase tracking-[0.14em] text-white/40`}><span className="hidden sm:inline">Administration · </span>{current?.group}</p>
+              {/* Téléphone : libellé court (« Carte » plutôt que « Carte des boutiques ») */}
+              <h1 className={`truncate text-lg font-extrabold tracking-[-0.01em] text-white`}><span className="sm:hidden">{current?.short || current?.label}</span><span className="hidden sm:inline">{current?.label}</span></h1>
             </div>
             {scopeMerchant && (
               <button onClick={() => setScope('all')} className="hidden max-w-[220px] items-center gap-2 rounded-full bg-[#f6c768]/10 py-1.5 pl-1.5 pr-3 text-xs font-bold text-white ring-1 ring-[#f6c768]/40 lg:inline-flex" title="Revenir à toute la plateforme">

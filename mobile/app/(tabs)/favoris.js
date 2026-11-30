@@ -11,6 +11,7 @@ import { useFavorites } from '../../src/lib/favorites';
 import { fetchCatalog, fetchShops } from '../../src/lib/shops';
 import { prefetchShop, rememberProduct } from '../../src/lib/shop';
 import { COLORS, RADIUS, sheet, TAB_SPACE } from '../../src/theme';
+import { columnWidth, gridColumns } from '../../src/lib/layout';
 
 const SIDE = 16;
 const GAP = 12;
@@ -19,7 +20,8 @@ export default function Favorites() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const cardWidth = Math.floor((width - SIDE * 2 - GAP) / 2);
+  const cols = gridColumns(width); // 2 colonnes sur téléphone, 3 ou 4 sur tablette
+  const cardWidth = columnWidth(width, cols, SIDE, GAP);
   const favorites = useFavorites();
   const [tab, setTab] = useState('products');
   const [fresh, setFresh] = useState({ products: new Map(), shops: new Map() });
@@ -72,8 +74,9 @@ export default function Favorites() {
       style={styles.screen}
       data={products}
       keyExtractor={(p) => String(p.id)}
-      numColumns={2}
-      columnWrapperStyle={{ justifyContent: 'space-between' }}
+      key={`favoris-${cols}`}
+      numColumns={cols}
+      columnWrapperStyle={{ gap: GAP }}
       contentContainerStyle={{ paddingHorizontal: SIDE, paddingTop: insets.top + 10, paddingBottom: TAB_SPACE + insets.bottom, flexGrow: 1 }}
       ListHeaderComponent={header}
       ListEmptyComponent={empty}

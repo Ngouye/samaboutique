@@ -1,4 +1,4 @@
-// Affichage des produits choisi par le client : grille (2 colonnes) ou liste (1 colonne, plus de détails).
+// Affichage des produits choisi par le client : grille ou liste (1 colonne, plus de détails).
 // Retenu sur ce téléphone, pour Explorer comme pour les boutiques.
 import { useCallback, useState } from 'react';
 import { store } from './storage';
@@ -13,3 +13,8 @@ export function useProductLayout() {
   }, []);
   return [layout, setLayout];
 }
+
+// Colonnes de la grille de produits selon la largeur de l'écran :
+// 2 sur téléphone, 3 sur petite tablette (ou téléphone en paysage), 4 sur grande tablette.
+export const gridColumns = (width) => (width >= 1000 ? 4 : width >= 680 ? 3 : 2);
+export const columnWidth = (width, cols, side = 16, gap = 12) => Math.floor((width - side * 2 - gap * (cols - 1)) / cols);

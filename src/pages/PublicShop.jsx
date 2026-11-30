@@ -2191,7 +2191,7 @@ export default function PublicShop() {
               exit={{ opacity: 0, y: 60, scale: 0.97 }}
               transition={{ type: 'spring', stiffness: 300, damping: 30 }}
               ref={sheetRef}
-              className="sh-surface sh-ink relative flex max-h-[94vh] supports-[height:100dvh]:max-h-[94dvh] w-full max-w-5xl flex-col overflow-y-auto overscroll-contain rounded-t-[var(--shop-r-lg)] shadow-2xl scrollbar-hide sm:rounded-[var(--shop-r-lg)] md:flex-row md:overflow-hidden"
+              className="sh-surface sh-ink relative flex max-h-[94vh] supports-[height:100dvh]:max-h-[94dvh] w-full max-w-5xl flex-col overflow-y-auto overscroll-contain rounded-t-[var(--shop-r-lg)] shadow-2xl scrollbar-hide sm:rounded-[var(--shop-r-lg)] lg:flex-row lg:overflow-hidden"
               role="dialog"
               aria-modal="true"
               aria-label={selectedProduct.name}
@@ -2200,11 +2200,11 @@ export default function PublicShop() {
                 <X className="h-5 w-5" />
               </motion.button>
 
-              <div className="sh-fill relative flex w-full shrink-0 flex-col items-center justify-center gap-3 p-4 md:w-1/2 md:gap-4 md:p-10">
+              <div className="sh-fill relative flex w-full shrink-0 flex-col items-center justify-center gap-3 p-4 md:p-8 lg:w-1/2 lg:gap-4 lg:p-10">
                 <ProductGallery key={selectedProduct.id} images={gallery} alt={selectedProduct.name} />
               </div>
 
-              <div ref={detailRef} className="flex w-full flex-col p-6 pb-0 scrollbar-hide md:w-1/2 md:overflow-y-auto md:p-10 md:pb-0">
+              <div ref={detailRef} className="flex w-full flex-col p-6 pb-0 scrollbar-hide md:p-8 md:pb-0 lg:w-1/2 lg:overflow-y-auto lg:p-10 lg:pb-0">
                 <span className="theme-soft theme-text mb-3 inline-flex w-max items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold">
                   {React.createElement(categoryIcon(selectedProduct.category || 'Autres'), { className: 'h-3.5 w-3.5' })} {selectedProduct.category || 'Standard'}
                 </span>
@@ -2324,14 +2324,14 @@ export default function PublicShop() {
                 {similarProducts.length > 0 && (
                   <section className="mt-8" aria-label="Vous aimerez aussi">
                     <p className="mb-3 text-sm font-bold">Vous aimerez aussi</p>
-                    <div className="scrollbar-hide -mx-6 flex gap-3 overflow-x-auto px-6 pb-1 md:-mx-10 md:px-10">
+                    <div className="scrollbar-hide -mx-6 flex gap-3 overflow-x-auto px-6 pb-1 md:-mx-8 md:px-8 lg:-mx-10 lg:px-10">
                       {similarProducts.map((p) => <MiniProduct key={p.id} product={p} onOpen={() => setSelectedProduct(p)} small />)}
                     </div>
                   </section>
                 )}
 
                 {/* Barre d'achat : reste visible en bas de la fiche */}
-                <div className="sh-surface sh-line sticky bottom-0 z-10 -mx-6 mt-auto flex gap-2.5 border-t px-6 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 md:-mx-10 md:gap-3 md:px-10 md:pb-6 md:pt-4">
+                <div className="sh-surface sh-line sticky bottom-0 z-10 -mx-6 mt-auto flex gap-2.5 border-t px-6 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 md:-mx-8 md:gap-3 md:px-8 md:pb-6 md:pt-4 lg:-mx-10 lg:px-10">
                   <motion.button
                     whileTap={{ scale: 0.97 }}
                     disabled={selectedOut}

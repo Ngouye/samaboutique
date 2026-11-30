@@ -63,7 +63,8 @@ const nameKey = (name) => String(name || '').trim().replace(/\s+/g, ' ').toLower
 const sameDriver = (a, b) => Boolean(nameKey(a)) && nameKey(a) === nameKey(b);
 
 // Barre latérale repliable (tablette et ordinateur). Grand écran : elle pousse la page, et le choix
-// (affichée ou masquée) est mémorisé. Tablette : masquée par défaut, elle s'ouvre par-dessus la page.
+// (affichée ou masquée) est mémorisé. Tablette : masquée par défaut, elle s'ouvre par-dessus la page ;
+// la barre d'onglets du bas (comme sur téléphone) reste affichée jusqu'à 1280 px.
 const WIDE_QUERY = '(min-width: 1280px)';
 const SIDEBAR_KEY = 'samaboutik_sidebar';
 const isWideScreen = () => typeof window !== 'undefined' && Boolean(window.matchMedia?.(WIDE_QUERY).matches);
@@ -1210,7 +1211,7 @@ Merci de votre confiance ! 🙏`;
   return (
     <div className="min-h-screen bg-[#07061a] font-sans text-white selection:bg-[#6a58e8]/40">
       {/* Message de confirmation (au-dessus de la barre d'onglets sur téléphone) */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-24 z-[100] flex justify-center px-4 md:inset-x-auto md:bottom-6 md:right-6">
+      <div className="pointer-events-none fixed inset-x-0 bottom-24 z-[100] flex justify-center px-4 xl:inset-x-auto xl:bottom-6 xl:right-6">
         <AnimatePresence>
           {toastMessage && (
             <motion.div
@@ -1250,8 +1251,8 @@ Merci de votre confiance ! 🙏`;
       </aside>
 
       {/* Téléphone : barre d'onglets en bas de l'écran */}
-      <nav aria-label="Navigation principale" className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0c0a24]/95 pb-[env(safe-area-inset-bottom)] text-white backdrop-blur-xl md:hidden">
-        <div className="grid grid-cols-5">
+      <nav aria-label="Navigation principale" className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0c0a24]/95 pb-[env(safe-area-inset-bottom)] text-white backdrop-blur-xl xl:hidden">
+        <div className="mx-auto grid max-w-xl grid-cols-5">
           {MOBILE_TABS.map(({ id, label, icon, iconOn, badge }) => {
             const active = id === 'more' ? (isMobileMenuOpen || inMoreTabs) : (activeTab === id && !isMobileMenuOpen);
             const Icon = active ? iconOn : icon; // onglet ouvert : icône pleine
@@ -1281,7 +1282,7 @@ Merci de votre confiance ! 🙏`;
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="fixed inset-0 z-40 bg-ink/35 md:hidden"
+              className="fixed inset-0 z-40 bg-ink/35 xl:hidden"
             />
             <motion.div
               role="dialog"
@@ -1291,7 +1292,7 @@ Merci de votre confiance ! 🙏`;
               animate={{ y: 0 }}
               exit={{ y: '100%' }}
               transition={{ type: 'spring', stiffness: 340, damping: 34 }}
-              className="fixed inset-x-0 bottom-0 z-50 max-h-[88vh] overflow-y-auto rounded-t-[1.75rem] bg-[#100e2a] px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-3 ring-1 ring-white/10 md:hidden"
+              className="fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[88vh] max-w-xl overflow-y-auto rounded-t-[1.75rem] bg-[#100e2a] px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-3 ring-1 ring-white/10 xl:hidden"
             >
               <div className="mb-4 flex items-center justify-between">
                 <span className="mx-auto block h-1 w-10 rounded-full bg-white/20" />
@@ -1392,7 +1393,7 @@ Merci de votre confiance ! 🙏`;
           </div>
         </header>
 
-        <main className="px-4 pb-28 pt-6 md:px-8 md:pb-12 md:pt-8">
+        <main className="px-4 pb-28 pt-6 md:px-8 md:pt-8 xl:pb-12">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}
@@ -2386,7 +2387,7 @@ Merci de votre confiance ! 🙏`;
               </SectionCard>
 
               {/* Barre d'enregistrement collante */}
-              <motion.div variants={rise} className="sticky bottom-24 z-10 md:bottom-4">
+              <motion.div variants={rise} className="sticky bottom-24 z-10 xl:bottom-4">
                 <div className="flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#100e2a]/90 p-3 pl-5 shadow-[0_20px_50px_-12px_rgba(15,23,42,0.3)] backdrop-blur-xl">
                   <p className="hidden items-center gap-2 text-sm text-white/55 sm:flex"><Sparkles className="h-4 w-4 text-[#b3a8ff]" /> Les changements s'appliquent à votre vitrine dès l'enregistrement.</p>
                   <PrimaryButton type="submit" disabled={settingsForm.isSaving} className="w-full sm:w-auto">

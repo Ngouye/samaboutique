@@ -401,8 +401,8 @@ export function HealthRow({ label, detail, value, color, judge = true }) {
     <li className="flex items-center gap-3 rounded-2xl bg-white/[0.03] p-2.5 ring-1 ring-white/[0.05]">
       <Ring value={value} color={color} />
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-bold text-white">{label}</p>
-        <p className="truncate text-xs text-white/50">{detail}</p>
+        <p className="text-sm font-bold leading-snug text-white">{label}</p>
+        <p className="text-xs leading-snug text-white/50">{detail}</p>
         {chip && <p className={`mt-0.5 inline-flex items-center gap-1 text-[11px] font-bold ${chip.cls}`}><chip.icon className="h-3 w-3" /> {chip.text}</p>}
       </div>
     </li>

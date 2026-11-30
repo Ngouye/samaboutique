@@ -19,9 +19,9 @@ export default function ProductGallery({ images, alt }) {
     <div className="flex w-full max-w-sm flex-col items-center gap-3 md:max-w-md">
       <div className="sh-r-md group relative w-full overflow-hidden shadow-xl" aria-roledescription="carrousel" aria-label={`Photos de ${alt}`}>
         {count === 0 ? (
-          <div className="theme-soft theme-text flex aspect-[4/5] max-h-[50vh] w-full items-center justify-center md:max-h-none"><Package className="h-24 w-24" /></div>
+          <div className="theme-soft theme-text flex aspect-[4/5] max-h-[50vh] w-full items-center justify-center lg:max-h-none"><Package className="h-24 w-24" /></div>
         ) : (
-          <div className="relative aspect-[4/5] max-h-[50vh] w-full md:max-h-none">
+          <div className="relative aspect-[4/5] max-h-[50vh] w-full lg:max-h-none">
             <AnimatePresence initial={false} custom={dir}>
               <motion.img
                 key={images[index]}

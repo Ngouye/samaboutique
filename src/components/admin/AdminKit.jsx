@@ -24,8 +24,8 @@ export function StatTile({ label, value, sub, icon, gradient = 'emerald' }) {
       {icon && <MagicIcon icon={icon} gradient={gradient} size="sm" />}
       <div className="min-w-0">
         <p className="truncate font-figures text-xl font-bold leading-tight text-white">{value}</p>
-        <p className="truncate text-xs text-white/55">{label}</p>
-        {sub && <p className="truncate text-[11px] text-white/45">{sub}</p>}
+        <p className="text-xs leading-snug text-white/55">{label}</p>
+        {sub && <p className="text-[11px] leading-snug text-white/45">{sub}</p>}
       </div>
     </motion.div>
   );

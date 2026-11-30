@@ -23,7 +23,7 @@ import { FadeIn, Glass, GradientButton, accentInk, gradientOf } from '../../src/
 import Skeleton from '../../src/components/Skeleton';
 import { categoryIcon } from '../../src/lib/categories';
 import LayoutToggle from '../../src/components/LayoutToggle';
-import { useProductLayout } from '../../src/lib/layout';
+import { columnWidth, gridColumns, useProductLayout } from '../../src/lib/layout';
 
 const SITE_URL = process.env.EXPO_PUBLIC_SITE_URL || 'https://samaboutik-nine.vercel.app';
 const GAP = 12;
@@ -36,7 +36,8 @@ export default function ShopScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const cardWidth = Math.floor((width - SIDE * 2 - GAP) / 2);
+  const cols = gridColumns(width); // 2 colonnes sur téléphone, 3 ou 4 sur tablette
+  const cardWidth = columnWidth(width, cols, SIDE, GAP);
   const [layout, setLayout] = useProductLayout();
 
   // Boutique déjà ouverte (ou préparée pendant l'animation) : affichée tout de suite
@@ -342,8 +343,8 @@ export default function ShopScreen() {
         scrollEventThrottle={16}
         onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: true })}
         keyExtractor={(p) => String(p.id)}
-        key={`produits-${layout}`}
-        numColumns={layout === 'list' ? 1 : 2}
+        key={`produits-${layout}-${cols}`}
+        numColumns={layout === 'list' ? 1 : cols}
         {...(layout === 'list' ? {} : { columnWrapperStyle: styles.row })}
         renderItem={({ item, index }) => (
           <FadeIn delay={Math.min(index, 5) * 60}>
@@ -441,7 +442,7 @@ const styles = sheet({
   chip: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 13, paddingVertical: 8, borderRadius: 999, backgroundColor: COLORS.card, borderWidth: 1, borderColor: COLORS.line },
   chipText: { color: COLORS.ink, fontSize: 13, fontWeight: '700' },
   inlineError: { color: COLORS.danger, fontSize: 12.5, marginBottom: 10 },
-  row: { paddingHorizontal: SIDE, justifyContent: 'space-between' },
+  row: { paddingHorizontal: SIDE, gap: GAP },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 32, backgroundColor: COLORS.bg },
   centerTitle: { color: COLORS.ink, fontSize: 17, fontWeight: '800', marginTop: 12, textAlign: 'center' },
   centerText: { color: COLORS.muted, fontSize: 14, marginTop: 8, textAlign: 'center', lineHeight: 20 },

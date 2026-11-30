@@ -1456,7 +1456,7 @@ function PaymentVisual() {
                 )}
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-bold text-ink">{m.label}</span>
-                  <span className="block truncate text-[11px] text-slate-500">{m.id === 'ON_DELIVERY' ? m.depositSub : m.sub}</span>
+                  <span className="block text-[11px] leading-snug text-slate-500">{m.id === 'ON_DELIVERY' ? m.depositSub : m.sub}</span>
                 </span>
                 <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full transition-colors ${on ? 'bg-brand-600 text-white' : 'ring-1 ring-slate-300'}`}>{on && <Check className="h-3 w-3" strokeWidth={3.5} />}</span>
               </button>
@@ -1763,7 +1763,7 @@ function DemoFeed({ events, step, busy, onReset, product, pay, themeId }) {
               </span>
               <span className="min-w-0 flex-1 pl-1">
                 <span className="flex items-center justify-between gap-2">
-                  <span className="truncate text-sm font-extrabold">{e.title}</span>
+                  <span className="text-sm font-extrabold leading-snug">{e.title}</span>
                   {shown && <motion.span initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className="shrink-0 rounded-full bg-white/[0.08] px-2 py-0.5 text-[10px] font-bold text-white/60">{e.meta}</motion.span>}
                 </span>
                 <span className="mt-0.5 block text-xs text-white/55">{e.text}</span>

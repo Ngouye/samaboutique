@@ -51,8 +51,8 @@ export default function ThemePicker({ value, onChange, shopUrl }) {
               </span>
               <span className="block px-3 pb-3 pt-2.5 sm:px-3.5 sm:pb-3.5 sm:pt-3">
                 <span className="flex items-center gap-2">
-                  <span className="h-3 w-3 rounded-full ring-1 ring-black/10" style={{ background: t.accent }} />
-                  <span className="truncate font-bold text-white">{t.name}</span>
+                  <span className="h-3 w-3 shrink-0 rounded-full ring-1 ring-black/10" style={{ background: t.accent }} />
+                  <span className="font-bold leading-tight text-white">{t.name}</span>
                 </span>
                 <span className="mt-0.5 block text-xs text-white/55">{t.style}</span>
                 <span className="mt-1 block text-xs font-semibold leading-snug text-white/85">Idéal : {t.idealFor}</span>

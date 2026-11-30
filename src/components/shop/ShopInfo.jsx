@@ -210,7 +210,7 @@ export function ShopAbout({ merchant, contact, socials, heroImage, rating, produ
             <ul className="mt-5 space-y-2">
               {sortedZones.slice(0, 5).map((z) => (
                 <li key={z.id || z.name} className="sh-fill sh-r-sm flex items-center justify-between gap-3 px-3 py-2.5 text-sm">
-                  <span className="sh-ink-2 flex min-w-0 items-center gap-2 font-semibold"><MapPin className="sh-faint h-4 w-4 shrink-0" /><span className="truncate">{z.name}</span></span>
+                  <span className="sh-ink-2 flex min-w-0 items-center gap-2 font-semibold"><MapPin className="sh-faint h-4 w-4 shrink-0" /><span className="leading-snug">{z.name}</span></span>
                   <span className="theme-soft theme-text shrink-0 rounded-full px-2.5 py-1 text-xs font-extrabold">{fmtF(z.price)}</span>
                 </li>
               ))}
@@ -237,7 +237,7 @@ export function ShopAbout({ merchant, contact, socials, heroImage, rating, produ
             {MOBILE_CHANNELS.map((c) => (
               <span key={c.id} className="sh-fill sh-r-sm flex items-center gap-2.5 p-2.5">
                 <PayLogo channel={c} />
-                <span className="sh-ink min-w-0 truncate text-sm font-bold">{c.label}</span>
+                <span className="sh-ink min-w-0 text-sm font-bold leading-tight">{c.label}</span>
               </span>
             ))}
           </div>

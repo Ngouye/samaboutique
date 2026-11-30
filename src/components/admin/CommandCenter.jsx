@@ -200,7 +200,7 @@ export default function CommandCenter({
             { l: 'Livreurs', v: fmt(scoped.drivers.length), icon: Activity },
           ]).map((x) => (
             <div key={x.l} className="min-w-0 bg-[#0e0c26] px-3.5 py-3">
-              <dt className="flex items-center gap-1.5 truncate text-[10.5px] font-bold uppercase tracking-[0.1em] text-white/45"><x.icon className="h-3.5 w-3.5 shrink-0 text-[#f6c768]" />{x.l}</dt>
+              <dt className="flex items-start gap-1.5 text-[10.5px] font-bold uppercase leading-tight tracking-[0.08em] text-white/45 sm:tracking-[0.1em]"><x.icon className="h-3.5 w-3.5 shrink-0 text-[#f6c768]" />{x.l}</dt>
               <dd className="font-figures mt-1 truncate text-xl font-bold text-white">{x.v}</dd>
             </div>
           ))}
