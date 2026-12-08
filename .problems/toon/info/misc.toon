@@ -1,78 +1,38 @@
-generatedAt: "2026-11-28T11:22:52.812Z"
+generatedAt: "2026-11-30T10:09:43.826Z"
 rule: misc
-count: 7
+count: 3
 details:
-  code: "6133"
+  code: "6385"
   source: ts
   path: "c:\\Users\\DELL\\Documents\\TEST\\samaboutik"
-occurrences[7]:
-  - key: "mobile/app/(tabs)/index.js:7:9:0"
+occurrences[3]:
+  - key: "mobile/app/(tabs)/index.js:8:9:0"
     file: mobile/app/(tabs)/index.js
-    line: 8
+    line: 9
     textRange:
-      startLine: 8
-      endLine: 8
+      startLine: 9
+      endLine: 9
       startOffset: 9
       endOffset: 26
     message: 'setStatusBarStyle' is deprecated.
     severity: INFO
-  - key: "mobile/app/(tabs)/index.js:64:4:1"
+  - key: "mobile/app/(tabs)/index.js:77:4:1"
     file: mobile/app/(tabs)/index.js
-    line: 65
+    line: 78
     textRange:
-      startLine: 65
-      endLine: 65
+      startLine: 78
+      endLine: 78
       startOffset: 4
       endOffset: 21
     message: 'setStatusBarStyle' is deprecated.
     severity: INFO
-  - key: "mobile/app/(tabs)/index.js:65:17:2"
+  - key: "mobile/app/(tabs)/index.js:78:17:2"
     file: mobile/app/(tabs)/index.js
-    line: 66
+    line: 79
     textRange:
-      startLine: 66
-      endLine: 66
+      startLine: 79
+      endLine: 79
       startOffset: 17
       endOffset: 34
     message: 'setStatusBarStyle' is deprecated.
-    severity: INFO
-  - key: "src/components/LogoutDialog.jsx:2:7:26"
-    file: src/components/LogoutDialog.jsx
-    line: 3
-    textRange:
-      startLine: 3
-      endLine: 3
-      startOffset: 7
-      endOffset: 12
-    message: 'React' is declared but its value is never read.
-    severity: INFO
-  - key: "src/components/ProductCard.jsx:0:0:9"
-    file: src/components/ProductCard.jsx
-    line: 1
-    textRange:
-      startLine: 1
-      endLine: 1
-      startOffset: 0
-      endOffset: 26
-    message: 'React' is declared but its value is never read.
-    severity: INFO
-  - key: "src/components/ProductCard.jsx:2:9:10"
-    file: src/components/ProductCard.jsx
-    line: 3
-    textRange:
-      startLine: 3
-      endLine: 3
-      startOffset: 9
-      endOffset: 13
-    message: 'Plus' is declared but its value is never read.
-    severity: INFO
-  - key: "src/pages/Directory.jsx:0:7:14"
-    file: src/pages/Directory.jsx
-    line: 1
-    textRange:
-      startLine: 1
-      endLine: 1
-      startOffset: 7
-      endOffset: 12
-    message: 'React' is declared but its value is never read.
     severity: INFO
