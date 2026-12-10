@@ -29,7 +29,7 @@ import SocialBadge from '../components/shop/SocialBadge';
 import { motion, AnimatePresence } from 'framer-motion';
 import Overview from '../components/dashboard/Overview';
 import { PageHeader, HeaderMeter, PrimaryButton, StatPill, EmptyState, Modal, FilePreview, Toggle, SectionCard, LogoutButton, rise, INPUT, LABEL, EASE } from '../components/dashboard/ui';
-import { NIGHT_CARD as CARD } from '../components/night/theme';
+import { NIGHT_CARD as CARD, NIGHT_CHIP } from '../components/night/theme';
 import { ORDER_STATUSES, statusMeta, timeAgo, dayLabel } from '../components/dashboard/status';
 import { fmt } from '../components/dashboard/analytics';
 import { TagsInput } from '../components/dashboard/TagsInput';
@@ -1384,7 +1384,7 @@ Merci de votre confiance ! 🙏`;
                   <Sparkles className="h-5 w-5 shrink-0 text-amber-200" />
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm font-bold text-amber-100">Passez au forfait Pro</span>
-                    <span className="block text-xs text-amber-800/80">Produits illimités et jusqu'à 5 livreurs.</span>
+                    <span className="block text-xs text-amber-200/70">Produits illimités et jusqu'à 5 livreurs.</span>
                   </span>
                   <ArrowUpRight className="h-4 w-4 text-amber-200" />
                 </button>
@@ -1819,7 +1819,7 @@ Merci de votre confiance ! 🙏`;
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
                             <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
-                              <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-bold ring-1 ${meta.chip}`}>
+                              <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-bold ring-1 ${NIGHT_CHIP[meta.id] || meta.chip}`}>
                                 <StatusIcon className="h-3.5 w-3.5" /> {meta.label}
                               </span>
                               <span className="text-white/45">{timeAgo(order.created_at)}</span>
@@ -1970,7 +1970,7 @@ Merci de votre confiance ! 🙏`;
                               <select
                                 value={order.status}
                                 onChange={(e) => updateOrderStatus(order.id, e.target.value)}
-                                className="min-h-11 cursor-pointer appearance-none rounded-full bg-white/[0.05] py-2 pl-4 pr-9 text-base font-semibold md:text-sm text-white/85 ring-1 ring-white/15 outline-none transition-shadow hover:ring-white/30 focus:ring-2 focus:ring-brand-600"
+                                className="min-h-11 cursor-pointer appearance-none rounded-full bg-white/[0.05] py-2 pl-4 pr-9 text-base font-semibold [color-scheme:dark] md:text-sm text-white/85 ring-1 ring-white/15 outline-none transition-shadow hover:ring-white/30 focus:ring-2 focus:ring-brand-600"
                                 aria-label="Changer le statut de la commande"
                               >
                                 {ORDER_STATUSES.map((s) => (
@@ -2272,9 +2272,9 @@ Merci de votre confiance ! 🙏`;
                     <div className="flex flex-col gap-3">
                       <div className="rounded-2xl bg-emerald-400/10 p-4 ring-1 ring-emerald-400/25">
                         <p className="flex items-center gap-2 text-sm font-bold text-emerald-200"><CircleCheck className="h-4 w-4" /> Boutique localisée</p>
-                        <p className="mt-1 font-mono text-xs text-emerald-900/70">{shopLocation.latitude.toFixed(5)}, {shopLocation.longitude.toFixed(5)}</p>
-                        {shopLocation.accuracy_m > 0 && <p className="text-xs text-emerald-900/70">Précision ± {shopLocation.accuracy_m} m</p>}
-                        <p className="mt-1 text-xs text-emerald-900/60">Mise à jour le {new Date(shopLocation.updated_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+                        <p className="mt-1 font-mono text-xs text-emerald-200/70">{shopLocation.latitude.toFixed(5)}, {shopLocation.longitude.toFixed(5)}</p>
+                        {shopLocation.accuracy_m > 0 && <p className="text-xs text-emerald-200/70">Précision ± {shopLocation.accuracy_m} m</p>}
+                        <p className="mt-1 text-xs text-emerald-200/60">Mise à jour le {new Date(shopLocation.updated_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
                       </div>
                       <a href={googleMapsUrl(shopLocation.latitude, shopLocation.longitude)} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.05] py-3 text-sm font-bold text-white/85 transition-colors hover:bg-white/[0.05]">
                         <ExternalLink className="h-4 w-4" /> Ouvrir dans Google Maps

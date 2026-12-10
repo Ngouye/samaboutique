@@ -99,7 +99,7 @@ export default function LocationAssist({ issue, locating, onRetry, onSave, proac
             ))}
           </ol>
           {(kind === 'windows' || kind === 'mac') && (
-            <p className="mt-3 text-xs text-amber-900/70">
+            <p className="mt-3 text-xs text-amber-200/70">
               Astuce : la position d'un ordinateur est souvent approximative. Le plus précis est de le faire depuis votre téléphone, dans la boutique, ou de saisir la position à la main.
             </p>
           )}

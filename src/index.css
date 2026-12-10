@@ -970,3 +970,18 @@
 .sh-catbar { position: sticky; top: 68px; z-index: 40; margin-inline: -1rem; padding: 0.625rem 1rem; background-color: color-mix(in srgb, var(--shop-bg) 90%, transparent); border-bottom: 1px solid var(--shop-line); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 @media (min-width: 640px) { .sh-catbar { margin-inline: -1.5rem; padding-inline: 1.5rem; } }
 @media (min-width: 768px) { .sh-catbar { position: static; margin-inline: 0; padding: 0; background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+/* Listes déroulantes des espaces sombres (tableau de bord, livreurs, administration) : le menu natif
+   s'ouvrait sur fond blanc avec un texte blanc, donc les choix étaient invisibles. */
+select[class*="text-white"] {
+  color-scheme: dark;
+}
+select[class*="text-white"] option,
+select[class*="text-white"] optgroup {
+  background-color: #16133c;
+  color: #f5f4ff;
+}
+select[class*="text-white"] option:checked {
+  background-color: #6a58e8;
+  color: #ffffff;
+}
