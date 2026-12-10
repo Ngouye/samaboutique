@@ -14,6 +14,8 @@ const VARIANTS = {
   nav: 'items-center gap-2 rounded-full bg-white/[0.07] px-3.5 py-2.5 text-[14px] font-semibold text-white/85 ring-1 ring-white/15 transition-colors hover:bg-white/15 hover:text-white',
   // Bouton pleine largeur sur fond sombre (barre latérale, menus)
   glass: 'flex w-full items-center justify-center gap-2 rounded-xl bg-white/[0.06] px-3 py-2.5 text-xs font-bold text-white/85 ring-1 ring-white/10 transition-colors hover:bg-white/10 hover:text-white',
+  // Barre latérale du tableau de bord : bouton sobre, icône et libellé alignés à gauche
+  side: 'flex w-full items-center gap-3 rounded-xl bg-white/[0.03] px-3.5 py-2.5 text-left text-[14px] font-medium text-white/90 ring-1 ring-white/[0.12] transition-colors hover:bg-white/[0.08] hover:text-white [@media(max-height:860px)]:py-2 [&>svg]:h-[18px] [&>svg]:w-[18px] [&>svg]:text-white/70',
   // Bouton pleine largeur sur fond clair
   light: 'flex w-full items-center justify-center gap-2 rounded-2xl bg-white px-4 py-3 text-sm font-bold text-ink ring-1 ring-[#e8e5dc] transition-colors hover:ring-stone-300',
   // Lien discret

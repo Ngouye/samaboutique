@@ -69,7 +69,7 @@ const sameDriver = (a, b) => Boolean(nameKey(a)) && nameKey(a) === nameKey(b);
 // (affichée ou masquée) est mémorisé. Tablette : masquée par défaut, elle s'ouvre par-dessus la page ;
 // la barre d'onglets du bas (comme sur téléphone) reste affichée jusqu'à 1280 px.
 const WIDE_QUERY = '(min-width: 1280px)';
-const SIDE_BUTTON = 'flex w-full items-center gap-2.5 rounded-xl bg-white/[0.05] px-3.5 py-2.5 [@media(max-height:860px)]:py-2 text-left text-[13px] font-bold text-white/80 ring-1 ring-white/10 transition-all hover:bg-white/10 hover:text-white';
+const SIDE_BUTTON = 'flex w-full items-center gap-3 rounded-xl bg-white/[0.03] px-3.5 py-2.5 [@media(max-height:860px)]:py-2 text-left text-[14px] font-medium text-white/90 ring-1 ring-white/[0.12] transition-colors hover:bg-white/[0.08] hover:text-white';
 const SIDEBAR_KEY = 'samaboutik_sidebar';
 const isWideScreen = () => typeof window !== 'undefined' && Boolean(window.matchMedia?.(WIDE_QUERY).matches);
 const sidebarWanted = () => {
@@ -1243,20 +1243,17 @@ Merci de votre confiance ! 🙏`;
       </nav>
 
       {/* Bas de barre : toujours en bas quand il y a de la place, à la suite sinon */}
-      <div className="mt-auto space-y-2 px-3 pb-3 pt-6 [@media(max-height:860px)]:pt-3">
-        <div className="space-y-2 border-t border-white/10 pt-3">
-          <InstallAppButton variant="glass" />
+      <div className="mt-auto px-3 pb-4 pt-6 [@media(max-height:860px)]:pt-3">
+        <div className="space-y-2 border-t border-white/10 pt-4 [@media(max-height:860px)]:pt-3">
+          <InstallAppButton variant="side" />
           <button type="button" onClick={shareShop} className={SIDE_BUTTON}>
-            <Share2 className="h-4 w-4 shrink-0 text-[#f6c768]" /> Partager ma vitrine
-          </button>
-          <button type="button" onClick={() => setShowQRModal(true)} className={SIDE_BUTTON}>
-            <QrCode className="h-4 w-4 shrink-0 text-[#f6c768]" /> QR code de la boutique
+            <Share2 className="h-[18px] w-[18px] shrink-0 text-white/70" /> Partager ma vitrine
           </button>
           <button type="button" onClick={handleDriverLinkCopy} className={SIDE_BUTTON}>
-            <Truck className="h-4 w-4 shrink-0 text-[#f6c768]" /> Lien livreur
+            <Truck className="h-[18px] w-[18px] shrink-0 text-white/70" /> Lien livreur
           </button>
         </div>
-        <LogoutButton tone="dark" onClick={handleLogout} detail={user?.email} />
+        <LogoutButton tone="plain" onClick={handleLogout} detail={user?.email} avatar={shopAvatar('h-9 w-9 text-sm')} className="mt-4 [@media(max-height:860px)]:mt-3" />
       </div>
     </div>
   );

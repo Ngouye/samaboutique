@@ -24,8 +24,26 @@ export const LABEL = 'mb-1.5 block text-sm font-semibold text-white/85';
 
 // Bouton de déconnexion des espaces commerçant et administrateur : icône, libellé, compte, flèche qui glisse.
 // Il passe au rouge au survol ; la confirmation s'ouvre ensuite (LogoutDialog).
-export function LogoutButton({ onClick, detail, tone = 'light', className = '' }) {
+export function LogoutButton({ onClick, detail, tone = 'light', avatar, className = '' }) {
   const dark = tone === 'dark';
+  // Sans cadre, avec l'avatar du compte (barre latérale du tableau de bord marchand)
+  if (tone === 'plain') {
+    return (
+      <motion.button
+        type="button"
+        whileTap={{ scale: 0.98 }}
+        onClick={onClick}
+        className={`group flex w-full items-center gap-3 rounded-xl px-1.5 py-1.5 text-left transition-colors hover:bg-red-500/10 ${className}`}
+      >
+        {avatar}
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm font-semibold text-white transition-colors group-hover:text-red-200">Se déconnecter</span>
+          {detail && <span className="block truncate text-xs text-white/50">{detail}</span>}
+        </span>
+        <LogOut className="h-4 w-4 shrink-0 text-red-300 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+      </motion.button>
+    );
+  }
   return (
     <motion.button
       type="button"
