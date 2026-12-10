@@ -94,11 +94,11 @@ export function Kpi({ label, value, unit, color, icon: Icon, spark, delta, delta
   );
 }
 
-export function FlowChart({ data, series, format, animationKey }) {
+export function FlowChart({ data, series, format, animationKey, tall = false }) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const [ref, width] = useMeasure();
   const [index, setIndex] = useState(null);
-  const height = width && width < 520 ? 240 : 290;
+  const height = width && width < 520 ? 240 : tall ? 340 : 290;
   const m = { top: 14, right: 12, bottom: 30, left: 44 };
   const w = Math.max(0, width - m.left - m.right);
   const h = height - m.top - m.bottom;

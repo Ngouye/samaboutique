@@ -39,6 +39,22 @@ const sumAmount = (list) => list.reduce((acc, o) => acc + (o.total_amount_fcfa |
 
 export const statusGroupOf = (status) => STATUS_GROUPS.find((g) => g.statuses.includes(status)) || STATUS_GROUPS[0];
 
+// Moyens de paiement regroupés pour la courbe « Aperçu des performances ».
+// L'acompte (10 % en ligne, le reste en espèces) compte avec le paiement à la livraison.
+export const PAY_GROUPS = [
+  { id: 'wave', key: 'payWave', label: 'Ventes Wave' },
+  { id: 'orange_money', key: 'payOrange', label: 'Ventes Orange Money' },
+  { id: 'cash', key: 'payCash', label: 'Paiement à la livraison' },
+  { id: 'other', key: 'payOther', label: 'Autres paiements mobiles' },
+];
+
+export function payGroupOf(order) {
+  if (order?.payment_method === 'ON_DELIVERY' || order?.payment_method === 'DEPOSIT') return 'cash';
+  if (order?.payment_channel === 'wave') return 'wave';
+  if (order?.payment_channel === 'orange_money') return 'orange_money';
+  return order?.payment_method ? 'other' : 'cash';
+}
+
 export const fmt = (n) => Math.round(n || 0).toLocaleString('fr-FR');
 
 export const compact = (n) => {
@@ -70,9 +86,11 @@ function bucketLabels(start, days, periodDays) {
   const d = new Date(start);
   if (days > 1) {
     const endD = new Date(start + (days - 1) * DAY);
+    const from = d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+    const to = endD.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
     return {
       short: d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }),
-      long: `Semaine du ${d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} au ${endD.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}`,
+      long: days === 7 ? `Semaine du ${from} au ${to}` : `Du ${from} au ${to}`,
     };
   }
   return {
@@ -83,7 +101,8 @@ function bucketLabels(start, days, periodDays) {
   };
 }
 
-export function computeAnalytics(orders, products, periodDays, now = new Date()) {
+// options.bucketDays : regroupement des points de la courbe (par défaut : jour, ou semaine au-delà d'un mois).
+export function computeAnalytics(orders, products, periodDays, now = new Date(), options = {}) {
   const end = startOfDay(now) + DAY; // fin de journée (exclusive)
   const start = end - periodDays * DAY;
   const prevStart = start - periodDays * DAY;
@@ -102,21 +121,25 @@ export function computeAnalytics(orders, products, periodDays, now = new Date())
   const rate = (list) => (list.length ? list.filter((o) => o.status === 'DELIVERED').length / list.length : 0);
 
   // Regroupement par jour (7/30 j) ou par semaine (90 j) pour rester lisible.
-  const bucketDays = periodDays > 31 ? 7 : 1;
+  const bucketDays = options.bucketDays || (periodDays > 31 ? 7 : 1);
   const bucketCount = Math.ceil(periodDays / bucketDays);
   const series = Array.from({ length: bucketCount }, (_, i) => {
     const bStart = start + i * bucketDays * DAY;
     const bEnd = Math.min(bStart + bucketDays * DAY, end);
     const labels = bucketLabels(bStart, bEnd - bStart > DAY ? Math.round((bEnd - bStart) / DAY) : 1, periodDays);
+    const bucketDelivered = periodDelivered.filter((o) => within(revenueAt(o), bStart, bEnd));
+    const byPay = Object.fromEntries(PAY_GROUPS.map((g) => [g.key, sumAmount(bucketDelivered.filter((o) => payGroupOf(o) === g.id))]));
     return {
       key: bStart,
       label: labels.short,
       longLabel: labels.long,
-      revenue: sumAmount(periodDelivered.filter((o) => within(revenueAt(o), bStart, bEnd))),
+      revenue: sumAmount(bucketDelivered),
       orders: periodOrders.filter((o) => within(createdAt(o), bStart, bEnd)).length,
-      delivered: periodDelivered.filter((o) => within(revenueAt(o), bStart, bEnd)).length,
+      delivered: bucketDelivered.length,
+      ...byPay,
     };
   });
+  const payTotals = Object.fromEntries(PAY_GROUPS.map((g) => [g.key, series.reduce((acc, b) => acc + b[g.key], 0)]));
 
   // Tendances des tuiles : au plus 12 points, en regroupant les intervalles voisins.
   const groups = Math.min(12, series.length);
@@ -159,6 +182,7 @@ export function computeAnalytics(orders, products, periodDays, now = new Date())
     deliveryRateDelta: prevOrders.length ? rate(periodOrders) - rate(prevOrders) : null,
     series,
     spark,
+    payTotals,
     statusBreakdown,
     topProducts,
   };

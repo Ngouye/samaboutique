@@ -137,30 +137,41 @@ export function SecondaryButton({ children, className = '', ...props }) {
 }
 
 // Tuile de statistique compacte (et filtre cliquable si onClick est fourni).
+// Grande icône au trait, lumineuse, à droite de la tuile (aucune image ni icône 3D).
+const STAT_TONES = {
+  slate: { chip: 'bg-white/[0.07] text-white/70', art: 'text-white/40', glow: 'rgba(255,255,255,0.16)' },
+  violet: { chip: 'bg-[#8a7cf1]/15 text-[#c9c1ff]', art: 'text-[#a99cf7]', glow: 'rgba(138,124,241,0.55)' },
+  emerald: { chip: 'bg-[#8a7cf1]/15 text-[#c9c1ff]', art: 'text-[#a99cf7]', glow: 'rgba(138,124,241,0.55)' },
+  success: { chip: 'bg-emerald-400/10 text-emerald-300', art: 'text-emerald-300', glow: 'rgba(52,211,153,0.5)' },
+  amber: { chip: 'bg-amber-400/10 text-amber-200', art: 'text-amber-300', glow: 'rgba(251,191,36,0.5)' },
+  red: { chip: 'bg-red-400/10 text-red-300', art: 'text-rose-400', glow: 'rgba(251,113,133,0.5)' },
+  sky: { chip: 'bg-sky-400/10 text-sky-300', art: 'text-sky-300', glow: 'rgba(56,189,248,0.5)' },
+};
+
+// Tuile de statistique (et filtre cliquable si onClick est fourni).
 export function StatPill({ icon: Icon, label, value, tone = 'slate', active = false, onClick }) {
-  const tones = {
-    slate: 'bg-white/[0.07] text-white/70',
-    emerald: 'bg-[#8a7cf1]/15 text-[#c9c1ff]',
-    amber: 'bg-amber-400/10 text-amber-200',
-    red: 'bg-red-400/10 text-red-300',
-    sky: 'bg-sky-400/10 text-sky-300',
-    violet: 'bg-[#8a7cf1]/15 text-[#c9c1ff]',
-    success: 'bg-emerald-400/10 text-emerald-300',
-  };
+  const t = STAT_TONES[tone] || STAT_TONES.slate;
   const Tag = onClick ? motion.button : motion.div;
   return (
     <Tag
       variants={rise}
       onClick={onClick}
       aria-pressed={onClick ? active : undefined}
-      className={`${NIGHT_CARD} group flex flex-col items-start gap-3 p-4 text-left transition-[box-shadow,transform] duration-200 ${onClick ? 'hover:-translate-y-0.5 hover:ring-white/20' : ''} ${active ? '!ring-2 !ring-[#f6c768]/70' : ''}`}
+      className={`${NIGHT_CARD} group flex min-h-[118px] flex-col items-start justify-between gap-3 p-4 text-left transition-[box-shadow,transform] duration-200 sm:p-5 ${onClick ? 'hover:-translate-y-0.5 hover:ring-white/20' : ''} ${active ? '!ring-2 !ring-[#a99cf7]/80 shadow-[0_0_34px_-10px_rgba(138,124,241,0.85)]' : ''}`}
     >
-      {active && <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-500 via-[#f6c768] to-[#ef8f5b]" aria-hidden="true" />}
-      <span className={`flex h-9 w-9 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110 ${tones[tone] || tones.slate}`}>
-        <Icon className="h-[18px] w-[18px]" />
+      <span className="pointer-events-none absolute -right-8 top-1/2 h-32 w-32 -translate-y-1/2 rounded-full opacity-40 blur-2xl transition-opacity duration-300 group-hover:opacity-70" style={{ background: t.glow }} aria-hidden="true" />
+      <Icon
+        aria-hidden="true"
+        className={`pointer-events-none absolute right-3 top-1/2 h-12 w-12 -translate-y-1/2 opacity-30 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 sm:right-4 sm:h-16 sm:w-16 sm:opacity-90 ${t.art}`}
+        style={{ filter: `drop-shadow(0 0 14px ${t.glow})` }}
+      />
+      <span className={`relative flex h-8 w-8 items-center justify-center rounded-lg ${t.chip}`}>
+        <Icon className="h-4 w-4" />
       </span>
-      <span className="whitespace-nowrap font-figures text-[1.65rem] font-semibold leading-none tracking-tight text-white tabular-nums">{value}</span>
-      <span className="-mt-1 text-xs font-semibold leading-snug text-white/55">{label}</span>
+      <span className="relative">
+        <span className="block whitespace-nowrap font-figures text-[1.65rem] font-semibold leading-none tracking-tight text-white tabular-nums">{value}</span>
+        <span className="mt-1 block text-xs font-semibold leading-snug text-white/55">{label}</span>
+      </span>
     </Tag>
   );
 }

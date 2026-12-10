@@ -5,12 +5,15 @@ import { useNavigate } from 'react-router-dom';
 import {
   Plus, Package, ShoppingBag, Store, X, QrCode, Truck, Users, UserPlus, Trash2, BellRing, BellOff, Search,
   Settings, CreditCard, ShieldCheck, Bell, Crown, Sparkles, Boxes, CircleCheck, CircleX, TriangleAlert, Coins,
-  ImageOff, Pencil, Tag, Layers, Phone, MapPin, Smartphone, Bike, Car, ChevronDown, MessageCircle, CalendarDays,
+  ImageOff, Pencil, Layers, Phone, MapPin, Smartphone, Bike, Car, ChevronDown, MessageCircle, CalendarDays,
   Check, Copy, ExternalLink, IdCard, TrendingUp, Rocket, Zap, Gem, LoaderCircle, Eye, Palette, ImagePlus, Upload,
   Mail, Wallet, Globe, Save, Download, Banknote, HandCoins, LocateFixed, House, ArrowUpRight, LayoutGrid, Minus,
   Navigation, Megaphone, Motorcycle, Moped, Bicycle, HouseFill, ShoppingBagFill, PackageFill,
-  TruckFill, UsersFill, SettingsFill, CreditCardFill, LayoutGridFill, PanelLeft,
+  TruckFill, UsersFill, SettingsFill, CreditCardFill, LayoutGridFill, PanelLeft, Flame, SlidersHorizontal, Share2,
 } from '../components/dashboard/icons';
+import DashboardSearch from '../components/dashboard/DashboardSearch';
+import { categoryIconOf } from '../utils/productLook';
+import { nearestCity } from '../components/admin/geo';
 import { parseOrderAddress, orderMapsUrl } from '../utils/orderAddress';
 import LogoutDialog from '../components/LogoutDialog';
 import { showFarewell, markLoggedOut } from '../utils/farewell';
@@ -66,6 +69,7 @@ const sameDriver = (a, b) => Boolean(nameKey(a)) && nameKey(a) === nameKey(b);
 // (affichée ou masquée) est mémorisé. Tablette : masquée par défaut, elle s'ouvre par-dessus la page ;
 // la barre d'onglets du bas (comme sur téléphone) reste affichée jusqu'à 1280 px.
 const WIDE_QUERY = '(min-width: 1280px)';
+const SIDE_BUTTON = 'flex w-full items-center gap-2.5 rounded-xl bg-white/[0.05] px-3.5 py-2.5 [@media(max-height:860px)]:py-2 text-left text-[13px] font-bold text-white/80 ring-1 ring-white/10 transition-all hover:bg-white/10 hover:text-white';
 const SIDEBAR_KEY = 'samaboutik_sidebar';
 const isWideScreen = () => typeof window !== 'undefined' && Boolean(window.matchMedia?.(WIDE_QUERY).matches);
 const sidebarWanted = () => {
@@ -123,6 +127,17 @@ export default function MerchantDashboard() {
 
   // Audio Notifications & Settings
   const [soundEnabled, setSoundEnabled] = useState(false);
+  // Temps réel des commandes : 'connecting' | 'live' | 'polling' (vérification toutes les 30 s), et réseau.
+  const [liveStatus, setLiveStatus] = useState('connecting');
+  const [online, setOnline] = useState(() => typeof navigator === 'undefined' || navigator.onLine !== false);
+  useEffect(() => {
+    const up = () => setOnline(true);
+    const down = () => setOnline(false);
+    window.addEventListener('online', up);
+    window.addEventListener('offline', down);
+    return () => { window.removeEventListener('online', up); window.removeEventListener('offline', down); };
+  }, []);
+  const [mobileSearch, setMobileSearch] = useState(false);
   const audioContextRef = useRef(null);
 
   // Réassort rapide : numéro du dernier clic par produit (les réponses peuvent arriver dans le désordre).
@@ -375,7 +390,7 @@ const DEFAULT_DELIVERY_ZONES = [
       fetchData();
     }
 
-    // Subscribe to real-time orders
+    // Subscribe to real-time orders (l'état de la connexion s'affiche dans l'en-tête)
     const ordersSubscription = supabase.channel('custom-all-channel')
       // Le son et l'annonce « Nouvelle commande » viennent de l'arrivée de la commande dans la liste :
       // une commande payée en ligne n'y entre qu'une fois le paiement (ou l'acompte) confirmé.
@@ -386,7 +401,9 @@ const DEFAULT_DELIVERY_ZONES = [
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'order_events', filter: `merchant_id=eq.${user.id}` }, (payload) => {
         driverEventRef.current(payload.new);
       })
-      .subscribe();
+      .subscribe((status) => {
+        setLiveStatus(status === 'SUBSCRIBED' ? 'live' : status === 'CLOSED' ? 'connecting' : 'polling');
+      });
 
     // Au cas où le temps réel ne passe pas (réseau, option non activée) : vérification toutes les 30 secondes.
     const ordersPoll = setInterval(() => {
@@ -960,6 +977,8 @@ Merci de votre confiance ! 🙏`;
     out: products.filter((p) => p.stock <= 0).length,
     value: products.reduce((acc, p) => acc + (p.price_fcfa || 0) * Math.max(0, p.stock || 0), 0),
   };
+  // Jauge de stock des cartes : relative au produit le mieux fourni (au moins 10 pièces).
+  const stockScale = Math.max(10, ...products.map((p) => Number(p.stock) || 0));
 
   const visibleProducts = products.filter((p) => {
     const matchesSearch = `${p.name} ${p.category || ''}`.toLowerCase().includes(productSearch.toLowerCase());
@@ -1039,9 +1058,9 @@ Merci de votre confiance ! 🙏`;
     {
       title: 'Au quotidien',
       items: [
-        { id: 'analytics', label: 'Accueil', icon: House, iconOn: HouseFill },
+        { id: 'analytics', label: 'Accueil', crumb: 'Tableau de bord', icon: House, iconOn: HouseFill },
         { id: 'orders', label: 'Commandes', icon: ShoppingBag, iconOn: ShoppingBagFill, badge: stats.pending },
-        { id: 'products', label: 'Produits', icon: Package, iconOn: PackageFill },
+        { id: 'products', label: 'Produits', crumb: 'Catalogue produits', icon: Package, iconOn: PackageFill },
         { id: 'drivers', label: 'Livraisons', icon: Truck, iconOn: TruckFill },
         { id: 'team', label: 'Équipe', icon: Users, iconOn: UsersFill },
       ],
@@ -1055,6 +1074,43 @@ Merci de votre confiance ! 🙏`;
     },
   ];
   const currentNav = NAV_SECTIONS.flatMap((s) => s.items).find((i) => i.id === activeTab);
+  // Ligne « date · ville » de l'en-tête (ville la plus proche de la position enregistrée de la boutique).
+  const todayLabel = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  const shopCity = shopLocation?.latitude != null ? nearestCity(shopLocation.latitude, shopLocation.longitude) : null;
+  const placeLabel = shopCity && shopCity !== 'Autre zone' ? `${shopCity}, Sénégal` : shopCity ? 'Sénégal' : null;
+  const liveLook = !online
+    ? { dot: 'bg-rose-400', text: 'text-rose-300', ring: 'border-rose-400/30 bg-rose-400/10', title: 'Hors ligne', detail: 'Pas de connexion' }
+    : liveStatus === 'live'
+      ? { dot: 'bg-emerald-400', text: 'text-emerald-300', ring: 'border-emerald-400/30 bg-emerald-400/[0.08]', title: 'Temps réel', detail: 'Connecté', ping: true }
+      : liveStatus === 'polling'
+        ? { dot: 'bg-amber-300', text: 'text-amber-200', ring: 'border-amber-300/30 bg-amber-300/[0.08]', title: 'Mise à jour', detail: 'Toutes les 30 s' }
+        : { dot: 'bg-white/50', text: 'text-white/70', ring: 'border-white/10 bg-white/[0.05]', title: 'Temps réel', detail: 'Connexion…' };
+  // Recherche de l'en-tête : ouvre la commande ou le produit choisi.
+  const pickSearchOrder = (order) => {
+    setStatusFilter('ALL');
+    setSearchQuery(`#${String(order.id).slice(0, 8)}`);
+    setExpandedOrder(order.id);
+    openTab('orders');
+  };
+  const pickSearchProduct = (product) => {
+    setProductFilter('ALL');
+    setVisibilityFilter('ALL');
+    setProductSearch(product.name);
+    openTab('products');
+  };
+  const searchAll = (query, kind) => {
+    if (kind === 'products') {
+      setProductFilter('ALL');
+      setVisibilityFilter('ALL');
+      setProductSearch(query);
+      openTab('products');
+    } else {
+      setStatusFilter('ALL');
+      setSearchQuery(query);
+      openTab('orders');
+    }
+  };
+  const searchProps = { orders, products, onPickOrder: pickSearchOrder, onPickProduct: pickSearchProduct, onSeeAll: searchAll };
   // Téléphone : 4 onglets principaux en bas de l'écran, le reste dans « Plus ».
   const MOBILE_TABS = [
     { id: 'analytics', label: 'Accueil', icon: House, iconOn: HouseFill },
@@ -1120,29 +1176,36 @@ Merci de votre confiance ! 🙏`;
         </button>
       </div>
 
-      {/* Boutique */}
-      <div className="mx-3 flex items-center gap-3 rounded-2xl bg-white/[0.06] p-2.5 ring-1 ring-white/10 backdrop-blur">
-        {shopAvatar('h-10 w-10 text-base')}
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-bold leading-tight text-white">{merchant.shop_name}</p>
-          <p className={`mt-0.5 inline-flex items-center gap-1 text-[11px] font-semibold ${planId === 'debutant' ? 'text-white/50' : 'text-[#f6c768]'}`}>
-            {planId !== 'debutant' && <Crown className="h-3 w-3" />} Forfait {PLAN_LABELS[planId] || planId}
-          </p>
+      {/* Boutique : carte bordée d'or, forfait et passage au Pro */}
+      <div className="mx-3 rounded-2xl bg-[linear-gradient(135deg,rgba(246,199,104,0.55),rgba(246,199,104,0.08)_45%,rgba(138,124,241,0.35))] p-px shadow-[0_0_30px_-14px_rgba(246,199,104,0.6)]">
+        <div className="flex items-center gap-3 rounded-[calc(1rem-1px)] bg-[#141137]/95 p-2.5 backdrop-blur">
+          {shopAvatar('h-11 w-11 text-base')}
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-bold leading-tight text-white">{merchant.shop_name}</p>
+            <p className={`mt-0.5 inline-flex items-center gap-1 text-[11px] font-semibold ${planId === 'debutant' ? 'text-white/50' : 'text-[#f6c768]'}`}>
+              {planId !== 'debutant' && <Crown className="h-3 w-3" />} Forfait {PLAN_LABELS[planId] || planId}
+            </p>
+            {planId === 'debutant' && (
+              <button type="button" onClick={() => openTab('billing')} className="mt-0.5 flex items-center gap-1 text-[11px] font-bold text-[#f6c768] transition-colors hover:text-[#fbe3a6]">
+                Passer au Pro <ArrowUpRight className="h-3 w-3" />
+              </button>
+            )}
+          </div>
+          <a
+            href={getShopUrl()}
+            target="_blank"
+            rel="noreferrer"
+            title="Voir ma vitrine"
+            aria-label="Voir ma vitrine"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-white/80 ring-1 ring-white/15 transition-colors hover:bg-white/[0.14] hover:text-white"
+          >
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
         </div>
-        <a
-          href={getShopUrl()}
-          target="_blank"
-          rel="noreferrer"
-          title="Voir ma vitrine"
-          aria-label="Voir ma vitrine"
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-white/80 ring-1 ring-white/15 transition-colors hover:bg-white/[0.09] hover:text-white"
-        >
-          <ArrowUpRight className="h-4 w-4" />
-        </a>
       </div>
 
       {/* Menu */}
-      <nav className="mt-6 space-y-6 px-3" aria-label="Navigation du tableau de bord">
+      <nav className="mt-6 space-y-6 px-3 [@media(max-height:860px)]:mt-4 [@media(max-height:860px)]:space-y-4" aria-label="Navigation du tableau de bord">
         {NAV_SECTIONS.map((section) => (
           <div key={section.title}>
             <p className="mb-1.5 px-3 text-[10.5px] font-bold uppercase tracking-[0.18em] text-white/35">{section.title}</p>
@@ -1155,15 +1218,15 @@ Merci de votre confiance ! 🙏`;
                     key={id}
                     onClick={() => openTab(id)}
                     aria-current={active ? 'page' : undefined}
-                    className={`group relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[14.5px] font-semibold transition-colors ${active ? 'text-white' : 'text-white/60 hover:bg-white/[0.05] hover:text-white'}`}
+                    className={`group relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[14.5px] font-semibold transition-colors [@media(max-height:860px)]:py-2 ${active ? 'text-white' : 'text-white/60 hover:bg-white/[0.05] hover:text-white'}`}
                   >
                     {active && (
                       <motion.span
                         layoutId="nav-active"
-                        className="absolute inset-0 rounded-xl bg-gradient-to-r from-white/[0.14] to-white/[0.04] ring-1 ring-white/15"
+                        className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#8a7cf1]/[0.22] to-[#8a7cf1]/[0.06] ring-1 ring-[#a99cf7]/60 shadow-[0_0_22px_-6px_rgba(138,124,241,0.75)]"
                         transition={{ type: 'spring', stiffness: 420, damping: 36 }}
                       >
-                        <span className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-gradient-to-b from-[#f9d784] to-[#ef8f5b] shadow-[0_0_12px_rgba(246,199,104,0.7)]" />
+                        <span className="absolute -left-3 inset-y-1.5 w-[3px] rounded-r-full bg-gradient-to-b from-[#f9d784] to-[#ef8f5b] shadow-[0_0_12px_rgba(246,199,104,0.8)]" />
                       </motion.span>
                     )}
                     <Icon className={`relative h-[18px] w-[18px] shrink-0 ${active ? 'text-[#f6c768]' : 'text-white/40 group-hover:text-white/70'}`} />
@@ -1180,27 +1243,17 @@ Merci de votre confiance ! 🙏`;
       </nav>
 
       {/* Bas de barre : toujours en bas quand il y a de la place, à la suite sinon */}
-      <div className="mt-auto space-y-2 px-3 pb-3 pt-6">
-        {planId === 'debutant' && (
-          <button
-            onClick={() => openTab('billing')}
-            className="relative flex w-full items-center gap-3 overflow-hidden rounded-xl bg-[linear-gradient(120deg,rgba(246,199,104,0.18),rgba(106,88,232,0.2))] px-3 py-2.5 text-left ring-1 ring-[#f6c768]/30 transition-shadow hover:ring-[#f6c768]/60"
-          >
-            <span className="btn-gold flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"><Sparkles className="h-4 w-4" /></span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-sm font-bold text-white">Passer au Pro</span>
-              <span className="block truncate text-xs text-white/55">Produits illimités, 5 livreurs</span>
-            </span>
-            <ArrowUpRight className="h-4 w-4 shrink-0 text-white/50" />
+      <div className="mt-auto space-y-2 px-3 pb-3 pt-6 [@media(max-height:860px)]:pt-3">
+        <div className="space-y-2 border-t border-white/10 pt-3">
+          <InstallAppButton variant="glass" />
+          <button type="button" onClick={shareShop} className={SIDE_BUTTON}>
+            <Share2 className="h-4 w-4 shrink-0 text-[#f6c768]" /> Partager ma vitrine
           </button>
-        )}
-        <div className="border-t border-white/10 pt-3"><InstallAppButton variant="glass" /></div>
-        <div className="grid grid-cols-2 gap-2">
-          <button onClick={() => setShowQRModal(true)} className="flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-white/[0.06] px-2 py-2.5 text-xs font-bold text-white/80 ring-1 ring-white/10 transition-all hover:bg-white/10 hover:text-white">
-            <QrCode className="h-4 w-4 text-[#f6c768]" /> QR code
+          <button type="button" onClick={() => setShowQRModal(true)} className={SIDE_BUTTON}>
+            <QrCode className="h-4 w-4 shrink-0 text-[#f6c768]" /> QR code de la boutique
           </button>
-          <button onClick={handleDriverLinkCopy} className="flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-white/[0.06] px-2 py-2.5 text-xs font-bold text-white/80 ring-1 ring-white/10 transition-all hover:bg-white/10 hover:text-white">
-            <Truck className="h-4 w-4 text-[#f6c768]" /> Lien livreur
+          <button type="button" onClick={handleDriverLinkCopy} className={SIDE_BUTTON}>
+            <Truck className="h-4 w-4 shrink-0 text-[#f6c768]" /> Lien livreur
           </button>
         </div>
         <LogoutButton tone="dark" onClick={handleLogout} detail={user?.email} />
@@ -1362,20 +1415,51 @@ Merci de votre confiance ! 🙏`;
             >
               <PanelLeft className="h-[18px] w-[18px]" />
             </button>
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-[11px] font-bold uppercase tracking-[0.14em] text-white/45">{merchant.shop_name}</p>
-              <p className="truncate text-sm font-bold text-white">{currentNav?.label}</p>
+            <div className="min-w-0 flex-1 lg:max-w-[320px] lg:flex-none">
+              <p className="flex min-w-0 items-baseline gap-1.5 truncate">
+                <span className="truncate text-[11px] font-bold uppercase tracking-[0.14em] text-white/45">{merchant.shop_name}</span>
+                <span className="hidden text-white/25 md:inline">/</span>
+                <span className="hidden truncate text-sm font-bold text-white md:inline">{currentNav?.crumb || currentNav?.label}</span>
+              </p>
+              <p className="truncate text-sm font-bold text-white md:hidden">{currentNav?.label}</p>
+              <p className="hidden truncate text-xs text-white/50 first-letter:uppercase md:block">
+                <span className="first-letter:uppercase">{todayLabel}</span>{placeLabel && <> · {placeLabel}</>}
+              </p>
             </div>
+            <DashboardSearch {...searchProps} hotkey className="ml-2 mr-auto hidden min-w-[220px] max-w-[440px] flex-1 lg:block" />
+            <button
+              type="button"
+              onClick={() => setMobileSearch((v) => !v)}
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors lg:hidden ${mobileSearch ? 'border-[#8a7cf1]/50 bg-[#8a7cf1]/15 text-[#d9d3ff]' : 'border-white/10 bg-white/[0.05] text-white/65 hover:border-white/25'}`}
+              aria-label={mobileSearch ? 'Fermer la recherche' : 'Rechercher une commande ou un produit'}
+              aria-expanded={mobileSearch}
+            >
+              {mobileSearch ? <X className="h-[18px] w-[18px]" /> : <Search className="h-[18px] w-[18px]" />}
+            </button>
             <button
               onClick={toggleSound}
-              className={`flex min-h-10 min-w-10 items-center justify-center gap-2 rounded-full border px-2.5 py-2 text-sm font-semibold transition-colors md:px-3.5 ${soundEnabled ? 'border-[#8a7cf1]/35 bg-[#8a7cf1]/15 text-[#c9c1ff]' : 'border-white/10 bg-white/[0.05] text-white/65 hover:border-white/25'}`}
+              className={`flex min-h-10 min-w-10 shrink-0 items-center justify-center gap-2 rounded-xl border px-2.5 py-2 text-sm font-semibold transition-colors md:px-3.5 ${soundEnabled ? 'border-[#f6c768]/45 bg-[#f6c768]/10 text-[#f9d784] shadow-[0_0_20px_-8px_rgba(246,199,104,0.7)]' : 'border-white/10 bg-white/[0.05] text-white/65 hover:border-white/25'}`}
               title="Son des nouvelles commandes"
               aria-label={soundEnabled ? 'Couper le son des nouvelles commandes' : 'Activer le son des nouvelles commandes'}
             >
               {soundEnabled ? <BellRing className="h-4 w-4" /> : <BellOff className="h-4 w-4" />}
-              <span className="hidden lg:inline">{soundEnabled ? 'Son activé' : 'Son coupé'}</span>
+              <span className="hidden 2xl:inline">{soundEnabled ? 'Son activé' : 'Son coupé'}</span>
             </button>
-            <button onClick={() => openTab('orders', { status: 'PENDING' })} className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.05] text-white/65 transition-colors hover:border-white/25" aria-label={`${stats.pending} commande(s) à traiter`}>
+            <span
+              className={`hidden shrink-0 items-center gap-2 rounded-xl border px-3 py-1.5 md:flex ${liveLook.ring}`}
+              title={liveStatus === 'polling' ? 'Le temps réel ne répond pas : les commandes sont vérifiées toutes les 30 secondes.' : undefined}
+              role="status"
+            >
+              <span className="relative flex h-2 w-2">
+                {liveLook.ping && <span className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-60 motion-reduce:hidden ${liveLook.dot}`} />}
+                <span className={`relative inline-flex h-2 w-2 rounded-full ${liveLook.dot}`} />
+              </span>
+              <span className="leading-tight">
+                <span className="block text-[10px] font-semibold text-white/50">{liveLook.title}</span>
+                <span className={`block text-xs font-bold ${liveLook.text}`}>{liveLook.detail}</span>
+              </span>
+            </span>
+            <button onClick={() => openTab('orders', { status: 'PENDING' })} className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.05] text-white/65 transition-colors hover:border-white/25" aria-label={`${stats.pending} commande(s) à traiter`}>
               <Bell className="h-[18px] w-[18px]" />
               {stats.pending > 0 && (
                 <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-bold text-white ring-2 ring-[#0c0a24]">
@@ -1383,14 +1467,30 @@ Merci de votre confiance ! 🙏`;
                 </span>
               )}
             </button>
-            <div className="hidden items-center gap-3 border-l border-white/10 pl-3 md:flex">
+            <div className="hidden shrink-0 items-center gap-3 border-l border-white/10 pl-3 min-[1400px]:flex">
               <div className="text-right">
-                <p className="max-w-[180px] truncate text-sm font-bold text-white">{merchant.shop_name}</p>
-                <p className="max-w-[180px] truncate text-[11px] text-white/55">{user?.email}</p>
+                <p className="max-w-[170px] truncate text-sm font-bold text-white">{merchant.shop_name}</p>
+                <p className="max-w-[170px] truncate text-[11px] text-white/55">{user?.email}</p>
               </div>
               {shopAvatar('h-9 w-9 text-sm')}
             </div>
           </div>
+          {/* Téléphone et tablette : la recherche se déplie sous l'en-tête */}
+          <AnimatePresence initial={false}>
+            {mobileSearch && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                className="lg:hidden"
+              >
+                <div className="px-4 pb-3 md:px-8">
+                  <DashboardSearch {...searchProps} autoFocus onClose={() => setMobileSearch(false)} />
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </header>
 
         <main className="px-4 pb-28 pt-6 md:px-8 md:pt-8 xl:pb-12">
@@ -1423,8 +1523,8 @@ Merci de votre confiance ! 🙏`;
             onSelectDriver={setSelectedDriverForStats}
           />
         ) : activeTab === 'products' ? (
-          <div className="mx-auto max-w-7xl">
-            <PageHeader title="Produits" subtitle="Vos articles, leurs prix et leur stock.">
+          <div className="@container mx-auto max-w-7xl">
+            <PageHeader title="Produits" subtitle="Gérez votre catalogue, vos prix et vos niveaux de stock en temps réel.">
               {planId === 'debutant' && <HeaderMeter label="Forfait Débutant" value={`${products.length} / 10 produits`} ratio={products.length / 10} />}
               <PrimaryButton tone="gold" onClick={openNewProduct}>
                 <Plus className="h-5 w-5" /> Ajouter un produit
@@ -1434,7 +1534,7 @@ Merci de votre confiance ! 🙏`;
             <AiTeaser onTry={openNewProduct} />
 
             <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-              <StatPill icon={Boxes} label="Tous les produits" value={products.length} active={productFilter === 'ALL'} onClick={() => setProductFilter('ALL')} />
+              <StatPill icon={Boxes} label="Tous les produits" value={products.length} tone="violet" active={productFilter === 'ALL'} onClick={() => setProductFilter('ALL')} />
               <StatPill icon={CircleCheck} label="Bien en stock" value={productStats.inStock} tone="success" active={productFilter === 'IN_STOCK'} onClick={() => setProductFilter('IN_STOCK')} />
               <StatPill icon={TriangleAlert} label="Stock faible (≤ 5)" value={productStats.low} tone="amber" active={productFilter === 'LOW'} onClick={() => setProductFilter('LOW')} />
               <StatPill icon={CircleX} label="En rupture" value={productStats.out} tone="red" active={productFilter === 'OUT'} onClick={() => setProductFilter('OUT')} />
@@ -1445,9 +1545,9 @@ Merci de votre confiance ! 🙏`;
                 <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:px-0" role="tablist" aria-label="Visibilité des produits">
                   {[
                     { id: 'ALL', label: 'Tous', count: products.length },
-                    { id: 'live', label: 'En ligne', count: visibilityCounts.live, dot: 'bg-emerald-500' },
-                    { id: 'draft', label: 'Brouillons', count: visibilityCounts.draft, dot: 'bg-stone-400' },
-                    { id: 'scheduled', label: 'Programmés', count: visibilityCounts.scheduled, dot: 'bg-brand-500' },
+                    { id: 'live', label: 'En ligne', count: visibilityCounts.live, icon: Globe, tint: 'text-emerald-300' },
+                    { id: 'draft', label: 'Brouillons', count: visibilityCounts.draft, icon: Pencil, tint: 'text-white/55' },
+                    { id: 'scheduled', label: 'Programmés', count: visibilityCounts.scheduled, icon: CalendarDays, tint: 'text-[#b3a8ff]' },
                   ].map((t) => {
                     const active = visibilityFilter === t.id;
                     return (
@@ -1457,11 +1557,11 @@ Merci de votre confiance ! 🙏`;
                         role="tab"
                         aria-selected={active}
                         onClick={() => setVisibilityFilter(t.id)}
-                        className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${active ? 'bg-[#6a58e8] text-white' : 'border border-white/10 bg-white/[0.05] text-white/65 hover:border-white/25'}`}
+                        className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${active ? 'bg-[#6a58e8] text-white shadow-[0_10px_24px_-10px_rgba(106,88,232,0.9)]' : 'border border-white/10 bg-white/[0.05] text-white/70 hover:border-white/25'}`}
                       >
-                        {t.dot && <span className={`h-2 w-2 rounded-full ${t.dot}`} />}
+                        {t.icon && <t.icon className={`h-4 w-4 ${active ? 'text-white' : t.tint}`} />}
                         {t.label}
-                        <span className={`font-figures text-xs ${active ? 'text-white/70' : 'text-white/45'}`}>{t.count}</span>
+                        <span className={`min-w-5 rounded-full px-1.5 text-center font-figures text-xs ${active ? 'bg-white/20 text-white' : 'bg-white/[0.07] text-white/55'}`}>{t.count}</span>
                       </button>
                     );
                   })}
@@ -1488,20 +1588,20 @@ Merci de votre confiance ! 🙏`;
 
             <motion.div variants={rise} className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
               <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-white/45" />
+                <SlidersHorizontal className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-white/45" />
                 <input
                   type="search"
-                  aria-label="Rechercher un produit"
-                  placeholder="Rechercher un produit ou une catégorie…"
+                  aria-label="Filtrer les produits"
+                  placeholder="Filtrer par nom ou catégorie…"
                   value={productSearch}
                   onChange={(e) => setProductSearch(e.target.value)}
                   className={`${INPUT} pl-12`}
                 />
               </div>
-              <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-4 py-3 text-sm">
-                <Coins className="h-4 w-4 text-amber-300" />
-                <span className="text-white/55">Valeur du stock</span>
-                <span className="font-figures font-semibold text-white tabular-nums">{fmt(productStats.value)} F</span>
+              <div className="flex items-center gap-2.5 rounded-xl border border-[#f6c768]/25 bg-[linear-gradient(120deg,rgba(246,199,104,0.12),rgba(246,199,104,0.03))] px-4 py-3 text-sm">
+                <Coins className="h-4 w-4 shrink-0 text-[#f6c768]" />
+                <span className="text-white/60">Valeur totale du stock :</span>
+                <span className="whitespace-nowrap font-figures font-semibold text-white tabular-nums">{fmt(productStats.value)} <span className="text-xs text-white/50">FCFA</span></span>
               </div>
             </motion.div>
 
@@ -1519,15 +1619,17 @@ Merci de votre confiance ! 🙏`;
                 text={visibilityFilter === 'draft' ? 'Choisissez « Brouillon » en ajoutant un produit pour le préparer sans le montrer.' : 'Essayez un autre mot-clé ou un autre filtre.'}
               />
             ) : (
-              <motion.div layout className="grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-3 2xl:grid-cols-4">
+              <motion.div layout className="grid grid-cols-2 gap-3 md:gap-4 @min-[700px]:grid-cols-3 @min-[1000px]:grid-cols-4">
                 <AnimatePresence mode="popLayout">
                   {visibleProducts.map((p, i) => {
                     const tone = p.stock <= 0
-                      ? { label: 'Rupture', icon: CircleX, badge: 'bg-red-500/90 text-white', fill: 'bg-red-500', track: 'bg-red-400/15' }
+                      ? { label: 'Rupture', icon: CircleX, badge: 'bg-red-500/90 text-white', fill: 'from-rose-500 to-red-500', text: 'text-rose-300' }
                       : p.stock <= 5
-                        ? { label: `Plus que ${p.stock}`, icon: TriangleAlert, badge: 'bg-amber-400/95 text-[#1a1033]', fill: 'bg-amber-500', track: 'bg-amber-400/15' }
-                        : { label: `${p.stock} en stock`, icon: CircleCheck, badge: 'bg-[#0c0a24]/75 ring-1 ring-white/15 backdrop-blur text-emerald-300', fill: 'bg-emerald-500', track: 'bg-emerald-400/15' };
+                        ? { label: `Plus que ${p.stock}`, icon: Flame, badge: 'bg-gradient-to-r from-[#f9b54c] to-[#f08a3c] text-[#1a1033]', fill: 'from-[#f9d784] to-[#f08a3c]', text: 'text-amber-200' }
+                        : { label: `${p.stock} en stock`, icon: CircleCheck, badge: 'bg-[#0c0a24]/75 ring-1 ring-white/15 backdrop-blur text-emerald-300', fill: 'from-emerald-400 to-teal-300', text: 'text-white/70' };
                     const ToneIcon = tone.icon;
+                    const CategoryIcon = categoryIconOf(p.category);
+                    const level = p.stock > 0 ? Math.max(0.06, Math.min(1, p.stock / stockScale)) : 0;
                     return (
                       <motion.article
                         layout
@@ -1535,7 +1637,7 @@ Merci de votre confiance ! 🙏`;
                         initial={{ opacity: 0, y: 24, scale: 0.95 }}
                         animate={{ opacity: 1, y: 0, scale: 1, transition: { delay: Math.min(i, 12) * 0.04, duration: 0.5, ease: EASE } }}
                         exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
-                        className={`${CARD} group flex flex-col transition-shadow hover:ring-white/20`}
+                        className={`${CARD} @container/card group flex flex-col transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-28px_rgba(138,124,241,0.55)] hover:ring-white/20`}
                       >
                         <div className="relative aspect-square overflow-hidden bg-white/[0.06] sm:aspect-[4/3]">
                           {p.image_url ? (
@@ -1545,25 +1647,27 @@ Merci de votre confiance ! 🙏`;
                               <ImageOff className="h-10 w-10 text-white/25" />
                             </div>
                           )}
-                                                    <span className={`absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold shadow-sm backdrop-blur sm:bottom-auto sm:left-3 sm:top-3 sm:px-2.5 sm:py-1 sm:text-xs ${tone.badge}`}>
+                          <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#100e2a]/70 to-transparent" aria-hidden="true" />
+                          {/* Carte étroite : l'étiquette du stock passe en bas, pour ne pas toucher les boutons */}
+                          <span className={`absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold shadow-md backdrop-blur @min-[260px]/card:bottom-auto @min-[260px]/card:left-3 @min-[260px]/card:top-3 @min-[260px]/card:px-2.5 @min-[260px]/card:py-1 @min-[260px]/card:text-xs ${tone.badge}`}>
                             <ToneIcon className="h-3.5 w-3.5" /> {tone.label}
                           </span>
-                          <div className="absolute right-2 top-2 flex gap-1.5 sm:right-3 sm:top-3 sm:gap-2">
-                            <button onClick={() => setPosterProduct(p)} className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0c0a24]/75 ring-1 ring-white/15 backdrop-blur text-white/85 shadow-md transition-colors hover:text-[#c9c1ff]" aria-label={`Créer une affiche pour ${p.name}`} title="Créer une affiche">
+                          <div className="absolute right-2 top-2 flex gap-1.5 sm:right-3 sm:top-3">
+                            <button onClick={() => setPosterProduct(p)} className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0c0a24]/75 ring-1 ring-white/15 backdrop-blur text-white/85 shadow-md transition-colors hover:text-[#c9c1ff]" aria-label={`Créer une affiche pour ${p.name}`} title="Créer une affiche">
                               <Megaphone className="h-4 w-4" />
                             </button>
-                            <button onClick={() => openEditProduct(p)} className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0c0a24]/75 ring-1 ring-white/15 backdrop-blur text-white/85 shadow-md transition-colors hover:text-[#c9c1ff]" aria-label={`Modifier ${p.name}`}>
+                            <button onClick={() => openEditProduct(p)} className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0c0a24]/75 ring-1 ring-white/15 backdrop-blur text-white/85 shadow-md transition-colors hover:text-[#c9c1ff]" aria-label={`Modifier ${p.name}`} title="Modifier">
                               <Pencil className="h-4 w-4" />
                             </button>
-                            <button onClick={() => deleteProduct(p.id)} className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0c0a24]/75 ring-1 ring-white/15 backdrop-blur text-white/85 shadow-md transition-colors hover:text-red-300" aria-label={`Supprimer ${p.name}`}>
+                            <button onClick={() => deleteProduct(p.id)} className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0c0a24]/75 ring-1 ring-white/15 backdrop-blur text-white/85 shadow-md transition-colors hover:text-red-300" aria-label={`Supprimer ${p.name}`} title="Supprimer">
                               <Trash2 className="h-4 w-4" />
                             </button>
                           </div>
                         </div>
-                        <div className="flex flex-1 flex-col p-3 sm:p-5">
+                        <div className="flex flex-1 flex-col p-3 sm:p-4">
                           <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-                            <span className="inline-flex min-w-0 max-w-full items-center gap-1 truncate text-[11px] font-semibold uppercase tracking-[0.1em] text-white/45 sm:text-xs">
-                              <Tag className="h-3 w-3 shrink-0" /> <span className="truncate">{p.category || 'Sans catégorie'}</span>
+                            <span className="inline-flex min-w-0 max-w-full items-center gap-1.5 truncate text-[11px] font-bold uppercase tracking-[0.1em] text-white/50">
+                              <CategoryIcon className="h-3.5 w-3.5 shrink-0 text-[#b3a8ff]" /> <span className="truncate">{p.category || 'Sans catégorie'}</span>
                             </span>
                             {draftsSupported && (
                               <button type="button" onClick={() => setPublishTarget(p)} aria-label={`Visibilité de ${p.name}`} title="Changer la visibilité" className="rounded-full transition-opacity hover:opacity-80">
@@ -1571,11 +1675,11 @@ Merci de votre confiance ! 🙏`;
                               </button>
                             )}
                           </div>
-                          <h3 className="line-clamp-2 text-[15px] font-bold leading-snug text-white sm:line-clamp-1 sm:text-lg">{p.name}</h3>
-                          {p.description && <p className="mt-1 hidden text-sm text-white/55 sm:line-clamp-2">{p.description}</p>}
-                          <div className="mt-auto pt-3 sm:pt-4">
-                            <p className="font-figures text-lg font-semibold tracking-tight text-white tabular-nums sm:text-2xl">
-                              {fmt(p.price_fcfa)} <span className="text-xs font-medium text-white/45 sm:text-sm">FCFA</span>
+                          <h3 className="line-clamp-2 text-[15px] font-bold leading-snug text-white sm:line-clamp-1 sm:text-base">{p.name}</h3>
+                          {p.description && <p className="mt-1 hidden text-[13px] leading-relaxed text-white/50 sm:line-clamp-2">{p.description}</p>}
+                          <div className="mt-auto pt-3">
+                            <p className="font-figures text-lg font-semibold tracking-tight text-white tabular-nums sm:text-[1.4rem]">
+                              {fmt(p.price_fcfa)} <span className="text-xs font-medium text-white/45">FCFA</span>
                             </p>
                             {draftsSupported && productState(p) !== 'live' && (
                               <motion.button
@@ -1587,28 +1691,37 @@ Merci de votre confiance ! 🙏`;
                                 <Eye className="h-4 w-4" /> {productState(p) === 'scheduled' ? 'Publier maintenant' : 'Publier'}
                               </motion.button>
                             )}
-                            {/* Réassort rapide */}
-                            <div className={`mt-3 flex items-center justify-between gap-1 rounded-full p-1 ring-1 ${p.stock <= 0 ? 'bg-red-400/10 ring-red-400/25' : p.stock <= 5 ? 'bg-amber-400/10 ring-amber-400/25' : 'bg-white/[0.05] ring-white/10'}`}>
+                            {/* Réassort rapide : jauge du stock (par rapport au produit le mieux fourni) */}
+                            <div className="mt-3 flex items-center gap-2">
                               <motion.button
                                 type="button"
                                 whileTap={{ scale: 0.88 }}
                                 onClick={() => adjustStock(p, -1)}
                                 disabled={p.stock <= 0}
                                 aria-label={`Retirer une pièce du stock de ${p.name}`}
-                                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/[0.05] text-white ring-1 ring-white/10 transition-colors hover:ring-white/30 disabled:cursor-not-allowed disabled:opacity-40"
+                                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/[0.05] text-white ring-1 ring-white/12 transition-colors hover:ring-white/30 disabled:cursor-not-allowed disabled:opacity-40"
                               >
                                 <Minus className="h-4 w-4" />
                               </motion.button>
-                              <span className="min-w-0 text-center leading-tight" aria-live="polite">
-                                <span className="block font-figures text-base font-semibold text-white tabular-nums"><RollingNumber value={p.stock} format={(n) => String(n)} /></span>
-                                <span className="hidden text-[11px] font-semibold uppercase tracking-wide text-white/55 min-[360px]:block">en stock</span>
+                              <span className="min-w-0 flex-1" aria-live="polite">
+                                <span className="block h-1.5 overflow-hidden rounded-full bg-white/10">
+                                  <motion.span
+                                    className={`block h-full rounded-full bg-gradient-to-r ${tone.fill}`}
+                                    initial={false}
+                                    animate={{ width: `${level * 100}%` }}
+                                    transition={{ duration: 0.5, ease: EASE }}
+                                  />
+                                </span>
+                                <span className={`mt-1 block truncate text-center text-[11px] font-semibold ${tone.text}`}>
+                                  <span className="font-figures tabular-nums"><RollingNumber value={p.stock} format={(n) => String(n)} /></span> en stock
+                                </span>
                               </span>
                               <motion.button
                                 type="button"
                                 whileTap={{ scale: 0.88 }}
                                 onClick={() => adjustStock(p, 1)}
                                 aria-label={`Ajouter une pièce au stock de ${p.name}`}
-                                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#6a58e8] text-white transition-colors hover:bg-[#7a69f0]"
+                                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#6a58e8] text-white shadow-[0_8px_18px_-8px_rgba(106,88,232,0.9)] transition-colors hover:bg-[#7a69f0]"
                               >
                                 <Plus className="h-4 w-4" />
                               </motion.button>
