@@ -452,7 +452,7 @@ function Hero({ themeId, setThemeId }) {
 
   return (
     <section onMouseMove={onMove} onMouseLeave={onLeave} className="relative isolate overflow-hidden bg-[#07061a] pb-8 pt-24 text-white sm:pb-10 lg:pt-32">
-      {/* Décor : lumières, aurores, sol quadrillé en perspective, grain */}
+      {/* Décor : lumières, aurores, grain */}
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
         <div className="absolute inset-0 bg-[radial-gradient(70%_55%_at_78%_0%,rgba(106,88,232,0.55),transparent_70%),radial-gradient(45%_40%_at_4%_12%,rgba(246,199,104,0.16),transparent_70%),radial-gradient(60%_45%_at_50%_108%,rgba(81,64,218,0.4),transparent_70%)]" />
         <div className="hero-spot absolute inset-0" />
@@ -460,9 +460,6 @@ function Hero({ themeId, setThemeId }) {
           <div className="aurora-blob aurora-1 -right-32 -top-40 h-[36rem] w-[36rem] bg-brand-500/30" />
           <div className="aurora-blob aurora-2 left-[40%] top-[28%] h-80 w-80 bg-amber-400/15" />
           <div className="aurora-blob aurora-3 -left-40 bottom-[-10rem] h-[28rem] w-[28rem] bg-brand-700/40" />
-        </div>
-        <div className="absolute inset-x-0 bottom-0 h-[58%] overflow-hidden [mask-image:linear-gradient(to_top,black_20%,transparent)]">
-          <div className="hero-floor absolute -left-1/2 bottom-0 h-[150%] w-[200%]" />
         </div>
         <div className="hero-grain absolute inset-0 opacity-[0.07] mix-blend-overlay" />
       </div>
@@ -2176,9 +2173,6 @@ function NightBackdrop() {
     <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
       <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(106,88,232,0.45),transparent_70%),radial-gradient(40%_35%_at_90%_60%,rgba(246,199,104,0.12),transparent_70%)]" />
       <div className="hero-halo absolute left-1/2 top-[42%] h-[380px] w-[380px] rounded-full bg-[conic-gradient(from_90deg,#6a58e8,#f6c768,#ef8f5b,#8a7cf1,#6a58e8)] opacity-30 blur-[90px] sm:h-[560px] sm:w-[560px]" />
-      <div className="absolute inset-x-0 bottom-0 h-[55%] overflow-hidden [mask-image:linear-gradient(to_top,black_20%,transparent)]">
-        <div className="hero-floor absolute -left-1/2 bottom-0 h-[150%] w-[200%]" />
-      </div>
       <div className="hero-grain absolute inset-0 opacity-[0.06] mix-blend-overlay" />
     </div>
   );

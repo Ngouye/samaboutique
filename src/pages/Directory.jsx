@@ -57,16 +57,11 @@ const CHIP_ON = {
 };
 const chipClass = (active, tone = 'white') => (active ? CHIP_ON[tone] : CHIP_IDLE);
 
-// Décor de nuit commun (héros et bannière) : lueurs, halo tournant, grain photo
-function NightBackdrop({ floor = false }) {
+// Décor de nuit commun (héros et bannière) : lueurs et grain photo
+function NightBackdrop() {
   return (
     <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
       <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_82%_0%,rgba(106,88,232,0.5),transparent_70%),radial-gradient(45%_45%_at_0%_20%,rgba(246,199,104,0.13),transparent_70%),radial-gradient(60%_50%_at_50%_110%,rgba(81,64,218,0.35),transparent_70%)]" />
-      {floor && (
-        <div className="absolute inset-x-0 bottom-0 h-[55%] overflow-hidden [mask-image:linear-gradient(to_top,black_15%,transparent)]">
-          <div className="hero-floor absolute -left-1/2 bottom-0 h-[150%] w-[200%]" />
-        </div>
-      )}
       <div className="hero-grain absolute inset-0 opacity-[0.07] mix-blend-overlay" />
     </div>
   );
@@ -707,7 +702,7 @@ export default function Directory() {
 
         {/* En-tête « nuit de Dakar » : recherche, position et radar des boutiques */}
         <header className="relative isolate overflow-hidden px-4 pb-14 pt-10 sm:px-6 md:pb-20 md:pt-16">
-          <NightBackdrop floor />
+          <NightBackdrop />
 
           <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.08fr_0.92fr]">
             <div className="min-w-0 text-center lg:text-left">
