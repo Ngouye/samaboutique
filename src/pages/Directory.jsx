@@ -2,7 +2,7 @@ import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import {
-  Search, LocateFixed, LoaderCircle, MapPinned, Crown, Star, ArrowRight, Store, Package, List, Map as MapIcon,
+  Search, LocateFixed, LoaderCircle, MapPinned, Crown, Star, ArrowRight, Store, List, Map as MapIcon,
   Sparkles, X, CircleAlert, Navigation, ChevronLeft, ChevronRight, Share2, Compass, SlidersHorizontal,
   Check, LayoutGrid
 } from 'lucide-react';
@@ -18,7 +18,7 @@ import { lazyWithRetry } from '../utils/lazyWithRetry';
 import { prefetchShop } from '../utils/shopCache';
 import { prefetchPage, whenIdle } from '../utils/prefetch';
 import { BRAND } from '../utils/brand';
-import { useTilt } from '../utils/motion';
+import RollingNumber from '../components/motion/RollingNumber';
 import Logo from '../components/brand/Logo';
 
 // Carte (Leaflet + fond vectoriel, le plus lourd de la page) : chargée seulement quand elle s'affiche,
@@ -52,7 +52,7 @@ const SORT_OPTIONS = [
 const CHIP_IDLE = 'bg-white/[0.05] text-white/70 ring-1 ring-white/10 hover:bg-white/10 hover:text-white';
 const CHIP_ON = {
   white: 'bg-white text-[#0c0a24] shadow-[0_10px_24px_-12px_rgba(255,255,255,0.55)]',
-  gold: 'btn-gold',
+  gold: 'bg-white text-[#0c0a24] shadow-[0_10px_24px_-12px_rgba(255,255,255,0.55)]',
   emerald: 'bg-emerald-400 text-emerald-950 shadow-[0_10px_24px_-12px_rgba(52,211,153,0.8)]',
 };
 const chipClass = (active, tone = 'white') => (active ? CHIP_ON[tone] : CHIP_IDLE);
@@ -110,6 +110,11 @@ function ShopRadar({ shops, me, onPick }) {
     <div className="relative mx-auto aspect-square w-full max-w-[460px]">
       <div className="hero-halo absolute left-1/2 top-1/2 h-[78%] w-[78%] rounded-full bg-[conic-gradient(from_90deg,#6a58e8,#f6c768,#ef8f5b,#8a7cf1,#6a58e8)] opacity-30 blur-[70px]" aria-hidden="true" />
 
+      {/* Anneau pointillé qui tourne lentement autour du cadran */}
+      <div className="pointer-events-none absolute -inset-[5%] rounded-full border border-dashed border-white/[0.09] motion-safe:animate-[spin_70s_linear_infinite]" aria-hidden="true">
+        <span className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f6c768] shadow-[0_0_14px_3px_rgba(246,199,104,0.6)]" />
+      </div>
+
       {/* Cadran */}
       <div className="absolute inset-0 overflow-hidden rounded-full bg-[radial-gradient(circle,rgba(106,88,232,0.24),rgba(12,10,36,0.75)_72%)] shadow-[0_40px_90px_-40px_rgba(106,88,232,0.7),inset_0_1px_0_rgba(255,255,255,0.12)] ring-1 ring-white/15" aria-hidden="true">
         {[0.3, 0.56, 0.82].map((s) => (
@@ -144,10 +149,10 @@ function ShopRadar({ shops, me, onPick }) {
             onClick={() => onPick(p.shop)}
             aria-label={`Voir ${p.shop.shop_name} sur la carte`}
             style={{ left: `${p.x}%`, top: `${p.y}%` }}
-            className="group/pin absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f6c768]"
+            className="group/pin absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f6c768]"
           >
             <span
-              className={`flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl text-sm font-extrabold text-white shadow-[0_14px_30px_-10px_rgba(0,0,0,0.7)] ring-2 ${p.shop.featured ? 'ring-[#f6c768]' : 'ring-white/70'}`}
+              className={`flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl text-sm font-extrabold text-white shadow-[0_14px_30px_-10px_rgba(0,0,0,0.7)] ring-2 transition-shadow group-hover/pin:shadow-[0_0_24px_-2px_rgba(246,199,104,0.7)] ${p.shop.featured ? 'ring-[#f6c768]' : 'ring-white/60'}`}
               style={{ background: color }}
             >
               {p.shop.logo_url ? (
@@ -165,12 +170,50 @@ function ShopRadar({ shops, me, onPick }) {
       })}
 
       {pins.length > 0 && (
-        <p className="absolute -bottom-2 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[#0c0a24]/85 px-3.5 py-1.5 text-[11px] font-bold text-white/75 ring-1 ring-white/10 backdrop-blur">
+        <p className="absolute -bottom-2 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-lg bg-[#0c0a24]/85 px-3.5 py-1.5 text-[11px] font-bold text-white/75 ring-1 ring-white/10 backdrop-blur">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_2px_rgba(52,211,153,0.7)]" />
           {pins.length} {plural(pins.length, 'boutique')} sur le radar · rayon {formatDistance(maxD)}
         </p>
       )}
     </div>
+  );
+}
+
+// « Arrivée il y a 3 jours » : ancienneté d'une boutique dans l'annuaire.
+function arrivedLabel(createdAt, now = Date.now()) {
+  const t = Date.parse(createdAt || '');
+  if (Number.isNaN(t)) return 'Nouvelle sur la carte';
+  const days = Math.max(0, Math.floor((now - t) / 864e5));
+  if (days === 0) return 'Arrivée aujourd’hui';
+  if (days === 1) return 'Arrivée hier';
+  if (days < 60) return `Arrivée il y a ${days} jours`;
+  return `Sur la carte depuis ${new Date(t).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}`;
+}
+
+// Carte vitrée qui flotte près du radar et ouvre la vitrine de la boutique.
+function RadarCard({ shop, icon: Icon, kicker, detail, className = '', delay = 0 }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 14, scale: 0.94, filter: 'blur(6px)' }}
+      animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+      transition={{ delay, duration: 0.7, ease: EASE }}
+      className={`absolute z-30 ${className}`}
+    >
+      <motion.div animate={{ y: [0, -7, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: delay + 0.6 }}>
+        <Link
+          to={`/boutique/${encodeURIComponent(shop.shop_name)}`}
+          onPointerEnter={() => { prefetchPage('shop'); prefetchShop(shop.shop_name); }}
+          className="flex w-[224px] items-center gap-3 rounded-2xl bg-[#15123a]/90 p-3 text-white shadow-[0_30px_60px_-25px_rgba(0,0,0,0.9)] ring-1 ring-white/15 backdrop-blur-xl transition hover:ring-[#f6c768]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f6c768]"
+        >
+          <ShopAvatar shop={shop} className="h-10 w-10 text-base ring-white/15" />
+          <span className="min-w-0">
+            <span className="flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#f6c768]"><Icon className="h-3 w-3" /> {kicker}</span>
+            <span className="block truncate text-sm font-bold">{shop.shop_name}</span>
+            <span className="block truncate text-[11px] text-white/55">{detail}</span>
+          </span>
+        </Link>
+      </motion.div>
+    </motion.div>
   );
 }
 
@@ -184,12 +227,78 @@ function MapPlaceholder() {
   );
 }
 
-function ShopCard({ shop, index, selected, onHover, onSelect, onShowOnMap }) {
+// Partage d'une vitrine : menu du téléphone, sinon lien copié.
+async function shareShop(shop, setCopied) {
+  const url = `${window.location.origin}/boutique/${encodeURIComponent(shop.shop_name)}`;
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: shop.shop_name, url });
+      return;
+    } catch {
+      /* annulé par l'utilisateur */
+    }
+  }
+  if (navigator.clipboard) {
+    await navigator.clipboard.writeText(url);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }
+}
+
+// Pastille de la boutique : son logo, sinon son initiale sur sa couleur.
+function ShopAvatar({ shop, className = 'h-11 w-11 text-lg' }) {
+  return (
+    <span className={`flex shrink-0 items-center justify-center overflow-hidden rounded-xl font-extrabold text-white ring-2 ring-[#0f0d22] ${className}`} style={{ background: safeColor(shop.theme_color) }}>
+      {shop.logo_url ? <img src={shop.logo_url} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" /> : shop.shop_name.charAt(0).toUpperCase()}
+    </span>
+  );
+}
+
+const ratingText = (shop) => Number(shop.rating).toFixed(1).replace('.', ',');
+
+// Boutique à la une : grande photo, légende en capitales dessous (toute la carte mène à la vitrine).
+function FeaturedCard({ shop, onHover }) {
+  const color = safeColor(shop.theme_color);
+  const cover = shop.cover_images?.[0] || shop.banner_url || null;
+  const warm = () => { prefetchPage('shop'); prefetchShop(shop.shop_name); };
+  return (
+    <Link
+      to={`/boutique/${encodeURIComponent(shop.shop_name)}`}
+      onPointerEnter={warm}
+      onFocus={warm}
+      onMouseEnter={() => onHover && onHover(shop)}
+      className="group block w-[82vw] max-w-[440px] shrink-0 snap-start outline-none sm:w-auto sm:max-w-none"
+    >
+      <span className="relative block aspect-[16/9] overflow-hidden rounded-2xl ring-1 ring-white/[0.08] transition-shadow duration-500 group-hover:ring-white/20 group-focus-visible:ring-4 group-focus-visible:ring-[#f6c768]/60" style={{ background: `linear-gradient(135deg, ${color}, ${BRAND.night})` }}>
+        {cover && <img src={cover} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]" />}
+        <span className="absolute inset-0 bg-gradient-to-t from-[#07061a]/85 via-transparent to-black/10" aria-hidden="true" />
+        <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-md bg-[#f6c768] px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-[#1a1033]">
+          <Crown className="h-3 w-3" /> À la une
+        </span>
+        {shop.rating > 0 && (
+          <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-md bg-black/55 px-2 py-0.5 text-xs font-bold text-white ring-1 ring-white/15 backdrop-blur">
+            <Star className="h-3 w-3 fill-[#f6c768] text-[#f6c768]" /> {ratingText(shop)}
+          </span>
+        )}
+        <span className="absolute bottom-3 left-3"><ShopAvatar shop={shop} className="h-11 w-11 text-lg ring-white/20" /></span>
+        <span className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-lg bg-black/40 text-white ring-1 ring-white/20 backdrop-blur transition-colors duration-300 group-hover:bg-[#f6c768] group-hover:text-[#1a1033]" aria-hidden="true">
+          <ArrowRight className="h-4 w-4" />
+        </span>
+      </span>
+      <span className="mt-3 block truncate text-[15px] font-black uppercase tracking-[-0.01em] text-white">{shop.shop_name}</span>
+      <span className="mt-1 block truncate text-sm text-white/50">
+        {[shopPlace(shop), (shop.categories || []).slice(0, 2).join(', ')].filter(Boolean).join(' · ')}
+      </span>
+    </Link>
+  );
+}
+
+// Fiche d'une boutique : photo d'abord, toute la carte mène à la vitrine ; partager, WhatsApp et carte restent à part.
+function ShopCard({ shop, index, selected, onHover, onShowOnMap }) {
   const color = safeColor(shop.theme_color);
   const covers = shop.cover_images?.length ? shop.cover_images : shop.banner_url ? [shop.banner_url] : [];
   const [activeImgIndex, setActiveImgIndex] = useState(0);
   const [copied, setCopied] = useState(false);
-  const tilt = useTilt({ max: 4 });
   const summary = shopSummary(shop);
   const fresh = isNewShop(shop);
   const shopUrl = `/boutique/${encodeURIComponent(shop.shop_name)}`;
@@ -199,29 +308,14 @@ function ShopCard({ shop, index, selected, onHover, onSelect, onShowOnMap }) {
     e.stopPropagation();
     setActiveImgIndex((prev) => (prev + delta + covers.length) % covers.length);
   };
-
-  const handleShare = async (e) => {
+  const handleShare = (e) => {
     e.preventDefault();
     e.stopPropagation();
-    const url = `${window.location.origin}${shopUrl}`;
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: shop.shop_name, url });
-        return;
-      } catch {
-        /* annulé par l'utilisateur */
-      }
-    }
-    if (navigator.clipboard) {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }
+    shareShop(shop, setCopied);
   };
-
-  const stop = (e) => e.stopPropagation();
   // La vitrine se prépare dès que le doigt ou la souris se pose : le clic l'ouvre sans attente.
   const warm = () => { prefetchPage('shop'); prefetchShop(shop.shop_name); };
+  const ROUND_BTN = 'relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ring-1 transition active:scale-95';
 
   return (
     <motion.article
@@ -234,16 +328,12 @@ function ShopCard({ shop, index, selected, onHover, onSelect, onShowOnMap }) {
       onPointerEnter={warm}
       onTouchStart={warm}
       onFocusCapture={warm}
-      onClick={() => onSelect && onSelect(shop)}
-      style={tilt.style}
-      onMouseMove={tilt.handlers.onMouseMove}
-      onMouseLeave={tilt.handlers.onMouseLeave}
-      className={`dir-sheen group relative flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] bg-[#100e2e] transition-shadow duration-300 hover:shadow-[0_34px_70px_-34px_rgba(106,88,232,0.75)] ${
-        selected ? 'ring-2 ring-[#f6c768]/80' : 'ring-1 ring-white/10 hover:ring-white/20'
+      className={`group relative flex min-w-0 flex-col overflow-hidden rounded-2xl bg-[#0f0d22] transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[0_30px_60px_-30px_rgba(106,88,232,0.7)] ${
+        selected ? 'ring-2 ring-[#f6c768]/80' : 'ring-1 ring-white/[0.08] hover:ring-white/20'
       }`}
     >
       {/* Photos */}
-      <div className="relative aspect-[16/9] w-full overflow-hidden" style={{ background: `linear-gradient(135deg, ${color}, ${BRAND.night})` }}>
+      <div className="relative aspect-[16/10] w-full overflow-hidden" style={{ background: `linear-gradient(135deg, ${color}, ${BRAND.night})` }}>
         {covers.length > 0 && (
           <img
             src={covers[activeImgIndex] || covers[0]}
@@ -253,24 +343,24 @@ function ShopCard({ shop, index, selected, onHover, onSelect, onShowOnMap }) {
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#100e2e] via-[#100e2e]/10 to-black/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0f0d22] via-[#0f0d22]/10 to-black/20" />
 
         <div className="absolute left-3 top-3 z-10 flex flex-wrap items-center gap-1.5">
           {shop.featured && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#f9d784] to-[#f3a953] px-2.5 py-1 text-[11px] font-extrabold text-[#1a1033] shadow-[0_8px_20px_-8px_rgba(243,169,83,0.9)]">
+            <span className="inline-flex items-center gap-1 rounded-md bg-[#f6c768] px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-[#1a1033]">
               <Crown className="h-3 w-3" /> À la une
             </span>
           )}
           {fresh && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-extrabold text-white ring-1 ring-white/25 backdrop-blur">
-              <Sparkles className="h-3 w-3 text-[#f9d784]" /> Nouvelle boutique
+            <span className="inline-flex items-center gap-1 rounded-md bg-emerald-400 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-[#05291b]">
+              <Sparkles className="h-3 w-3" /> Nouveau
             </span>
           )}
         </div>
 
         <div className="absolute right-3 top-3 z-10 flex items-center gap-1.5">
           {shop.distanceKm != null && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-black/50 px-2.5 py-1 text-[11px] font-bold text-white ring-1 ring-white/15 backdrop-blur">
+            <span className="inline-flex items-center gap-1 rounded-md bg-black/55 px-2 py-1 text-[11px] font-bold text-white ring-1 ring-white/15 backdrop-blur">
               <Navigation className="h-3 w-3 text-[#f6c768]" /> {formatDistance(shop.distanceKm)}
             </span>
           )}
@@ -279,7 +369,7 @@ function ShopCard({ shop, index, selected, onHover, onSelect, onShowOnMap }) {
             onClick={handleShare}
             title="Partager cette boutique"
             aria-label={copied ? 'Lien copié' : `Partager la boutique ${shop.shop_name}`}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-black/45 text-white ring-1 ring-white/15 backdrop-blur transition hover:bg-black/75"
+            className="flex h-9 w-9 items-center justify-center rounded-lg bg-black/45 text-white ring-1 ring-white/15 backdrop-blur transition hover:bg-black/75"
           >
             {copied ? <Check className="h-4 w-4 text-emerald-300" /> : <Share2 className="h-4 w-4" />}
           </button>
@@ -287,13 +377,13 @@ function ShopCard({ shop, index, selected, onHover, onSelect, onShowOnMap }) {
 
         {covers.length > 1 && (
           <>
-            <button type="button" onClick={step(-1)} aria-label="Photo précédente" className="absolute left-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white opacity-0 ring-1 ring-white/15 backdrop-blur transition hover:bg-black/80 group-hover:opacity-100 focus-visible:opacity-100">
+            <button type="button" onClick={step(-1)} aria-label="Photo précédente" className="absolute left-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg bg-black/50 text-white opacity-0 ring-1 ring-white/15 backdrop-blur transition hover:bg-black/80 group-hover:opacity-100 focus-visible:opacity-100">
               <ChevronLeft className="h-4 w-4" />
             </button>
-            <button type="button" onClick={step(1)} aria-label="Photo suivante" className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white opacity-0 ring-1 ring-white/15 backdrop-blur transition hover:bg-black/80 group-hover:opacity-100 focus-visible:opacity-100">
+            <button type="button" onClick={step(1)} aria-label="Photo suivante" className="absolute right-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg bg-black/50 text-white opacity-0 ring-1 ring-white/15 backdrop-blur transition hover:bg-black/80 group-hover:opacity-100 focus-visible:opacity-100">
               <ChevronRight className="h-4 w-4" />
             </button>
-            <div className="absolute bottom-2 right-3 z-10 flex items-center gap-1">
+            <div className="absolute bottom-1 right-3 z-10 flex items-center gap-1">
               {covers.map((_, i) => (
                 <button
                   key={i}
@@ -311,103 +401,71 @@ function ShopCard({ shop, index, selected, onHover, onSelect, onShowOnMap }) {
       </div>
 
       {/* Contenu */}
-      <div className="relative flex flex-1 flex-col px-5 pb-5">
-        <div className="-mt-8 mb-3 flex items-end justify-between gap-3">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl text-2xl font-extrabold text-white shadow-[0_16px_30px_-12px_rgba(0,0,0,0.8)] ring-4 ring-[#100e2e]" style={{ background: color }}>
-            {shop.logo_url ? (
-              <img src={shop.logo_url} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
-            ) : (
-              shop.shop_name.charAt(0).toUpperCase()
-            )}
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
+        <div className="flex items-center gap-3">
+          <ShopAvatar shop={shop} />
+          <div className="min-w-0 flex-1">
+            <h3 className="truncate text-[16px] font-black uppercase tracking-[-0.01em] text-white">
+              {/* Lien étiré : toute la carte ouvre la vitrine */}
+              <Link to={shopUrl} className="outline-none before:absolute before:inset-0 before:rounded-2xl before:content-[''] focus-visible:before:ring-2 focus-visible:before:ring-[#f6c768]">
+                {shop.shop_name}
+              </Link>
+            </h3>
+            <p className="mt-0.5 flex items-center gap-1 truncate text-xs font-semibold text-white/50">
+              <MapPinned className="h-3.5 w-3.5 shrink-0 text-[#aea6f7]" /> <span className="truncate">{shopPlace(shop)}</span>
+            </p>
           </div>
-          {shop.rating > 0 ? (
-            <span className="mb-1 inline-flex items-center gap-1 rounded-full bg-[#f6c768]/10 px-2.5 py-1 text-xs font-bold text-[#f9d784] ring-1 ring-[#f6c768]/25">
-              <Star className="h-3 w-3 fill-current" />
-              {Number(shop.rating).toFixed(1).replace('.', ',')}
-              <span className="font-normal text-[#f9d784]/60">· {shop.reviews_count} avis</span>
+          {shop.rating > 0 && (
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-[#f6c768]/10 px-2 py-1 text-xs font-bold text-[#f9d784] ring-1 ring-[#f6c768]/25" title={`${shop.reviews_count} avis`}>
+              <Star className="h-3 w-3 fill-current" /> {ratingText(shop)}
             </span>
-          ) : null}
+          )}
         </div>
 
-        <Link to={shopUrl} onClick={stop} className="group/title block">
-          <h3 className="text-lg font-bold leading-snug text-white transition-colors group-hover/title:text-[#f9d784]">
-            {shop.shop_name}
-          </h3>
-        </Link>
-        <p className="mt-1 flex items-start gap-1.5 text-xs font-semibold text-[#aea6f7]">
-          <MapPinned className="mt-px h-3.5 w-3.5 shrink-0" />
-          <span className="line-clamp-2">{shopPlace(shop)}</span>
-        </p>
-
-        <p className="mt-3 line-clamp-3 text-[13px] leading-relaxed text-white/60">
-          {summary.text}
-        </p>
+        <p className="mt-3 line-clamp-2 text-[13px] leading-relaxed text-white/55">{summary.text}</p>
 
         {shop.categories?.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-1.5">
-            {shop.categories.slice(0, 3).map((c) => (
-              <span key={c} className="rounded-lg bg-white/[0.06] px-2.5 py-1 text-[11px] font-semibold text-white/70 ring-1 ring-white/[0.08]">
-                {c}
-              </span>
+            {shop.categories.slice(0, 2).map((c) => (
+              <span key={c} className="rounded-md bg-white/[0.06] px-2 py-1 text-[11px] font-semibold text-white/70 ring-1 ring-white/[0.08]">{c}</span>
             ))}
-            {shop.categories.length > 3 && (
-              <span className="rounded-lg px-1.5 py-1 text-[11px] font-semibold text-white/40">+{shop.categories.length - 3}</span>
-            )}
+            {shop.categories.length > 2 && <span className="px-1 py-1 text-[11px] font-semibold text-white/40">+{shop.categories.length - 2}</span>}
           </div>
         )}
 
-        <div className="mt-auto pt-4">
-          <dl className="mb-4 grid grid-cols-2 divide-x divide-white/10 rounded-2xl bg-white/[0.04] text-center ring-1 ring-white/10">
-            <div className="px-2 py-2.5">
-              <dt className="text-[10px] font-bold uppercase tracking-wider text-white/45">Articles</dt>
-              <dd className="mt-0.5 flex items-center justify-center gap-1 font-figures text-sm font-bold text-white">
-                <Package className="h-3.5 w-3.5 text-[#aea6f7]" /> {shop.products_count}
-              </dd>
-            </div>
-            <div className="px-2 py-2.5">
-              <dt className="text-[10px] font-bold uppercase tracking-wider text-white/45">À partir de</dt>
-              <dd className="mt-0.5 font-figures text-sm font-bold text-white">
-                {shop.min_price_fcfa > 0 ? `${fmt(shop.min_price_fcfa)} FCFA` : '—'}
-              </dd>
-            </div>
-          </dl>
-
-          <div className="flex items-center gap-2">
-            <Link
-              to={shopUrl}
-              onClick={stop}
-              className="btn-gold flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-extrabold active:scale-95"
+        <div className="mt-auto flex items-center gap-2 border-t border-white/[0.07] pt-4">
+          <p className="min-w-0 flex-1 text-[13px] leading-tight text-white/55">
+            <span className="block whitespace-nowrap"><span className="font-figures font-bold text-white">{shop.products_count}</span> {plural(shop.products_count, 'article')}</span>
+            {shop.min_price_fcfa > 0 && <span className="mt-0.5 block whitespace-nowrap">dès <span className="font-figures font-bold text-white">{fmt(shop.min_price_fcfa)} F</span></span>}
+          </p>
+          {shop.whatsapp && (
+            <a
+              href={`https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(`Bonjour ${shop.shop_name}, j'ai vu votre boutique sur Jaay ak Jënd !`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Écrire sur WhatsApp"
+              aria-label={`Écrire à ${shop.shop_name} sur WhatsApp`}
+              className={`${ROUND_BTN} bg-emerald-400/10 text-emerald-300 ring-emerald-300/25 hover:bg-emerald-400/20`}
             >
-              Visiter la vitrine <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </Link>
-            {shop.whatsapp && (
-              <a
-                href={`https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(`Bonjour ${shop.shop_name}, j'ai vu votre boutique sur Jaay ak Jënd !`)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={stop}
-                title="Écrire sur WhatsApp"
-                aria-label={`Écrire à ${shop.shop_name} sur WhatsApp`}
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-400/10 text-emerald-300 ring-1 ring-emerald-300/25 transition hover:bg-emerald-400/20 active:scale-95"
-              >
-                <WhatsApp className="h-5 w-5" />
-              </a>
-            )}
-            {shop.latitude != null && (
-              <button
-                type="button"
-                onClick={(e) => { e.stopPropagation(); onShowOnMap(shop); }}
-                title="Voir sur la carte"
-                aria-label={`Voir ${shop.shop_name} sur la carte`}
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.06] text-white/80 ring-1 ring-white/10 transition hover:bg-white/10 hover:text-white active:scale-95"
-              >
-                <MapIcon className="h-[18px] w-[18px]" />
-              </button>
-            )}
-          </div>
+              <WhatsApp className="h-5 w-5" />
+            </a>
+          )}
+          {shop.latitude != null && (
+            <button
+              type="button"
+              onClick={(e) => { e.preventDefault(); onShowOnMap(shop); }}
+              title="Voir sur la carte"
+              aria-label={`Voir ${shop.shop_name} sur la carte`}
+              className={`${ROUND_BTN} bg-white/[0.06] text-white/80 ring-white/10 hover:bg-white/10 hover:text-white`}
+            >
+              <MapIcon className="h-[18px] w-[18px]" />
+            </button>
+          )}
+          <span className="pointer-events-none flex h-10 shrink-0 items-center gap-1 rounded-xl bg-white/[0.06] px-3 text-sm font-bold text-white ring-1 ring-white/10 transition-colors duration-300 group-hover:bg-[#f6c768] group-hover:text-[#1a1033] group-hover:ring-transparent" aria-hidden="true">
+            Visiter <ArrowRight className="h-4 w-4" />
+          </span>
         </div>
       </div>
-      {tilt.enabled && <span className="tilt-glare z-20" aria-hidden="true" />}
     </motion.article>
   );
 }
@@ -451,11 +509,6 @@ export default function Directory() {
       const r = el?.getBoundingClientRect();
       if (r && (r.top < 0 || r.bottom > window.innerHeight)) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }, 80);
-  };
-  // Clic sur une fiche : sur grand écran, la carte (toujours visible) suit
-  const selectShop = (shop) => {
-    setSelected(shop);
-    if (isDesktop()) setFocus((f) => ({ shop, n: (f?.n || 0) + 1 }));
   };
 
   useEffect(() => {
@@ -584,6 +637,30 @@ export default function Directory() {
   }, [withDistance, query, category, city, maxDistance, sortBy]);
 
   const featured = useMemo(() => visible.filter((s) => s.featured).slice(0, 6), [visible]);
+  // Cartes flottantes du radar : la boutique la mieux notée et la dernière arrivée (jamais la même)
+  const bestRated = useMemo(() => [...shops].filter((s) => s.rating > 0 && s.reviews_count > 0)
+    .sort((a, b) => b.rating - a.rating || b.reviews_count - a.reviews_count)[0] || null, [shops]);
+  const newest = useMemo(() => [...shops].filter((s) => s.created_at && s.shop_name !== bestRated?.shop_name)
+    .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))[0] || null, [shops, bestRated]);
+  // Catégories les plus représentées : raccourcis sous la recherche
+  const popular = useMemo(() => availableCategories
+    .map((c) => ({ ...c, count: shops.filter((s) => (s.categories || []).includes(c.name)).length }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 4), [availableCategories, shops]);
+  // Suggestions qui défilent dans le champ de recherche (vraies catégories et zones de l'annuaire)
+  const suggestions = useMemo(() => [...popular.map((c) => c.name), ...cities.slice(0, 2).map(([name]) => name)], [popular, cities]);
+  const [hint, setHint] = useState(0);
+  useEffect(() => {
+    if (query || suggestions.length < 2 || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const timer = setInterval(() => setHint((h) => h + 1), 2800);
+    return () => clearInterval(timer);
+  }, [query, suggestions.length]);
+  const placeholder = suggestions.length ? `Rechercher « ${suggestions[hint % suggestions.length]} »…` : 'Boutique, article ou quartier…';
+  const pickCategory = (name) => {
+    setCategory(name);
+    setCity(null);
+    requestAnimationFrame(() => document.getElementById('annuaire-resultats')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  };
   const nearbyCount = me ? visible.filter((s) => s.distanceKm != null && s.distanceKm <= 5).length : null;
 
   const stats = [
@@ -595,33 +672,41 @@ export default function Directory() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#0a0820] font-sans text-white antialiased selection:bg-[#6a58e8]/50">
+      <div className="min-h-screen bg-[#07061a] font-sans text-white antialiased selection:bg-[#6a58e8]/50">
         {/* Barre de navigation supérieure */}
-        <nav className="sticky top-0 z-[600] border-b border-white/[0.08] bg-[#0a0820]/75 backdrop-blur-xl">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-            <Link to="/" aria-label="Jaay ak Jënd, accueil" className="flex items-center transition hover:scale-[1.03]">
-              <Logo variant="dark" markClassName="h-9 w-9" textClassName="text-lg hidden sm:inline" />
-            </Link>
+        <nav className="sticky top-0 z-[600] border-b border-white/[0.07] bg-[#07061a]/85 backdrop-blur-xl" aria-label="Navigation principale">
+          <div className="mx-auto flex h-14 max-w-[1600px] items-center justify-between gap-3 pl-4 pr-2.5 sm:h-[60px] sm:px-5">
+            <div className="flex min-w-0 items-center gap-4">
+              <Link to="/" aria-label="Jaay ak Jënd, accueil" className="flex shrink-0 items-center">
+                <Logo variant="dark" markClassName="h-8 w-8 sm:h-9 sm:w-9" textClassName="text-lg hidden sm:inline sm:text-xl" />
+              </Link>
+              <div className="hidden items-center xl:flex">
+                {[['/', 'Accueil'], ['/#parcours', 'Comment ça marche'], ['/#themes', 'Thèmes'], ['/#tarifs', 'Tarifs']].map(([to, label]) => (
+                  <Link key={to} to={to} className="whitespace-nowrap rounded-lg px-2.5 py-2 text-[14.5px] font-semibold text-white/60 transition-colors hover:text-white">{label}</Link>
+                ))}
+                <span className="whitespace-nowrap rounded-lg px-2.5 py-2 text-[14.5px] font-semibold text-white" aria-current="page">Boutiques près de moi</span>
+              </div>
+            </div>
 
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex items-center gap-2">
               <Link
                 to="/login"
-                className="hidden min-h-10 items-center rounded-full px-4 py-2 text-sm font-bold text-white/70 transition-colors hover:bg-white/[0.06] hover:text-white md:inline-flex"
+                className="hidden whitespace-nowrap rounded-lg bg-white/[0.06] px-4 py-2 text-[14px] font-bold text-white/85 ring-1 ring-white/10 transition-colors hover:bg-white/10 hover:text-white md:inline-flex"
               >
                 Espace marchand
               </Link>
               <Link
                 to="/register"
-                className="btn-gold inline-flex min-h-10 items-center rounded-full px-4 py-2 text-xs font-extrabold sm:text-sm"
+                className="btn-sun inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3.5 py-2 text-[13px] font-extrabold sm:px-4 sm:text-sm"
               >
-                <span className="hidden sm:inline">Vous êtes commerçant ?&nbsp;</span>Créer ma boutique
+                Créer ma boutique <ArrowRight className="hidden h-4 w-4 sm:block" />
               </Link>
             </div>
           </div>
         </nav>
 
         {/* En-tête « nuit de Dakar » : recherche, position et radar des boutiques */}
-        <header className="relative isolate overflow-hidden rounded-b-[2.5rem] px-4 pb-14 pt-10 sm:px-6 md:pb-20 md:pt-16">
+        <header className="relative isolate overflow-hidden px-4 pb-14 pt-10 sm:px-6 md:pb-20 md:pt-16">
           <NightBackdrop floor />
 
           <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.08fr_0.92fr]">
@@ -629,7 +714,7 @@ export default function Directory() {
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/[0.06] px-4 py-1.5 text-xs font-bold text-white/80 ring-1 ring-white/15 backdrop-blur"
+                className="mb-5 inline-flex items-center gap-2 rounded-lg bg-white/[0.06] px-3 py-1.5 text-xs font-bold text-white/80 ring-1 ring-white/15 backdrop-blur"
               >
                 <span className="relative flex h-2 w-2">
                   <span className="radar-ping absolute inset-0 rounded-full bg-emerald-400" />
@@ -638,13 +723,13 @@ export default function Directory() {
                 Annuaire officiel Jaay ak Jënd · Sénégal
               </motion.div>
 
-              <h1 className="mb-5 text-[2.6rem] font-extrabold leading-[1.04] tracking-[-0.035em] text-white sm:text-6xl lg:text-[4.1rem]">
+              <h1 className="mb-5 text-balance text-[2.25rem] font-black uppercase leading-[1.06] tracking-[-0.02em] text-white sm:text-[3.4rem] lg:text-[3.9rem]">
                 <BlurWords text="Explorez les boutiques" />{' '}
                 <motion.span
                   initial={{ opacity: 0, y: 18, filter: 'blur(10px)' }}
                   animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                   transition={{ delay: 0.3, duration: 0.8, ease: EASE }}
-                  className="font-editorial text-sunrise inline-block pb-1 pr-1"
+                  className="font-editorial text-sunrise inline-block pb-1 pr-1 normal-case tracking-[-0.02em]"
                 >
                   près de chez vous
                 </motion.span>
@@ -665,14 +750,14 @@ export default function Directory() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.45, ease: EASE, duration: 0.6 }}
-                className="mx-auto flex max-w-2xl flex-col gap-2 rounded-[1.6rem] bg-white/[0.07] p-2 shadow-[0_30px_70px_-30px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.1)] ring-1 ring-white/15 backdrop-blur-xl sm:flex-row lg:mx-0"
+                className="mx-auto flex max-w-2xl flex-col gap-2 rounded-2xl bg-white/[0.06] p-2 shadow-[0_30px_70px_-30px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.1)] ring-1 ring-white/15 backdrop-blur-xl sm:flex-row lg:mx-0"
               >
-                <label className="flex min-w-0 flex-1 items-center gap-3 rounded-[1.15rem] bg-[#0c0a24]/60 px-4 ring-1 ring-white/10 transition focus-within:ring-2 focus-within:ring-[#f6c768]/60">
+                <label className="flex min-w-0 flex-1 items-center gap-3 rounded-xl bg-[#0c0a24]/60 px-4 ring-1 ring-white/10 transition focus-within:ring-2 focus-within:ring-[#f6c768]/60">
                   <Search className="h-5 w-5 shrink-0 text-[#f6c768]" />
                   <input
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Boutique, article ou quartier…"
+                    placeholder={placeholder}
                     aria-label="Rechercher une boutique"
                     className="w-full min-w-0 bg-transparent py-3.5 text-base text-white outline-none placeholder:text-white/40 sm:text-sm"
                   />
@@ -694,10 +779,10 @@ export default function Directory() {
                     type="button"
                     onClick={locate}
                     disabled={locating}
-                    className={`flex min-h-12 flex-1 items-center justify-center gap-2 rounded-[1.15rem] px-5 text-sm font-extrabold transition sm:flex-initial ${
+                    className={`flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl px-5 text-sm font-extrabold transition sm:flex-initial ${
                       me
                         ? 'bg-emerald-400/15 text-emerald-200 ring-1 ring-emerald-300/35 hover:bg-emerald-400/25'
-                        : 'btn-gold'
+                        : 'btn-sun'
                     }`}
                   >
                     {locating ? (
@@ -714,13 +799,38 @@ export default function Directory() {
                       onClick={clearLocation}
                       title="Désactiver ma position"
                       aria-label="Désactiver ma position"
-                      className="flex h-12 w-12 items-center justify-center rounded-[1.15rem] bg-white/[0.06] text-white/70 ring-1 ring-white/10 transition hover:bg-white/10 hover:text-white"
+                      className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/[0.06] text-white/70 ring-1 ring-white/10 transition hover:bg-white/10 hover:text-white"
                     >
                       <X className="h-4 w-4" />
                     </button>
                   )}
                 </div>
               </motion.div>
+
+              {popular.length > 1 && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.55 }}
+                  className="mx-auto mt-4 flex max-w-2xl flex-wrap items-center justify-center gap-2 lg:mx-0 lg:justify-start"
+                >
+                  <span className="mr-0.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-white/40">Populaires</span>
+                  {popular.map((c) => {
+                    const Icon = c.icon;
+                    return (
+                      <button
+                        key={c.id}
+                        type="button"
+                        onClick={() => pickCategory(c.name)}
+                        className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-white/[0.05] px-3 py-1.5 text-xs font-bold text-white/75 ring-1 ring-white/10 transition hover:bg-white/10 hover:text-white"
+                      >
+                        <Icon className="h-3.5 w-3.5 text-[#f6c768]" /> {c.name}
+                        <span className="font-figures text-[11px] text-white/40">{c.count}</span>
+                      </button>
+                    );
+                  })}
+                </motion.div>
+              )}
 
               {locateError && (
                 <p className="mt-3 flex items-center justify-center gap-1.5 text-xs font-semibold text-amber-300 lg:justify-start">
@@ -733,15 +843,16 @@ export default function Directory() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.6, ease: EASE, duration: 0.6 }}
-                className={`mx-auto mt-6 grid max-w-2xl gap-2.5 lg:mx-0 ${stats.length > 3 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'}`}
+                className={`mx-auto mt-6 grid max-w-2xl gap-px overflow-hidden rounded-2xl bg-white/[0.07] ring-1 ring-white/[0.08] backdrop-blur lg:mx-0 ${stats.length > 3 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'}`}
               >
                 {stats.map(({ icon: Icon, value, label, accent }) => (
-                  <div key={label} className="min-w-0 rounded-2xl bg-white/[0.045] px-3 py-3 text-left ring-1 ring-white/10 backdrop-blur sm:px-4">                    <dt className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white/45">
-                      <Icon className={`hidden h-3.5 w-3.5 shrink-0 sm:block ${accent ? 'text-emerald-300' : 'text-[#f6c768]'}`} />
+                  <div key={label} className="min-w-0 bg-[#0f0d22]/95 px-3 py-3.5 text-left sm:px-5">
+                    <dt className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.12em] text-white/45">
+                      <span className={`hidden h-6 w-6 shrink-0 items-center justify-center rounded-md sm:flex ${accent ? 'bg-emerald-400/10 text-emerald-300' : 'bg-[#f6c768]/10 text-[#f6c768]'}`}><Icon className="h-3.5 w-3.5" /></span>
                       <span className="truncate">{label}</span>
                     </dt>
-                    <dd className={`font-editorial mt-1 text-[1.75rem] leading-none ${accent ? 'text-emerald-200' : 'text-white'}`}>
-                      {loading ? '…' : value}
+                    <dd className={`mt-2 font-figures text-[1.9rem] font-bold leading-none tracking-tight ${accent ? 'text-emerald-200' : 'text-white'}`}>
+                      {loading ? '…' : <RollingNumber value={value} />}
                     </dd>
                   </div>
                 ))}
@@ -753,18 +864,24 @@ export default function Directory() {
               initial={{ opacity: 0, scale: 0.92 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.25, duration: 0.9, ease: EASE }}
-              className="hidden min-w-0 lg:block"
+              className="relative hidden min-w-0 lg:block"
             >
               <ShopRadar shops={withDistance} me={me} onPick={showOnMap} />
+              {bestRated && (
+                <RadarCard shop={bestRated} icon={Star} kicker="Mieux notée" detail={`${ratingText(bestRated)} sur 5 · ${bestRated.reviews_count} avis`} className="-left-8 -top-2 2xl:-left-16" delay={1.1} />
+              )}
+              {newest && (
+                <RadarCard shop={newest} icon={Sparkles} kicker="Dernière arrivée" detail={arrivedLabel(newest.created_at)} className="-right-2 bottom-[3%] 2xl:-right-8" delay={1.35} />
+              )}
             </motion.div>
           </div>
         </header>
 
         {/* Section Principale */}
-        <main className="relative mx-auto max-w-7xl px-4 pb-28 pt-10 sm:px-6">
+        <main id="annuaire-resultats" className="relative mx-auto max-w-7xl scroll-mt-16 px-4 pb-28 pt-10 sm:px-6">
           {/* Quartiers populaires & Rayon GPS */}
           {(me || cities.length > 1 || availableCategories.length > 0) && (
-            <div className="mb-8 space-y-3 rounded-[1.75rem] bg-white/[0.03] p-3 ring-1 ring-white/[0.08] sm:p-4">
+            <div className="mb-12 space-y-3 rounded-2xl bg-[#0f0d22] p-3 ring-1 ring-white/[0.08] sm:p-4">
               {/* Filtre par rayon si géolocalisé */}
               {me && (
                 <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-hide">
@@ -776,7 +893,7 @@ export default function Directory() {
                       key={opt.label}
                       type="button"
                       onClick={() => setMaxDistance(opt.value)}
-                      className={`min-h-9 shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${chipClass(maxDistance === opt.value, 'emerald')}`}
+                      className={`min-h-9 shrink-0 rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all ${chipClass(maxDistance === opt.value, 'emerald')}`}
                     >
                       {opt.label}
                     </button>
@@ -793,7 +910,7 @@ export default function Directory() {
                   <button
                     type="button"
                     onClick={() => setCity(null)}
-                    className={`min-h-9 shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${chipClass(city === null)}`}
+                    className={`min-h-9 shrink-0 rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all ${chipClass(city === null)}`}
                   >
                     Toutes <span className="text-[10px] opacity-60">({shops.length})</span>
                   </button>
@@ -802,7 +919,7 @@ export default function Directory() {
                       key={name}
                       type="button"
                       onClick={() => setCity(city === name ? null : name)}
-                      className={`min-h-9 shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${chipClass(city === name)}`}
+                      className={`min-h-9 shrink-0 rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all ${chipClass(city === name)}`}
                     >
                       {name} <span className="text-[10px] opacity-60">({count})</span>
                     </button>
@@ -816,7 +933,7 @@ export default function Directory() {
                   <button
                     type="button"
                     onClick={() => setCategory(null)}
-                    className={`min-h-10 shrink-0 rounded-2xl px-4 py-2 text-xs font-extrabold transition-all ${chipClass(category === null, 'gold')}`}
+                    className={`min-h-10 shrink-0 rounded-lg px-4 py-2 text-xs font-extrabold transition-all ${chipClass(category === null, 'gold')}`}
                   >
                     <span className="flex items-center gap-1.5">
                       <Store className="h-3.5 w-3.5" /> Toutes les catégories
@@ -831,7 +948,7 @@ export default function Directory() {
                         key={c.id}
                         type="button"
                         onClick={() => setCategory(isActive ? null : c.name)}
-                        className={`min-h-10 shrink-0 rounded-2xl px-3.5 py-2 text-xs font-bold transition-all ${chipClass(isActive, 'gold')}`}
+                        className={`min-h-10 shrink-0 rounded-lg px-3.5 py-2 text-xs font-bold transition-all ${chipClass(isActive, 'gold')}`}
                       >
                         <span className="flex items-center gap-1.5">
                           <Icon className="h-3.5 w-3.5" /> {c.name}
@@ -844,21 +961,38 @@ export default function Directory() {
             </div>
           )}
 
+          {/* À la une : grandes photos, légendes en capitales */}
+          {featured.length > 0 && !query && !category && !city && (
+            <section className="mb-14" aria-labelledby="une-titre">
+              <div className="mb-5 flex items-end justify-between gap-4">
+                <h2 id="une-titre" className="flex items-center gap-2.5 text-xl font-black uppercase tracking-[-0.01em] text-white sm:text-2xl">
+                  <Crown className="h-5 w-5 text-[#f6c768]" /> À la une
+                </h2>
+                <span className="text-sm font-semibold text-white/45">{featured.length} {plural(featured.length, 'boutique')} {plural(featured.length, 'recommandée')}</span>
+              </div>
+              <div className="scrollbar-hide -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
+                {featured.slice(0, 3).map((shop) => (
+                  <FeaturedCard key={shop.shop_name} shop={shop} onHover={setSelected} />
+                ))}
+              </div>
+            </section>
+          )}
+
           {/* En-tête de la grille si des boutiques existent */}
           {shops.length > 0 && (
-            <div className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
-              <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-1.5">
-                <h2 className="flex items-baseline gap-2 text-lg font-extrabold text-white sm:text-xl">
-                  <span className="font-editorial text-sunrise text-[2rem] leading-none">{visible.length}</span>
-                  {plural(visible.length, 'boutique')} {plural(visible.length, 'disponible')}
+            <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+              <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1.5">
+                <h2 className="flex items-center gap-2.5 text-xl font-black uppercase tracking-[-0.01em] text-white sm:text-2xl">
+                  {category || city || query ? 'Résultats' : 'Toutes les boutiques'}
+                  <span className="rounded-md bg-white/[0.08] px-2 py-0.5 font-figures text-sm font-bold normal-case tracking-normal text-white/70 ring-1 ring-white/10">{visible.length}</span>
                 </h2>
                 {city && (
-                  <span className="rounded-full bg-[#6a58e8]/20 px-2.5 py-0.5 text-xs font-bold text-[#c3baff] ring-1 ring-[#8a7cf1]/30">
+                  <span className="rounded-md bg-[#6a58e8]/20 px-2.5 py-0.5 text-xs font-bold text-[#c3baff] ring-1 ring-[#8a7cf1]/30">
                     à {city}
                   </span>
                 )}
                 {category && (
-                  <span className="rounded-full bg-[#f6c768]/10 px-2.5 py-0.5 text-xs font-bold text-[#f9d784] ring-1 ring-[#f6c768]/25">
+                  <span className="rounded-md bg-[#f6c768]/10 px-2.5 py-0.5 text-xs font-bold text-[#f9d784] ring-1 ring-[#f6c768]/25">
                     dans {category}
                   </span>
                 )}
@@ -866,7 +1000,7 @@ export default function Directory() {
 
               <div className="flex items-center gap-2.5">
                 {/* Sélecteur de tri */}
-                <div className="flex items-center gap-1.5 rounded-xl bg-white/[0.06] p-1 text-xs ring-1 ring-white/10">
+                <div className="flex items-center gap-1.5 rounded-lg bg-white/[0.06] p-1 text-xs ring-1 ring-white/10">
                   <SlidersHorizontal className="ml-2 h-3.5 w-3.5 text-[#f6c768]" />
                   <select
                     value={sortBy}
@@ -907,41 +1041,14 @@ export default function Directory() {
             </div>
           )}
 
-          {/* Section À la une */}
-          {featured.length > 0 && !query && !category && !city && (
-            <section className="mb-12">
-              <div className="mb-5 flex items-center gap-4">
-                <h3 className="flex shrink-0 items-center gap-2 text-xs font-extrabold uppercase tracking-[0.2em] text-[#f6c768]">
-                  <Crown className="h-4 w-4" /> Boutiques à la une
-                </h3>
-                <span className="h-px flex-1 bg-gradient-to-r from-[#f6c768]/40 via-white/10 to-transparent" />
-              </div>
-
-              <div className="-mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-3 scrollbar-hide sm:mx-0 sm:px-0">
-                {featured.map((shop, i) => (
-                  <div key={shop.shop_name} className="w-[19rem] shrink-0 snap-start sm:w-80">
-                    <ShopCard
-                      shop={shop}
-                      index={i}
-                      selected={selected?.shop_name === shop.shop_name}
-                      onHover={setSelected}
-                      onSelect={selectShop}
-                      onShowOnMap={showOnMap}
-                    />
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
-
           {/* Grille principale & Carte synchronisée */}
           {error ? (
             <EmptyBlock icon={CircleAlert} title="Annuaire indisponible" text={error} />
           ) : loading ? (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {[0, 1, 2].map((i) => (
-                <div key={i} className="overflow-hidden rounded-[1.75rem] bg-white/[0.04] ring-1 ring-white/10">
-                  <div className="aspect-[16/9] animate-pulse bg-white/[0.06]" />
+                <div key={i} className="overflow-hidden rounded-2xl bg-white/[0.04] ring-1 ring-white/10">
+                  <div className="aspect-[16/10] animate-pulse bg-white/[0.06]" />
                   <div className="space-y-3 p-5">
                     <div className="h-4 w-2/3 animate-pulse rounded-full bg-white/[0.08]" />
                     <div className="h-3 w-1/2 animate-pulse rounded-full bg-white/[0.06]" />
@@ -952,7 +1059,7 @@ export default function Directory() {
             </div>
           ) : shops.length === 0 ? (
             /* État vide quand aucune boutique réelle n'a encore publié sa localisation */
-            <div className="relative isolate mx-auto max-w-2xl overflow-hidden rounded-[2.5rem] bg-white/[0.04] p-8 text-center ring-1 ring-white/10 sm:p-12">
+            <div className="relative isolate mx-auto max-w-2xl overflow-hidden rounded-2xl bg-[#0f0d22] p-8 text-center ring-1 ring-white/10 sm:p-12">
               <NightBackdrop />
               <span className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-3xl bg-[#f6c768]/10 text-[#f9d784] ring-1 ring-[#f6c768]/25">
                 <Store className="h-10 w-10" />
@@ -967,15 +1074,15 @@ export default function Directory() {
               <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
                 <Link
                   to="/register"
-                  className="btn-gold inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-extrabold"
+                  className="btn-sun inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-extrabold"
                 >
                   Créer ma boutique gratuitement <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/login"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-white/[0.06] px-6 py-3.5 text-sm font-bold text-white ring-1 ring-white/15 transition hover:bg-white/10"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/[0.06] px-6 py-3.5 text-sm font-bold text-white ring-1 ring-white/15 transition hover:bg-white/10"
                 >
-                  Espace Marchand
+                  Espace marchand
                 </Link>
               </div>
 
@@ -1001,7 +1108,7 @@ export default function Directory() {
             <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
               {/* Colonne Cartes */}
               <div className={`min-w-0 ${mobileView === 'map' ? 'hidden lg:block' : 'block'}`}>
-                <div className="grid gap-6 sm:grid-cols-2">
+                <div className="grid gap-5 sm:grid-cols-2">
                   <AnimatePresence mode="popLayout">
                     {visible.map((shop, i) => (
                       <ShopCard
@@ -1010,7 +1117,6 @@ export default function Directory() {
                         index={i}
                         selected={selected?.shop_name === shop.shop_name}
                         onHover={setSelected}
-                        onSelect={selectShop}
                         onShowOnMap={showOnMap}
                       />
                     ))}
@@ -1046,7 +1152,7 @@ export default function Directory() {
                 whileTap={{ scale: 0.95 }}
                 type="button"
                 onClick={() => setMobileView(mobileView === 'list' ? 'map' : 'list')}
-                className="btn-gold flex items-center gap-2 whitespace-nowrap rounded-full px-5 py-3.5 text-sm font-extrabold"
+                className="btn-sun flex items-center gap-2 whitespace-nowrap rounded-xl px-5 py-3.5 text-sm font-extrabold"
               >
                 {mobileView === 'list' ? (
                   <>
@@ -1064,14 +1170,17 @@ export default function Directory() {
           )}
 
           {/* Bannière d'appel à l'action pour les commerçants */}
-          <section className="relative isolate mt-24 overflow-hidden rounded-[2.5rem] bg-[#0f0c30] px-6 py-14 text-center ring-1 ring-white/10 sm:px-12 sm:py-16">
-            <NightBackdrop floor />
-            <div className="hero-halo pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[320px] w-[320px] rounded-full bg-[conic-gradient(from_90deg,#6a58e8,#f6c768,#ef8f5b,#8a7cf1,#6a58e8)] opacity-25 blur-[90px]" aria-hidden="true" />
-            <span className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#f6c768]/10 text-[#f9d784] ring-1 ring-[#f6c768]/30">
-              <Store className="h-7 w-7" />
+          <section className="relative isolate mt-24 overflow-hidden rounded-2xl bg-[linear-gradient(155deg,#2c2688_0%,#17134d_42%,#0b0a24_100%)] px-6 py-14 text-center ring-1 ring-white/10 sm:px-12 sm:py-16">
+            <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+              <div className="absolute inset-0 bg-[linear-gradient(rgba(174,166,247,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(174,166,247,0.08)_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
+              <div className="absolute -bottom-28 left-1/2 h-64 w-[120%] -translate-x-1/2 rounded-[50%] bg-[#f6c768]/20 blur-3xl" />
+              <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-[#8a7cf1]/40 blur-3xl" />
+            </div>
+            <span className="mx-auto mb-5 inline-flex items-center gap-2 rounded-md bg-black/30 px-2.5 py-1 text-[12px] font-extrabold text-white/85 ring-1 ring-white/15">
+              <span className="rounded bg-[#f6c768] px-1.5 py-px text-[10px] uppercase tracking-wide text-[#1a1033]">Offert</span> Forfait Débutant · 0 F
             </span>
-            <h3 className="mb-4 text-3xl font-extrabold tracking-[-0.03em] text-white sm:text-5xl">
-              Vous tenez un commerce <span className="font-editorial text-sunrise">au Sénégal ?</span>
+            <h3 className="mb-4 text-balance text-[1.9rem] font-black uppercase leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl">
+              Vous tenez un commerce <span className="font-editorial normal-case tracking-[-0.02em] text-sunrise">au Sénégal ?</span>
             </h3>
             <p className="mx-auto mb-8 max-w-xl text-sm leading-relaxed text-white/65 sm:text-base">
               Créez votre vitrine en 2 minutes, acceptez les paiements Wave & Orange Money et faites apparaître
@@ -1079,7 +1188,7 @@ export default function Directory() {
             </p>
             <Link
               to="/register"
-              className="btn-gold inline-flex items-center gap-2 rounded-full px-7 py-4 text-sm font-extrabold"
+              className="btn-sun inline-flex items-center gap-2 rounded-xl px-7 py-4 text-sm font-extrabold"
             >
               Lancer ma boutique gratuitement <ArrowRight className="h-4 w-4" />
             </Link>
@@ -1095,7 +1204,7 @@ function EmptyBlock({ icon: Icon, title, text, cta = false, onReset }) {
     <motion.div
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      className="mx-auto max-w-md rounded-[2.5rem] bg-white/[0.04] px-6 py-12 text-center ring-1 ring-white/10"
+      className="mx-auto max-w-md rounded-2xl bg-[#0f0d22] px-6 py-12 text-center ring-1 ring-white/10"
     >
       <motion.span
         animate={{ y: [0, -6, 0] }}
@@ -1111,7 +1220,7 @@ function EmptyBlock({ icon: Icon, title, text, cta = false, onReset }) {
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-white/[0.06] px-5 py-2.5 text-xs font-bold text-white ring-1 ring-white/15 transition hover:bg-white/10"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/[0.06] px-5 py-2.5 text-xs font-bold text-white ring-1 ring-white/15 transition hover:bg-white/10"
           >
             Réinitialiser les filtres
           </button>
@@ -1119,7 +1228,7 @@ function EmptyBlock({ icon: Icon, title, text, cta = false, onReset }) {
         {cta && (
           <Link
             to="/register"
-            className="btn-gold inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-xs font-extrabold"
+            className="btn-sun inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-xs font-extrabold"
           >
             Créer ma boutique <ArrowRight className="h-3.5 w-3.5" />
           </Link>
