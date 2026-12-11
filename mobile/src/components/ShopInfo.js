@@ -148,7 +148,7 @@ export default function ShopInfo({ merchant, contact, socials, rayons, accent, o
         </View>
       </Card>
 
-      <Text style={styles.copy}>© {new Date().getFullYear()} {merchant.shop_name} · Propulsé par SamaBoutik</Text>
+      <Text style={styles.copy}>© {new Date().getFullYear()} {merchant.shop_name} · Propulsé par Jaay ak Jënd</Text>
     </View>
   );
 }

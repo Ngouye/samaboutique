@@ -1,6 +1,6 @@
-# Documentation sécurité de SamaBoutik
+# Documentation sécurité de Jaay ak Jënd
 
-> **Objet** : ce document recense toutes les protections intégrées au projet SamaBoutik. Pour chaque problème trouvé, il indique le risque, la correction, son fonctionnement et les fichiers concernés.
+> **Objet** : ce document recense toutes les protections intégrées au projet Jaay ak Jënd. Pour chaque problème trouvé, il indique le risque, la correction, son fonctionnement et les fichiers concernés.
 >
 > **État au** : 4 octobre 2026
 > **Pour qui** : le propriétaire de la plateforme et tout développeur qui reprendra le projet.
@@ -108,7 +108,7 @@ Gravité : 🔴 critique · 🟠 élevée · 🟡 moyenne
 | 19 | Inscriptions automatisées par des robots | 🟡 | Captcha Cloudflare Turnstile (prêt à activer) | `Turnstile.jsx`, `Login.jsx`, `Register.jsx` |
 | 20 | Mots de passe trop courts (6 caractères) | 🟡 | 8 caractères minimum + indicateur de robustesse | `Register.jsx`, `ResetPassword.jsx`, `AuthUI.jsx` |
 | 21 | Ancienne route d'avis insérant des données avec la clé `service_role` sans aucun contrôle | 🟠 | Route supprimée | `server/routes/reviews.js` |
-| 22 | API appelable depuis n'importe quel site | 🟡 | CORS limité aux adresses de SamaBoutik | `server/index.js` |
+| 22 | API appelable depuis n'importe quel site | 🟡 | CORS limité aux adresses de Jaay ak Jënd | `server/index.js` |
 
 ---
 
@@ -322,7 +322,7 @@ Voir [section 4.10](#410-serveur-de-paiement-express) : 10 créations de paiemen
 
 ### 4.9 Protection dans le navigateur (Vercel)
 
-**Risque.** Sans en-têtes de sécurité, un site malveillant pouvait afficher SamaBoutik dans un cadre invisible pour piéger les marchands (attaque dite « clickjacking »). Rien ne limitait non plus les sources de code exécutées par la page.
+**Risque.** Sans en-têtes de sécurité, un site malveillant pouvait afficher Jaay ak Jënd dans un cadre invisible pour piéger les marchands (attaque dite « clickjacking »). Rien ne limitait non plus les sources de code exécutées par la page.
 
 **Correction** : section `headers` de `vercel.json`, appliquée à toutes les pages.
 

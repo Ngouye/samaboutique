@@ -705,13 +705,13 @@ export default function PublicShop() {
         setProducts(fresh.products.filter((p) => isLive(p)));
         document.title = `${fresh.merchant.shop_name} - Boutique en ligne`;
       } else if (!cached?.merchant) {
-        document.title = 'Boutique introuvable · SamaBoutik';
+        document.title = 'Boutique introuvable · Jaay ak Jënd';
       }
     } catch {
       // Réseau : on garde la vitrine déjà affichée ; sinon, écran « boutique indisponible ».
       if (!cached?.merchant) {
         setLoadError(true);
-        document.title = 'Boutique indisponible · SamaBoutik';
+        document.title = 'Boutique indisponible · Jaay ak Jënd';
       }
     }
     setLoading(false);

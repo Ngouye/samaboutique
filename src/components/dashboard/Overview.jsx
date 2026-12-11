@@ -340,7 +340,7 @@ export default function Overview({
   return (
     <motion.div variants={container} initial="initial" animate="animate" className="@container mx-auto flex max-w-[1240px] flex-col gap-6 md:gap-8">
       {/* Bandeau d'accueil : bordure dorée et violette, la journée en un coup d'œil */}
-      <motion.section variants={rise} className="relative rounded-[2rem] bg-[linear-gradient(125deg,rgba(246,199,104,0.75),rgba(246,199,104,0.12)_32%,rgba(138,124,241,0.18)_62%,rgba(138,124,241,0.7))] p-px shadow-[0_0_70px_-28px_rgba(246,199,104,0.55),0_40px_80px_-40px_rgba(0,0,0,0.9)]">
+      <motion.section variants={rise} className="beam-border relative rounded-[2rem] bg-[linear-gradient(125deg,rgba(246,199,104,0.75),rgba(246,199,104,0.12)_32%,rgba(138,124,241,0.18)_62%,rgba(138,124,241,0.7))] p-px shadow-[0_0_70px_-28px_rgba(246,199,104,0.55),0_40px_80px_-40px_rgba(0,0,0,0.9)]">
         <div className="relative isolate overflow-hidden rounded-[calc(2rem-1px)] bg-[#0f0d28] p-5 text-white md:p-8">
           <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
             <div className="absolute inset-0 bg-[radial-gradient(55%_85%_at_0%_0%,rgba(246,199,104,0.16),transparent_70%),radial-gradient(60%_90%_at_100%_100%,rgba(106,88,232,0.42),transparent_70%)]" />
@@ -377,11 +377,10 @@ export default function Overview({
                       <span className={`flex h-14 w-14 items-center justify-center rounded-2xl transition-transform group-active:scale-95 sm:h-auto sm:w-auto sm:rounded-none sm:bg-transparent sm:shadow-none sm:ring-0 ${q.primary ? 'max-sm:btn-gold' : 'bg-white/[0.08] text-white ring-1 ring-white/15 sm:bg-transparent'}`}>
                         <q.icon className="h-5 w-5 sm:h-4 sm:w-4" />
                       </span>
-                      {/* Libellés : courts sur téléphone, moyens quand les chiffres sont à côté, complets sinon */}
+                      {/* Libellés : courts sur téléphone, sur une seule ligne de boutons ailleurs */}
                       <span className="whitespace-nowrap text-[11px] font-semibold leading-tight text-white/70 sm:text-sm sm:font-bold sm:text-inherit">
                         <span className="sm:hidden">{q.short || q.label}</span>
-                        <span className="hidden sm:inline @min-[1200px]:hidden">{q.mid || q.label}</span>
-                        <span className="hidden @min-[1200px]:inline">{q.label}</span>
+                        <span className="hidden sm:inline" title={q.label}>{q.mid || q.label}</span>
                       </span>
                       {q.external && <ArrowUpRight className="hidden h-3.5 w-3.5 text-white/50 sm:block" />}
                     </Tag>

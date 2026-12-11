@@ -1,4 +1,4 @@
-# Image du serveur SamaBoutik : une seule image pour les deux microservices.
+# Image du serveur Jaay ak Jënd : une seule image pour les deux microservices.
 # Le rôle est choisi au déploiement par la variable SERVICE (« commandes » ou « ia ») ; sans valeur, tout tourne ensemble.
 # Construction (dossier server/ comme contexte) : docker build -t samaboutik-api .
 FROM node:22-alpine

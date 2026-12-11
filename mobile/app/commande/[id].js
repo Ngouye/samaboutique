@@ -77,7 +77,7 @@ export default function OrderScreen() {
     const money = isDeposit(receipt)
       ? `💰 Total : ${total} FCFA\n✅ Acompte payé : ${deposit} FCFA\n💵 Reste à payer à la livraison : ${total - deposit} FCFA`
       : receipt.payment_method === 'MOBILE_MONEY' ? `💰 Total payé en ligne : ${total} FCFA` : `💰 Total à payer à la livraison : ${total} FCFA`;
-    const text = `👋 Bonjour ${shopName},\n\n🛒 Je viens de commander depuis l'application SamaBoutik (Réf : ${ref}).\n\n📦 Produits :\n${items}\n\n${money}\n\n📍 ${receipt.customer_name} · ${receipt.customer_phone}\n🏠 ${receipt.customer_address} (${receipt.delivery_zone})`;
+    const text = `👋 Bonjour ${shopName},\n\n🛒 Je viens de commander depuis l'application Jaay ak Jënd (Réf : ${ref}).\n\n📦 Produits :\n${items}\n\n${money}\n\n📍 ${receipt.customer_name} · ${receipt.customer_phone}\n🏠 ${receipt.customer_address} (${receipt.delivery_zone})`;
     Linking.openURL(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`);
   };
 

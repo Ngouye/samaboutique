@@ -21,6 +21,34 @@ export function useFinePointer() {
   return Boolean(fine) && !reduce;
 }
 
+// Lueur qui suit la souris sur les cartes vitrées (.night-card) : un seul écouteur pour toute la page,
+// qui pose --mx / --my sur la carte survolée (ordinateur seulement, animations autorisées).
+export function useSpotlight() {
+  useEffect(() => {
+    if (!window.matchMedia?.(FINE_POINTER).matches) return undefined;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+    let frame = 0;
+    let last = null;
+    const onMove = (e) => {
+      last = e;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const card = last?.target instanceof Element ? last.target.closest('.night-card') : null;
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${Math.round(last.clientX - r.left)}px`);
+        card.style.setProperty('--my', `${Math.round(last.clientY - r.top)}px`);
+      });
+    };
+    document.addEventListener('pointermove', onMove, { passive: true });
+    return () => {
+      document.removeEventListener('pointermove', onMove);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+}
+
 // Inclinaison 3D qui suit le curseur (cartes). À poser sur un élément motion.* :
 //   const tilt = useTilt(); <motion.div style={tilt.style} {...tilt.handlers}>
 export function useTilt({ max = 7, glare = true } = {}) {

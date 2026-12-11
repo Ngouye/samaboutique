@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "SamaBoutik",
+    "name": "Jaay ak Jënd",
     "slug": "samaboutik",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -11,7 +11,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#ffffff",
+        "backgroundColor": "#12103a",
         "foregroundImage": "./assets/android-icon-foreground.png"
       }
     },
@@ -29,7 +29,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "SamaBoutik utilise votre position pour afficher les boutiques autour de vous."
+          "locationWhenInUsePermission": "Jaay ak Jënd utilise votre position pour afficher les boutiques autour de vous."
         }
       ]
     ],

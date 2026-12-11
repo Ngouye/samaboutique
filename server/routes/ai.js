@@ -72,7 +72,7 @@ const ProductSheet = z.object({
   features: z.array(z.object({ name: z.string(), value: z.string() })),
 });
 
-const SYSTEM_PROMPT = `Tu rédiges des fiches produits pour des boutiques en ligne au Sénégal (plateforme SamaBoutik). À partir de la photo d'un produit, et parfois d'une indication du commerçant, tu remplis la fiche en français. Le commerçant relit la fiche avant de la publier.
+const SYSTEM_PROMPT = `Tu rédiges des fiches produits pour des boutiques en ligne au Sénégal (plateforme Jaay ak Jënd). À partir de la photo d'un produit, et parfois d'une indication du commerçant, tu remplis la fiche en français. Le commerçant relit la fiche avant de la publier.
 
 Règles :
 - Décris seulement ce qui se voit sur la photo ou ce que le commerçant indique. N'invente ni marque, ni matière, ni taille, ni caractéristique technique : quand une information n'est pas certaine, laisse sa valeur vide.

@@ -112,7 +112,7 @@ export function receiptText(order, shopName) {
   const fmtF = (v) => `${String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} F`;
   const date = new Date(order?.created_at || Date.now()).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
   return [
-    `🧾 Commande SamaBoutik · ${shopName}`,
+    `🧾 Commande Jaay ak Jënd · ${shopName}`,
     `N° ${ref} · ${date}`,
     '',
     ...items.map((it) => `• ${it.quantity} × ${it.name} — ${fmtF(it.price * it.quantity)}`),

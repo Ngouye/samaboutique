@@ -28,7 +28,7 @@ import { SOCIAL_NETWORKS, socialUrl } from '../utils/socialNetworks';
 import SocialBadge from '../components/shop/SocialBadge';
 import { motion, AnimatePresence } from 'framer-motion';
 import Overview from '../components/dashboard/Overview';
-import { PageHeader, HeaderMeter, PrimaryButton, StatPill, EmptyState, Modal, FilePreview, Toggle, SectionCard, LogoutButton, rise, INPUT, LABEL, EASE } from '../components/dashboard/ui';
+import { PageHeader, HeaderMeter, PrimaryButton, StatPill, EmptyState, Modal, FilePreview, Toggle, SectionCard, LogoutButton, DashboardSkeleton, rise, INPUT, LABEL, EASE } from '../components/dashboard/ui';
 import { NIGHT_CARD as CARD, NIGHT_CHIP } from '../components/night/theme';
 import { ORDER_STATUSES, statusMeta, timeAgo, dayLabel } from '../components/dashboard/status';
 import { fmt } from '../components/dashboard/analytics';
@@ -48,7 +48,7 @@ import AiProductAssistant, { AiTeaser } from '../components/dashboard/AiProductA
 import ProductPoster from '../components/dashboard/ProductPoster';
 import PublishDialog, { VisibilityPicker, VisibilityBadge } from '../components/dashboard/PublishDialog';
 import { productState, visibilityPayload, visibilityChoice, defaultSchedule, scheduleError, toLocalInput, formatSchedule } from '../utils/productVisibility';
-import { celebrate } from '../utils/motion';
+import { celebrate, useSpotlight } from '../utils/motion';
 import RollingNumber from '../components/motion/RollingNumber';
 import Logo from '../components/brand/Logo';
 
@@ -94,6 +94,7 @@ export default function MerchantDashboard() {
   const [uploading, setUploading] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   useAppManifest('/manifest-commercant.webmanifest'); // installée, l'application s'ouvre sur le tableau de bord
+  useSpotlight(); // lueur qui suit la souris sur les cartes
   const [wideScreen, setWideScreen] = useState(isWideScreen);
   const [sidebarOpen, setSidebarOpen] = useState(() => isWideScreen() && sidebarWanted());
   useEffect(() => {
@@ -150,7 +151,9 @@ export default function MerchantDashboard() {
   // Toast Notification
   const [toastMessage, setToastMessage] = useState(null);
   const toastTimer = useRef(null);
+  const [toastMs, setToastMs] = useState(3000); // durée d'affichage (barre du temps restant)
   const showToast = (msg, ms = 3000) => {
+    setToastMs(ms);
     setToastMessage(msg);
     clearTimeout(toastTimer.current);
     toastTimer.current = setTimeout(() => setToastMessage(null), ms);
@@ -197,9 +200,9 @@ export default function MerchantDashboard() {
     playNotificationSound();
     setFreshOrderIds((list) => [...list, ...arrived.map((o) => o.id)]);
     const first = arrived[0];
-    setToastMessage(arrived.length > 1
+    showToast(arrived.length > 1
       ? `${arrived.length} nouvelles commandes !`
-      : `Nouvelle commande : ${first.customer_name} · ${fmt(first.total_amount_fcfa)} F`);
+      : `Nouvelle commande : ${first.customer_name} · ${fmt(first.total_amount_fcfa)} F`, 6000);
     const timer = setTimeout(() => setFreshOrderIds((list) => list.filter((id) => !arrived.some((o) => o.id === id))), 6000);
     return () => clearTimeout(timer);
   }, [orders, hasLoaded]);
@@ -1259,20 +1262,39 @@ Merci de votre confiance ! 🙏`;
   );
 
   return (
-    <div className="min-h-screen bg-[#07061a] font-sans text-white selection:bg-[#6a58e8]/40">
-      {/* Message de confirmation (au-dessus de la barre d'onglets sur téléphone) */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-24 z-[100] flex justify-center px-4 xl:inset-x-auto xl:bottom-6 xl:right-6">
+    <div className="isolate min-h-screen bg-[#07061a] font-sans text-white selection:bg-[#6a58e8]/40">
+      {/* Fond : halos de nuit qui dérivent lentement, grille qui s'efface */}
+      <div className="dash-ambient" aria-hidden="true">
+        <span className="dash-orb dash-orb-1" />
+        <span className="dash-orb dash-orb-2" />
+        <span className="dash-orb dash-orb-3" />
+        <span className="dash-grid" />
+      </div>
+
+      {/* Message de confirmation (au-dessus de la barre d'onglets sur téléphone) : vitré, avec le temps restant */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-[calc(6.5rem+env(safe-area-inset-bottom))] z-[100] flex justify-center px-4 xl:inset-x-auto xl:bottom-6 xl:right-6">
         <AnimatePresence>
           {toastMessage && (
             <motion.div
-              initial={{ opacity: 0, y: 30, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 30, scale: 0.95 }}
-              className="pointer-events-auto flex items-center gap-3 rounded-2xl bg-[#6a58e8] px-5 py-3.5 text-sm font-semibold text-white shadow-2xl"
+              key={toastMessage}
+              initial={{ opacity: 0, y: 24, scale: 0.96, filter: 'blur(6px)' }}
+              animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+              exit={{ opacity: 0, y: 16, scale: 0.97, filter: 'blur(4px)' }}
+              transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+              className="pointer-events-auto relative flex max-w-md items-center gap-3 overflow-hidden rounded-2xl bg-[#16133c] py-3 pl-3 pr-5 text-sm font-semibold text-white shadow-[0_24px_60px_-18px_rgba(0,0,0,0.95)] ring-1 ring-white/[0.12] backdrop-blur-xl"
               role="status"
             >
-              <span className="h-2 w-2 animate-pulse rounded-full bg-brand-400" />
-              {toastMessage}
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#8a7cf1] to-[#5b48dc] shadow-[0_0_18px_-2px_rgba(138,124,241,0.8)]">
+                <Bell className="h-[18px] w-[18px]" />
+              </span>
+              <span className="min-w-0 leading-snug">{toastMessage}</span>
+              <motion.span
+                aria-hidden="true"
+                className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-[#f9d784] via-[#c39bf0] to-[#8a7cf1]"
+                initial={{ width: '100%' }}
+                animate={{ width: '0%' }}
+                transition={{ duration: toastMs / 1000, ease: 'linear' }}
+              />
             </motion.div>
           )}
         </AnimatePresence>
@@ -1298,11 +1320,13 @@ Merci de votre confiance ! 🙏`;
         inert={!sidebarOpen}
       >
         {sidebar}
+        <span className="pointer-events-none absolute inset-y-0 right-0 w-px bg-gradient-to-b from-white/[0.02] via-white/[0.12] to-white/[0.02]" aria-hidden="true" />
       </aside>
 
       {/* Téléphone : barre d'onglets en bas de l'écran */}
-      <nav aria-label="Navigation principale" className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0c0a24]/95 pb-[env(safe-area-inset-bottom)] text-white backdrop-blur-xl xl:hidden">
-        <div className="mx-auto grid max-w-xl grid-cols-5">
+      <nav aria-label="Navigation principale" className="fixed inset-x-3 bottom-[calc(0.6rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-xl rounded-[1.6rem] bg-[#100e2a]/85 px-1 text-white shadow-[0_24px_50px_-14px_rgba(0,0,0,0.95),0_0_0_1px_rgba(255,255,255,0.09)] backdrop-blur-xl xl:hidden">
+        <span className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" aria-hidden="true" />
+        <div className="grid grid-cols-5">
           {MOBILE_TABS.map(({ id, label, icon, iconOn, badge }) => {
             const active = id === 'more' ? (isMobileMenuOpen || inMoreTabs) : (activeTab === id && !isMobileMenuOpen);
             const Icon = active ? iconOn : icon; // onglet ouvert : icône pleine
@@ -1399,8 +1423,10 @@ Merci de votre confiance ! 🙏`;
 
       <div className={`transition-[padding] duration-300 ease-out ${sidebarOpen && wideScreen ? 'md:pl-[252px]' : ''}`}>
         {/* En-tête */}
-        <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-[#07061a]/80 backdrop-blur-xl">
-          <div className="mx-auto flex max-w-[1240px] items-center gap-3 px-4 py-2.5 md:px-8 md:py-3">
+        {/* En-tête : collé en haut sur téléphone, barre vitrée flottante à partir de la tablette */}
+        <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-[#07061a]/80 backdrop-blur-xl md:border-0 md:bg-transparent md:px-8 md:pt-3 md:backdrop-blur-none">
+          <div className="relative mx-auto flex max-w-[1240px] items-center gap-3 px-4 py-2.5 md:rounded-2xl md:bg-[#0e0c27]/75 md:px-3 md:py-2 md:shadow-[0_18px_44px_-22px_rgba(0,0,0,0.95),0_0_0_1px_rgba(255,255,255,0.085)] md:backdrop-blur-xl">
+            <span className="pointer-events-none absolute inset-x-12 top-0 hidden h-px bg-gradient-to-r from-transparent via-white/25 to-transparent md:block" aria-hidden="true" />
             <span className="md:hidden">{shopAvatar('h-9 w-9 text-sm')}</span>
             <button
               type="button"
@@ -1482,8 +1508,10 @@ Merci de votre confiance ! 🙏`;
                 transition={{ duration: 0.2 }}
                 className="lg:hidden"
               >
-                <div className="px-4 pb-3 md:px-8">
-                  <DashboardSearch {...searchProps} autoFocus onClose={() => setMobileSearch(false)} />
+                <div className="px-4 pb-3 md:mx-auto md:max-w-[1240px] md:px-0 md:pb-0 md:pt-2">
+                  <div className="md:rounded-2xl md:bg-[#0e0c27]/90 md:p-2 md:shadow-[0_18px_44px_-22px_rgba(0,0,0,0.95),0_0_0_1px_rgba(255,255,255,0.085)] md:backdrop-blur-xl">
+                    <DashboardSearch {...searchProps} autoFocus onClose={() => setMobileSearch(false)} />
+                  </div>
                 </div>
               </motion.div>
             )}
@@ -1501,9 +1529,7 @@ Merci de votre confiance ! 🙏`;
               className="w-full h-full"
             >
         {loading && !hasLoaded ? (
-          <div className="flex min-h-[50vh] items-center justify-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-2 border-brand-600/20 border-t-brand-600"></div>
-          </div>
+          <DashboardSkeleton />
         ) : activeTab === 'analytics' ? (
           <Overview
             merchant={merchant}
@@ -2258,7 +2284,7 @@ Merci de votre confiance ! 🙏`;
                 </div>
               </SectionCard>
 
-              <SectionCard icon={MapPin} gradient="rose" title="Localisation de la boutique" subtitle="Visible par vous et l'équipe SamaBoutik, et sur la carte publique seulement si vous l'activez">
+              <SectionCard icon={MapPin} gradient="rose" title="Localisation de la boutique" subtitle="Visible par vous et l'équipe Jaay ak Jënd, et sur la carte publique seulement si vous l'activez">
                 {shopLocation ? (
                   <div className="grid gap-5 md:grid-cols-[1.4fr_1fr]">
                     <div className="overflow-hidden rounded-2xl ring-1 ring-white/10">

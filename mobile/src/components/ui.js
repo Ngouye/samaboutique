@@ -10,7 +10,7 @@ import { onColor, shade } from '../lib/format';
 
 const native = Platform.OS !== 'web';
 
-// Dégradé à partir d'une couleur de boutique. Sans couleur propre (indigo SamaBoutik), ou avec une couleur
+// Dégradé à partir d'une couleur de boutique. Sans couleur propre (indigo Jaay ak Jënd), ou avec une couleur
 // trop sombre pour se voir sur le fond nuit, le bouton prend l'or de la plateforme.
 const DEFAULT_ACCENTS = ['#3b2fc9', COLORS.brand, COLORS.brandDeep];
 const tooDark = (hex) => {

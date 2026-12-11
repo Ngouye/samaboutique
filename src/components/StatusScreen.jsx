@@ -1,4 +1,4 @@
-// Écran plein aux couleurs de SamaBoutik : page introuvable, boutique introuvable, chargement impossible.
+// Écran plein aux couleurs de Jaay ak Jënd : page introuvable, boutique introuvable, chargement impossible.
 // actions : [{ label, icon, to } ou { label, icon, onClick }], la première avec primary: true est mise en avant.
 import React from 'react';
 import { Link } from 'react-router-dom';
@@ -38,7 +38,7 @@ export default function StatusScreen({ icon: Icon, code, kicker, title, children
         )}
 
         <header className="mx-auto flex w-full max-w-6xl items-center px-5 py-5 lg:px-8">
-          <Link to="/" aria-label="SamaBoutik, accueil" className="flex items-center transition hover:scale-[1.03]">
+          <Link to="/" aria-label="Jaay ak Jënd, accueil" className="flex items-center transition hover:scale-[1.03]">
             <Logo variant="dark" markClassName="h-9 w-9" textClassName="text-xl" />
           </Link>
         </header>

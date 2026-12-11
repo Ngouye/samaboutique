@@ -730,7 +730,7 @@ export default function DriverDashboard() {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="font-jakarta fixed inset-0 z-[100] overflow-y-auto bg-[#f7f6f2]">
             <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-[560px] -translate-x-1/2 rounded-full bg-brand-100/70 blur-[110px]" aria-hidden="true" />
             <div className="relative mx-auto flex min-h-full max-w-[420px] flex-col px-5 py-6">
-              <a href="/" className="flex w-max items-center self-start" aria-label="SamaBoutik">
+              <a href="/" className="flex w-max items-center self-start" aria-label="Jaay ak Jënd">
                 <Logo markClassName="h-9 w-9" textClassName="text-lg" />
               </a>
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }} className="flex flex-1 flex-col justify-center py-10">

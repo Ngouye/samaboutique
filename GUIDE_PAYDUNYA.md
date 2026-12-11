@@ -1,4 +1,4 @@
-# 🚀 Guide Technique : Intégration de PayDunya dans Samaboutik
+# 🚀 Guide Technique : Intégration de PayDunya dans Jaay ak Jënd
 
 Ce document explique en détail tout ce que nous avons mis en place pour intégrer les paiements PayDunya (avec redistribution automatique) dans votre marketplace. Gardez ce fichier précieusement pour comprendre l'architecture et pouvoir la reproduire !
 

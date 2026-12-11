@@ -382,7 +382,7 @@ function ShopCard({ shop, index, selected, onHover, onSelect, onShowOnMap }) {
             </Link>
             {shop.whatsapp && (
               <a
-                href={`https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(`Bonjour ${shop.shop_name}, j'ai vu votre boutique sur SamaBoutik !`)}`}
+                href={`https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(`Bonjour ${shop.shop_name}, j'ai vu votre boutique sur Jaay ak Jënd !`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={stop}
@@ -459,7 +459,7 @@ export default function Directory() {
   };
 
   useEffect(() => {
-    document.title = 'Boutiques près de chez vous · SamaBoutik';
+    document.title = 'Boutiques près de chez vous · Jaay ak Jënd';
     (async () => {
       try {
         const { data, error: rpcError } = await supabase.rpc('public_shops_directory');
@@ -599,7 +599,7 @@ export default function Directory() {
         {/* Barre de navigation supérieure */}
         <nav className="sticky top-0 z-[600] border-b border-white/[0.08] bg-[#0a0820]/75 backdrop-blur-xl">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-            <Link to="/" aria-label="SamaBoutik, accueil" className="flex items-center transition hover:scale-[1.03]">
+            <Link to="/" aria-label="Jaay ak Jënd, accueil" className="flex items-center transition hover:scale-[1.03]">
               <Logo variant="dark" markClassName="h-9 w-9" textClassName="text-lg hidden sm:inline" />
             </Link>
 
@@ -635,7 +635,7 @@ export default function Directory() {
                   <span className="radar-ping absolute inset-0 rounded-full bg-emerald-400" />
                   <span className="relative h-2 w-2 rounded-full bg-emerald-400" />
                 </span>
-                Annuaire officiel SamaBoutik · Sénégal
+                Annuaire officiel Jaay ak Jënd · Sénégal
               </motion.div>
 
               <h1 className="mb-5 text-[2.6rem] font-extrabold leading-[1.04] tracking-[-0.035em] text-white sm:text-6xl lg:text-[4.1rem]">
@@ -958,7 +958,7 @@ export default function Directory() {
                 <Store className="h-10 w-10" />
               </span>
               <h3 className="mb-3 text-2xl font-extrabold text-white sm:text-3xl">
-                Soyez le premier commerce de votre quartier <span className="font-editorial text-sunrise">sur SamaBoutik !</span>
+                Soyez le premier commerce de votre quartier <span className="font-editorial text-sunrise">sur Jaay ak Jënd !</span>
               </h3>
               <p className="mx-auto mb-8 max-w-lg text-sm leading-relaxed text-white/65 sm:text-base">
                 Les commerçants de Dakar et du Sénégal ajoutent progressivement leur vitrine à l'annuaire. Créez votre boutique en 2 minutes ou activez votre localisation publique depuis vos paramètres marchands.
@@ -980,7 +980,7 @@ export default function Directory() {
               </div>
 
               <div className="mt-8 rounded-2xl bg-white/[0.04] p-4 text-left text-xs ring-1 ring-white/10">
-                <p className="mb-1 font-bold text-white">💡 Vous avez déjà un compte commerçant SamaBoutik ?</p>
+                <p className="mb-1 font-bold text-white">💡 Vous avez déjà un compte commerçant Jaay ak Jënd ?</p>
                 <p className="text-white/60">Rendez-vous dans vos <strong className="text-white/85">Paramètres</strong> pour renseigner vos coordonnées GPS et cocher <em>« Afficher ma boutique dans l'annuaire »</em>.</p>
               </div>
             </div>

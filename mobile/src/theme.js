@@ -59,7 +59,7 @@ const BY_WEIGHT = {
 };
 export const fontFor = (weight) => BY_WEIGHT[String(weight || 400)] || FONTS.regular;
 
-// StyleSheet.create avec la police de SamaBoutik : chaque style de texte (taille ou graisse indiquée)
+// StyleSheet.create avec la police de Jaay ak Jënd : chaque style de texte (taille ou graisse indiquée)
 // reçoit la bonne famille Plus Jakarta Sans selon sa graisse.
 export function sheet(styles) {
   const out = {};

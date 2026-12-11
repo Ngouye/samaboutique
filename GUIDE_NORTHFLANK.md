@@ -1,4 +1,4 @@
-# Maîtriser Northflank pour SamaBoutik
+# Maîtriser Northflank pour Jaay ak Jënd
 
 Ce guide explique **tout ce qui a été mis en place** sur Northflank, **pourquoi**, et **comment le piloter** au quotidien.
 
@@ -46,7 +46,7 @@ Visiteurs ──► Vercel (site)
 
 ## 2. Le vocabulaire de Northflank
 
-| Terme | Ce que c'est | Chez SamaBoutik |
+| Terme | Ce que c'est | Chez Jaay ak Jënd |
 |---|---|---|
 | **Team / compte** | Votre espace Northflank | Compte personnel, offre **Free (Sandbox)** |
 | **Project** | Un regroupement de services, **dans une région** | `Default`, région **Europe - West (Londres)** |
@@ -358,7 +358,7 @@ La plus petite copie toujours allumée coûte environ **12 $/mois** (0,5 vCPU, 1
 - Au moindre problème, on **revient en arrière** : 100 % du trafic retourne à l'ancienne version.
 - La progression est **manuelle** chez Northflank : elle n'avance jamais toute seule.
 
-**Ce qui rend SamaBoutik compatible.**
+**Ce qui rend Jaay ak Jënd compatible.**
 
 - Serveur sans état : rien n'est gardé en mémoire entre deux demandes.
 - Vérifications de santé : le trafic ne va à la nouvelle version que si `/health` répond.

@@ -1,4 +1,4 @@
-// Page de retour après un paiement fait depuis l'application mobile : elle rouvre l'application SamaBoutik.
+// Page de retour après un paiement fait depuis l'application mobile : elle rouvre l'application Jaay ak Jënd.
 import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { LogoMark } from '../components/brand/Logo';
@@ -10,7 +10,7 @@ export default function AppReturn() {
   const cancelled = appReturnStatus(search) === 'annule';
 
   useEffect(() => {
-    document.title = 'Retour à l’application · SamaBoutik';
+    document.title = 'Retour à l’application · Jaay ak Jënd';
     if (target) window.location.replace(target);
   }, [target]);
 
@@ -22,7 +22,7 @@ export default function AppReturn() {
           <>
             <h1 className="mt-5 text-2xl font-extrabold tracking-tight text-ink">{cancelled ? 'Paiement annulé' : 'Paiement terminé'}</h1>
             <p className="mt-2 text-sm leading-relaxed text-stone-500">
-              {cancelled ? 'Aucun montant n’a été prélevé. ' : 'Merci ! '}Retour à l’application SamaBoutik…
+              {cancelled ? 'Aucun montant n’a été prélevé. ' : 'Merci ! '}Retour à l’application Jaay ak Jënd…
             </p>
             <a href={target} className="mt-6 flex w-full items-center justify-center rounded-2xl bg-brand-700 py-4 font-bold text-white shadow-lg shadow-brand-700/25 transition-colors hover:bg-brand-800">
               Ouvrir l’application
@@ -33,7 +33,7 @@ export default function AppReturn() {
           <>
             <h1 className="mt-5 text-2xl font-extrabold tracking-tight text-ink">Lien invalide</h1>
             <p className="mt-2 text-sm text-stone-500">Ce lien de retour n’est pas valide.</p>
-            <Link to="/" className="mt-6 inline-flex rounded-2xl bg-ink px-6 py-3 font-bold text-white">Aller sur SamaBoutik</Link>
+            <Link to="/" className="mt-6 inline-flex rounded-2xl bg-ink px-6 py-3 font-bold text-white">Aller sur Jaay ak Jënd</Link>
           </>
         )}
       </div>

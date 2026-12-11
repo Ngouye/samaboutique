@@ -183,7 +183,7 @@ export function AuthShell({ title, subtitle, headerAction, photo, photoAlt, side
     <div className="font-jakarta grid min-h-screen bg-white lg:grid-cols-[1fr_1.05fr]">
       <main className="flex min-h-screen flex-col px-5 py-5 sm:px-10 lg:px-14">
         <header className="flex items-center justify-between gap-4">
-          <Link to="/" className="flex items-center" aria-label="SamaBoutik, accueil">
+          <Link to="/" className="flex items-center" aria-label="Jaay ak Jënd, accueil">
             <Logo markClassName="h-9 w-9" textClassName="text-xl" />
           </Link>
           {headerAction && <div className="shrink-0 text-sm text-slate-500">{headerAction}</div>}
@@ -198,7 +198,7 @@ export function AuthShell({ title, subtitle, headerAction, photo, photoAlt, side
         </div>
 
         <footer className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
-          <span>© {new Date().getFullYear()} SamaBoutik</span>
+          <span>© {new Date().getFullYear()} Jaay ak Jënd</span>
           <span>Paiements sécurisés par PayDunya</span>
         </footer>
       </main>

@@ -143,7 +143,7 @@ describe('Création du paiement', () => {
     expect((await post('/api/payments/create', order({ merchant_id: '99999999-9999-9999-9999-999999999999' }))).status).toBe(404);
   });
 
-  it('n’autorise que le site SamaBoutik à appeler l’API depuis un navigateur', async () => {
+  it('n’autorise que le site Jaay ak Jënd à appeler l’API depuis un navigateur', async () => {
     const ok = await fetch(`${api}/health`, { headers: { origin: 'https://samaboutik.test' } });
     const pirate = await fetch(`${api}/health`, { headers: { origin: 'https://site-pirate.test' } });
     expect(ok.headers.get('access-control-allow-origin')).toBe('https://samaboutik.test');

@@ -46,7 +46,7 @@ export function createApp({ services = SERVICES } = {}) {
     skip: (req) => req.path === '/api/payments/webhook' || req.path === '/health',
   });
 
-  // Seul le site SamaBoutik peut appeler l'API depuis un navigateur.
+  // Seul le site Jaay ak Jënd peut appeler l'API depuis un navigateur.
   // FRONTEND_URL accepte plusieurs adresses séparées par des virgules.
   const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:5173')
     .split(',')
@@ -79,7 +79,7 @@ export function createApp({ services = SERVICES } = {}) {
 
   // Santé du service (sondes de l'hébergeur)
   app.get('/health', (req, res) => {
-    res.json({ status: 'OK', message: 'Samaboutik API is running', services });
+    res.json({ status: 'OK', message: 'Jaay ak Jënd API is running', services });
   });
 
   // Adresse inconnue

@@ -45,7 +45,7 @@ Sans `SERVICE`, tout tourne ensemble (développement local).
    - Sans carte, la solution de repli est Render (gratuit sans carte). Mais son serveur se met en veille après 15 minutes sans visite, et le premier paiement attend alors 30 à 60 s.
 2. Créer un projet `samaboutik`.
    - **Cible de déploiement** : « Northflank Cloud ». Le navigateur peut le traduire en « Nuage du flanc nord ».
-   - **Région** : la plus proche de Supabase. Pour SamaBoutik, la base est en **Irlande (`eu-west-1`)** : choisir **« Europe - Ouest » (Londres)**, à quelques millisecondes de Dublin.
+   - **Région** : la plus proche de Supabase. Pour Jaay ak Jënd, la base est en **Irlande (`eu-west-1`)** : choisir **« Europe - Ouest » (Londres)**, à quelques millisecondes de Dublin.
    - ⚠️ **La région ne peut plus être changée ensuite.**
 3. Autoriser Northflank à lire le dépôt GitHub `Ngouye/samaboutique`.
 

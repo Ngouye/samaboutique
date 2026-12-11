@@ -20,7 +20,7 @@ export function plain(text) {
 // Initiales d'une boutique sans logo : « Chez Awa » → « CA »
 export const initials = (name) => String(name || '?').trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 
-// Couleur de la boutique (« #c9a24a ») ; l'indigo SamaBoutik si elle manque ou est invalide.
+// Couleur de la boutique (« #c9a24a ») ; l'indigo Jaay ak Jënd si elle manque ou est invalide.
 export const accentOf = (hex, fallback = '#3b2fc9') => (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(String(hex || '')) ? hex : fallback);
 
 // Texte lisible sur une couleur : blanc sur les couleurs foncées, bleu nuit sur les claires (doré, jaune…).

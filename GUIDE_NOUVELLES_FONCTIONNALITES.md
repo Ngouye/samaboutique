@@ -1,4 +1,4 @@
-# Guide : les 3 nouvelles fonctionnalités de SamaBoutik
+# Guide : les 3 nouvelles fonctionnalités de Jaay ak Jënd
 
 1. **Notifications WhatsApp automatiques** : le marchand et le client sont prévenus à chaque étape d'une commande.
 2. **« Boutiques près de moi »** : un annuaire public avec une carte, à l'adresse `/boutiques`.
@@ -62,7 +62,7 @@ Chaque marchand peut couper ses alertes ou celles de ses clients dans **Paramèt
 C'est la solution officielle : aucun risque de blocage du numéro.
 
 1. Créez un compte sur business.facebook.com, puis une application WhatsApp sur developers.facebook.com.
-2. Ajoutez un numéro dédié à SamaBoutik. Récupérez son **Phone number ID** et un **jeton permanent** (utilisateur système).
+2. Ajoutez un numéro dédié à Jaay ak Jënd. Récupérez son **Phone number ID** et un **jeton permanent** (utilisateur système).
 3. Créez les 5 modèles ci-dessous dans WhatsApp Manager (catégorie **Utilitaire**, langue **Français**). Utilisez exactement les noms et l'ordre des variables indiqués, puis attendez leur validation par Meta.
 4. Renseignez `WHATSAPP_PROVIDER=meta`, `WHATSAPP_TOKEN=…` et `WHATSAPP_PHONE_NUMBER_ID=…`.
 
@@ -73,7 +73,7 @@ Client : {{3}} ({{4}})
 Articles : {{5}}
 Total : {{6}} — {{7}}
 Livraison : {{8}}
-Gérez-la depuis votre tableau de bord SamaBoutik.
+Gérez-la depuis votre tableau de bord Jaay ak Jënd.
 ```
 
 **`samaboutik_commande_confirmee`**
@@ -114,7 +114,7 @@ Réglages facultatifs :
 ### Option B — UltraMsg (plus rapide à démarrer)
 UltraMsg relie un numéro WhatsApp ordinaire au serveur par QR code. Les messages partent en texte libre, sans validation de modèles.
 
-1. Créez une instance sur ultramsg.com et scannez le QR code avec le téléphone de SamaBoutik.
+1. Créez une instance sur ultramsg.com et scannez le QR code avec le téléphone de Jaay ak Jënd.
 2. Renseignez `WHATSAPP_PROVIDER=ultramsg`, `ULTRAMSG_INSTANCE_ID=…` et `ULTRAMSG_TOKEN=…`.
 
 ⚠️ Ce n'est pas l'API officielle : WhatsApp peut bloquer un numéro qui envoie beaucoup de messages. Utilisez un numéro dédié et passez à Meta quand le volume grandit.

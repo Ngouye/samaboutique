@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import Svg, { Path } from 'react-native-svg';
-import { LogoMark } from '../src/components/Logo';
+import { LogoMark, Wordmark } from '../src/components/Logo';
 import { Editorial, Glow, GradientButton } from '../src/components/ui';
 import { store } from '../src/lib/storage';
 import { COLORS, GRADIENTS, sheet } from '../src/theme';
@@ -97,7 +97,7 @@ export default function Welcome() {
       </ScrollView>
 
       <View style={[styles.top, { top: insets.top + 12 }]}>
-        <View style={styles.brand}><LogoMark size={26} /><Text style={styles.brandText}>Sama<Text style={{ color: COLORS.brand }}>Boutik</Text></Text></View>
+        <View style={styles.brand}><LogoMark size={26} /><Wordmark style={styles.brandText} /></View>
         <Pressable onPress={finish} hitSlop={10} style={styles.skipButton}><Text style={styles.skip}>Passer</Text></Pressable>
       </View>
 

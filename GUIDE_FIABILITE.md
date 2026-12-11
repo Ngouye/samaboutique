@@ -1,4 +1,4 @@
-# Guide : fiabilité de SamaBoutik
+# Guide : fiabilité de Jaay ak Jënd
 
 Ce chantier ajoute trois protections :
 

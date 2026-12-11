@@ -89,11 +89,28 @@ export function MagicIcon({ icon: Icon, gradient = 'emerald', size = 'md', class
 }
 export const IconBadge = MagicIcon;
 
+// Chargement du tableau de bord : la mise en page apparaît en blocs qui scintillent (pas de roue).
+export function DashboardSkeleton() {
+  return (
+    <div className="mx-auto flex max-w-[1240px] flex-col gap-6 md:gap-8" role="status" aria-busy="true">
+      <span className="sr-only">Chargement du tableau de bord…</span>
+      <div className="skeleton h-[300px] rounded-[2rem] md:h-[330px]" />
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {[0, 1, 2, 3].map((i) => <div key={i} className="skeleton h-28 rounded-[1.35rem]" style={{ animationDelay: `${i * 0.08}s` }} />)}
+      </div>
+      <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="skeleton h-80 rounded-[1.35rem]" />
+        <div className="skeleton h-80 rounded-[1.35rem]" />
+      </div>
+    </div>
+  );
+}
+
 // En-tête de page : bannière « nuit de Dakar » (titre à empattements, sous-titre, actions à droite).
 // Les actions posées dedans utilisent les variantes sombres (PrimaryButton tone="gold", HeaderMeter…).
 export function PageHeader({ title, subtitle, children }) {
   return (
-    <motion.div variants={rise} className="relative isolate mb-6 overflow-hidden rounded-[1.75rem] bg-[#0c0a24] px-6 py-6 text-white shadow-[0_30px_60px_-36px_rgba(12,10,36,0.9)] md:mb-8 md:px-8 md:py-7">
+    <motion.div variants={rise} className="night-card relative isolate mb-6 overflow-hidden rounded-[1.75rem] bg-[#0c0a24] px-6 py-6 text-white shadow-[0_30px_60px_-36px_rgba(12,10,36,0.9)] md:mb-8 md:px-8 md:py-7">
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
         <div className="absolute inset-0 bg-[radial-gradient(55%_120%_at_95%_0%,rgba(106,88,232,0.55),transparent_70%),radial-gradient(40%_90%_at_0%_100%,rgba(246,199,104,0.13),transparent_70%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(174,166,247,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(174,166,247,0.07)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:linear-gradient(to_left,black,transparent_70%)]" />

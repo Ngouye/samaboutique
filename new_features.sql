@@ -3,7 +3,7 @@
 -- et admin_locations.sql. Le script peut être relancé sans risque.
 --
 --  1. Notifications WhatsApp automatiques : chaque événement d'une commande est placé dans
---     une file d'attente (notification_outbox) que le serveur SamaBoutik envoie ensuite.
+--     une file d'attente (notification_outbox) que le serveur Jaay ak Jënd envoie ensuite.
 --  2. Annuaire public « Boutiques près de moi » : uniquement les boutiques qui l'ont accepté.
 --  3. Mots-clés des produits (utilisés par la recherche de la vitrine).
 --  4. Suivi du livreur en direct : position partagée pendant la course, visible par le client.

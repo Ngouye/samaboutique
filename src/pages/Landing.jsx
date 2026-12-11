@@ -4,7 +4,7 @@ import { motion, AnimatePresence, MotionConfig, useInView, useReducedMotion, use
 import {
   ArrowRight, ArrowUpRight, Check, Menu, X, ShieldCheck, Bike, BarChart3, Users, Rocket, Zap, Gem,
   ChevronDown, Banknote, Bell, LayoutDashboard, Store, ShoppingBag, UserRound, ChevronLeft, ChevronRight,
-  Pause, Play, RotateCcw, Calculator, Clock, Package, Truck, Smartphone, Wallet, QrCode, MapPin,
+  Pause, Play, RotateCcw, Calculator, Clock, Package, Truck, Smartphone, Wallet, QrCode, MapPin, Sparkles, Palette,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { QRCodeSVG } from 'qrcode.react';
@@ -25,8 +25,8 @@ import {
 } from '../components/dashboard/icons';
 
 const EASE = [0.16, 1, 0.3, 1];
-// ?v=4 : captures refaites (nouvelles vitrines, tableau de bord de nuit) ; le numéro force les navigateurs à oublier les anciennes.
-const SCREEN = (name) => `/images/landing/screens/${name}.webp?v=4`;
+// ?v=5 : captures refaites (nouveau tableau de bord) ; le numéro force les navigateurs à oublier les anciennes.
+const SCREEN = (name) => `/images/landing/screens/${name}.webp?v=5`;
 const photoSet = (name) => `/images/landing/${name}-640.webp 640w, /images/landing/${name}-1024.webp 1024w, /images/landing/${name}.webp 1400w`;
 
 // Boutiques de démonstration affichées pour chaque thème (captures du vrai produit).
@@ -53,9 +53,9 @@ const PLANS = [
 const ONLINE_COMMISSION_RATE = 0.05;
 
 const FAQ = [
-  { q: 'Combien coûte SamaBoutik ?', a: "Le forfait Débutant est gratuit, sans carte bancaire : vous créez votre boutique et vendez tout de suite. Les forfaits Pro (5 000 F/mois) et Premium (15 000 F/mois) débloquent plus de produits, plus de livreurs et, pour Pro et Premium, la mise en avant dans l'annuaire. Seule commission, quel que soit le forfait : 5 % sur les ventes payées par paiement mobile (Wave, Orange Money, Free Money, Wizall). Le paiement à la livraison est sans commission." },
+  { q: 'Combien coûte Jaay ak Jënd ?', a: "Le forfait Débutant est gratuit, sans carte bancaire : vous créez votre boutique et vendez tout de suite. Les forfaits Pro (5 000 F/mois) et Premium (15 000 F/mois) débloquent plus de produits, plus de livreurs et, pour Pro et Premium, la mise en avant dans l'annuaire. Seule commission, quel que soit le forfait : 5 % sur les ventes payées par paiement mobile (Wave, Orange Money, Free Money, Wizall). Le paiement à la livraison est sans commission." },
   { q: 'Faut-il savoir créer un site internet ?', a: 'Non. Vous choisissez un nom et un thème, ajoutez vos produits avec une photo et un prix depuis votre téléphone, et votre vitrine est en ligne. Vous la partagez par lien, QR code ou sur WhatsApp.' },
-  { q: 'Comment est-ce que je reçois mon argent ?', a: "Pour un paiement mobile (Wave, Orange Money, Free Money ou Wizall), l'argent est reversé automatiquement sur le numéro indiqué dans vos paramètres, moins une commission de 5 %. Pour un paiement à la livraison, votre livreur encaisse directement auprès du client et SamaBoutik ne prélève rien." },
+  { q: 'Comment est-ce que je reçois mon argent ?', a: "Pour un paiement mobile (Wave, Orange Money, Free Money ou Wizall), l'argent est reversé automatiquement sur le numéro indiqué dans vos paramètres, moins une commission de 5 %. Pour un paiement à la livraison, votre livreur encaisse directement auprès du client et Jaay ak Jënd ne prélève rien." },
   { q: 'À quoi sert le code de livraison ?', a: "Chaque commande reçoit un code à 4 chiffres envoyé au client. Le livreur ne peut valider la livraison qu'avec ce code : le colis est remis à la bonne personne." },
   { q: 'Puis-je travailler avec mes propres livreurs ?', a: 'Oui. Vous ajoutez vos livreurs dans votre tableau de bord ; ils se connectent avec leur téléphone, acceptent les courses et partagent leur position pour que le client les suive en direct.' },
   { q: 'Mes clients doivent-ils créer un compte ?', a: 'Non. Ils commandent avec leur nom, leur téléphone et leur adresse, puis suivent leur commande avec leur numéro et leur code de livraison.' },
@@ -114,17 +114,25 @@ function Reveal({ children, delay = 0, className = '' }) {
   );
 }
 
-function SectionTitle({ kicker, title, text, light = false, center = false }) {
+// Titres de section : petite étiquette dorée, grand titre en capitales grasses, mot clé en italique doré.
+const KICKER = 'mb-4 inline-flex items-center gap-2 text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#f6c768]';
+const H2 = 'text-balance text-[2rem] font-black uppercase leading-[1.08] tracking-[-0.02em] text-white sm:text-[3rem] lg:text-[3.5rem]';
+
+function Kicker({ children }) {
+  return <p className={KICKER}><span className="h-1.5 w-1.5 rounded-full bg-[#f6c768] shadow-[0_0_10px_rgba(246,199,104,0.9)]" />{children}</p>;
+}
+
+function SectionTitle({ kicker, title, text, center = false, id }) {
   return (
-    <div className={`max-w-2xl ${center ? 'mx-auto text-center' : ''}`}>
-      <p className={`mb-3 text-sm font-bold uppercase tracking-[0.14em] ${light ? 'text-brand-300' : 'text-brand-700'}`}>{kicker}</p>
-      <h2 className={`text-balance text-[2.1rem] font-extrabold leading-[1.08] tracking-tight sm:text-5xl ${light ? 'text-white' : 'text-ink'}`}>{title}</h2>
-      {text && <p className={`mt-5 text-lg leading-relaxed ${light ? 'text-white/70' : 'text-slate-600'}`}>{text}</p>}
+    <div className={`max-w-3xl ${center ? 'mx-auto text-center' : ''}`}>
+      <Kicker>{kicker}</Kicker>
+      <h2 id={id} className={H2}>{title}</h2>
+      {text && <p className={`mt-5 max-w-2xl text-lg leading-relaxed text-white/60 ${center ? 'mx-auto' : ''}`}>{text}</p>}
     </div>
   );
 }
 
-const Em = ({ children, light = false }) => <span className={`font-editorial ${light ? 'text-brand-300' : 'text-brand-600'}`}>{children}</span>;
+const Em = ({ children }) => <span className="font-editorial normal-case tracking-[-0.02em] text-sunrise">{children}</span>;
 
 // Cadre de téléphone réaliste autour d'une capture du vrai produit.
 function PhoneFrame({ src, alt, className = '', eager = false, children }) {
@@ -145,11 +153,11 @@ function PhoneFrame({ src, alt, className = '', eager = false, children }) {
 // Fenêtre de navigateur autour d'une capture du tableau de bord.
 function BrowserFrame({ children, url = 'samaboutik-nine.vercel.app/dashboard' }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_60px_120px_-50px_color-mix(in_srgb,_var(--color-ink)_55%,_transparent)]">
-      <div className="flex items-center gap-3 border-b border-black/5 bg-[#f4f5f4] px-4 py-3">
+    <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0c0a1f] shadow-[0_60px_120px_-50px_rgba(0,0,0,0.95),0_0_80px_-30px_rgba(106,88,232,0.45)]">
+      <div className="flex items-center gap-3 border-b border-white/[0.06] bg-[#121029] px-4 py-3">
         <span className="flex gap-1.5" aria-hidden="true"><span className="h-3 w-3 rounded-full bg-[#ff5f57]" /><span className="h-3 w-3 rounded-full bg-[#febc2e]" /><span className="h-3 w-3 rounded-full bg-[#28c840]" /></span>
-        <span className="mx-auto flex max-w-sm flex-1 items-center justify-center gap-1.5 rounded-lg bg-white px-3 py-1 text-xs font-medium text-slate-500 ring-1 ring-black/5">
-          <ShieldCheck className="h-3 w-3 text-brand-600" /> {url}
+        <span className="mx-auto flex min-w-0 max-w-sm flex-1 items-center justify-center gap-1.5 rounded-lg bg-white/[0.06] px-3 py-1 text-xs font-medium text-white/55 ring-1 ring-white/10">
+          <ShieldCheck className="h-3 w-3 shrink-0 text-[#f6c768]" /> <span className="truncate">{url}</span>
         </span>
         <span className="w-12" aria-hidden="true" />
       </div>
@@ -181,48 +189,52 @@ function Navbar() {
   ];
   const solid = scrolled || open;
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
-      <div className={`mx-auto max-w-[1240px] rounded-[1.6rem] transition-[background-color,box-shadow] duration-500 ${solid ? 'bg-[#0c0a26]/80 shadow-[0_24px_60px_-28px_rgba(8,6,30,0.9)] ring-1 ring-white/10 backdrop-blur-xl' : 'bg-white/[0.04] ring-1 ring-white/[0.09] backdrop-blur-md'}`}>
-        <nav className="flex h-14 items-center justify-between pl-4 pr-2 sm:h-[60px] sm:pl-5" aria-label="Navigation principale">
-          <div className="flex items-center gap-5">
-            <Link to="/" className="flex items-center" aria-label="SamaBoutik, accueil">
+    <header className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500 ${solid ? 'border-b border-white/[0.07] bg-[#07061a]/85 backdrop-blur-xl' : 'border-b border-transparent bg-gradient-to-b from-[#07061a]/80 to-transparent'}`}>
+      <div className="mx-auto max-w-[1600px]">
+        <nav className="flex h-14 items-center justify-between pl-4 pr-2.5 sm:h-[60px] sm:px-5" aria-label="Navigation principale">
+          <div className="flex min-w-0 items-center gap-3 xl:gap-4">
+            <Link to="/" className="flex shrink-0 items-center" aria-label="Jaay ak Jënd, accueil">
               <Logo variant="dark" markClassName="h-8 w-8 sm:h-9 sm:w-9" textClassName="text-lg sm:text-xl" />
             </Link>
+            <a href="#parcours" onClick={(e) => goTo(e, '#parcours')} className="hidden items-center gap-2 rounded-lg bg-white/[0.06] py-1 pl-2 pr-1.5 text-[13px] font-bold text-white/85 ring-1 ring-white/10 transition-colors hover:bg-white/10 2xl:inline-flex">
+              <Bike className="h-3.5 w-3.5 text-[#f6c768]" /> Suivi en direct
+              <span className="rounded-md bg-[#f6c768]/15 px-1.5 py-0.5 text-[11px] font-extrabold text-[#f6c768]">Nouveau</span>
+            </a>
             <div className="hidden items-center xl:flex">
-              {links.map((l) => <a key={l.href} href={l.href} onClick={(e) => goTo(e, l.href)} className="whitespace-nowrap rounded-full px-2.5 py-2 text-[14.5px] font-semibold text-white/65 transition-colors hover:text-white">{l.label}</a>)}
-              <Link to="/boutiques" className="whitespace-nowrap rounded-full px-2.5 py-2 text-[14.5px] font-semibold text-white/65 transition-colors hover:text-white">Boutiques près de moi</Link>
+              {links.map((l) => <a key={l.href} href={l.href} onClick={(e) => goTo(e, l.href)} className="whitespace-nowrap rounded-lg px-2.5 py-2 text-[14.5px] font-semibold text-white/60 transition-colors hover:text-white">{l.label}</a>)}
+              <Link to="/boutiques" className="whitespace-nowrap rounded-lg px-2.5 py-2 text-[14.5px] font-semibold text-white/60 transition-colors hover:text-white">Boutiques près de moi</Link>
             </div>
           </div>
-          <div className="flex items-center gap-1.5">
-            <InstallAppButton variant="nav" label="Installer l’app" labelClassName="xl:sr-only" className="hidden md:inline-flex xl:px-2.5" />
-            <Link to="/login" className="hidden whitespace-nowrap rounded-full px-4 py-2.5 text-[14.5px] font-semibold text-white/80 transition-colors hover:text-white sm:block">Se connecter</Link>
+          <div className="flex items-center gap-2">
+            <InstallAppButton variant="nav" label="Installer l’app" labelClassName="xl:sr-only" className="hidden !rounded-lg md:inline-flex xl:px-2.5" />
+            <Link to="/login" className="hidden whitespace-nowrap rounded-lg bg-white/[0.06] px-4 py-2 text-[14px] font-bold text-white/85 ring-1 ring-white/10 transition-colors hover:bg-white/10 hover:text-white sm:block">Se connecter</Link>
             <AnimatePresence initial={false}>
               {pastHero && !open && (
                 <motion.span key="cta-mobile" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.2 }} className="sm:hidden">
-                  <Link to="/register" onClick={() => setOpen(false)} className="btn-gold inline-flex whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] font-extrabold">
+                  <Link to="/register" onClick={() => setOpen(false)} className="btn-sun inline-flex whitespace-nowrap rounded-lg px-3.5 py-2 text-[13px] font-extrabold">
                     Commencer
                   </Link>
                 </motion.span>
               )}
             </AnimatePresence>
-            <Link to="/register" className="btn-gold hidden items-center gap-1.5 whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-extrabold sm:inline-flex">
+            <Link to="/register" className="btn-sun hidden items-center gap-1.5 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-extrabold sm:inline-flex">
               Créer ma boutique <ArrowRight className="h-4 w-4" />
             </Link>
-            <button onClick={() => setOpen(!open)} className="rounded-full p-2.5 text-white/80 transition-colors hover:bg-white/10 hover:text-white xl:hidden" aria-label="Menu" aria-expanded={open}>
+            <button onClick={() => setOpen(!open)} className="rounded-lg p-2.5 text-white/80 transition-colors hover:bg-white/10 hover:text-white xl:hidden" aria-label="Menu" aria-expanded={open}>
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </nav>
         <AnimatePresence>
           {open && (
-            <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden xl:hidden">
+            <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden bg-[#07061a]/95 xl:hidden">
               <div className="flex flex-col gap-1 px-3 pb-4">
                 {links.map((l) => <a key={l.href} href={l.href} onClick={(e) => { setOpen(false); goTo(e, l.href); }} className="rounded-xl px-4 py-3 font-semibold text-white/80 hover:bg-white/10 hover:text-white">{l.label}</a>)}
                 <Link to="/boutiques" className="rounded-xl px-4 py-3 font-semibold text-white/80 hover:bg-white/10 hover:text-white">Boutiques près de moi</Link>
                 <InstallAppButton variant="glass" className="mt-2 !py-3 !text-sm" />
                 <div className="mt-3 grid grid-cols-2 gap-2 border-t border-white/10 pt-4">
-                  <Link to="/login" onClick={() => setOpen(false)} className="inline-flex items-center justify-center rounded-full bg-white/5 px-4 py-3 text-sm font-bold text-white ring-1 ring-white/15 hover:bg-white/10">Se connecter</Link>
-                  <Link to="/register" onClick={() => setOpen(false)} className="btn-gold inline-flex items-center justify-center rounded-full px-4 py-3 text-sm font-extrabold">Créer ma boutique</Link>
+                  <Link to="/login" onClick={() => setOpen(false)} className="inline-flex items-center justify-center rounded-xl bg-white/5 px-4 py-3 text-sm font-bold text-white ring-1 ring-white/15 hover:bg-white/10">Se connecter</Link>
+                  <Link to="/register" onClick={() => setOpen(false)} className="btn-sun inline-flex items-center justify-center rounded-xl px-4 py-3 text-sm font-extrabold">Créer ma boutique</Link>
                 </div>
               </div>
             </motion.div>
@@ -299,13 +311,13 @@ function NotificationCycle() {
   const ref = useRef(null);
   const n = NOTIFICATIONS[useTicker(ref, 3400) % NOTIFICATIONS.length];
   return (
-    <div ref={ref} className="w-[236px]">
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div key={n.title} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.35, ease: EASE }} className="flex items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-50 ring-1 ring-black/5">{n.icon}</span>
+    <div ref={ref} className="grid w-[236px]">
+      <AnimatePresence initial={false}>
+        <motion.div key={n.title} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.35, ease: EASE }} className="col-start-1 row-start-1 flex items-center gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white">{n.icon}</span>
           <span className="min-w-0 flex-1">
-            <span className="flex items-baseline justify-between gap-2"><span className="text-[13px] font-bold text-ink">{n.title}</span><span className="shrink-0 text-[10px] text-slate-400">{n.time}</span></span>
-            <span className="block truncate text-xs text-slate-500">{n.text}</span>
+            <span className="flex items-baseline justify-between gap-2"><span className="text-[13px] font-bold text-white">{n.title}</span><span className="shrink-0 text-[10px] text-white/40">{n.time}</span></span>
+            <span className="block truncate text-xs text-white/55">{n.text}</span>
           </span>
         </motion.div>
       </AnimatePresence>
@@ -370,9 +382,7 @@ function FloatCard({ children, className = '', style, delay = 0, dark = false, d
         <motion.div
           animate={reduce ? undefined : { y: [0, -drift, 0] }}
           transition={{ duration: 5.5 + delay * 2, repeat: Infinity, ease: 'easeInOut', delay: delay + 0.8 }}
-          className={`rounded-2xl p-3 ${dark
-            ? 'bg-[#1b1844]/90 text-white shadow-[0_30px_60px_-25px_rgba(0,0,0,0.85)] ring-1 ring-white/15 backdrop-blur-xl'
-            : 'bg-white text-ink shadow-[0_30px_60px_-22px_rgba(5,3,25,0.8)] ring-1 ring-black/5'}`}
+          className={`rounded-2xl p-3 text-white shadow-[0_30px_60px_-25px_rgba(0,0,0,0.9)] ring-1 backdrop-blur-xl ${dark ? 'bg-[#1b1844]/90 ring-white/15' : 'bg-[#15123a]/90 ring-white/20'}`}
         >
           {children}
         </motion.div>
@@ -441,7 +451,7 @@ function Hero({ themeId, setThemeId }) {
   const depth = (layer) => (fine ? layer : undefined);
 
   return (
-    <section onMouseMove={onMove} onMouseLeave={onLeave} className="relative isolate overflow-hidden rounded-b-[2.25rem] bg-[#0a0820] pb-8 pt-28 text-white sm:rounded-b-[3rem] sm:pb-10 lg:rounded-b-[4rem] lg:pt-36">
+    <section onMouseMove={onMove} onMouseLeave={onLeave} className="relative isolate overflow-hidden bg-[#07061a] pb-8 pt-24 text-white sm:pb-10 lg:pt-32">
       {/* Décor : lumières, aurores, sol quadrillé en perspective, grain */}
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
         <div className="absolute inset-0 bg-[radial-gradient(70%_55%_at_78%_0%,rgba(106,88,232,0.55),transparent_70%),radial-gradient(45%_40%_at_4%_12%,rgba(246,199,104,0.16),transparent_70%),radial-gradient(60%_45%_at_50%_108%,rgba(81,64,218,0.4),transparent_70%)]" />
@@ -459,8 +469,8 @@ function Hero({ themeId, setThemeId }) {
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 lg:grid-cols-[1.04fr_1fr] lg:gap-4 lg:px-8">
         <div>
-          <motion.a {...rise3d(0)} href="#parcours" onClick={(e) => goTo(e, '#parcours')} className="group mb-7 inline-flex items-center gap-2.5 rounded-full bg-white/[0.06] py-1 pl-1 pr-3.5 text-sm font-semibold text-white/80 ring-1 ring-white/15 backdrop-blur transition-colors hover:bg-white/10">
-            <span className="btn-gold rounded-full px-2.5 py-0.5 text-xs font-extrabold">Nouveau</span>
+          <motion.a {...rise3d(0)} href="#parcours" onClick={(e) => goTo(e, '#parcours')} className="group mb-7 inline-flex items-center gap-2.5 rounded-lg bg-white/[0.06] py-1 pl-1 pr-3.5 text-sm font-semibold text-white/80 ring-1 ring-white/15 backdrop-blur transition-colors hover:bg-white/10">
+            <span className="btn-gold rounded-md px-2 py-0.5 text-xs font-extrabold">Nouveau</span>
             Suivi des livraisons en direct <ArrowRight className="h-3.5 w-3.5 text-white/50 transition-transform group-hover:translate-x-0.5" />
           </motion.a>
           <h1 className="text-[2.45rem] font-extrabold leading-[0.98] tracking-[-0.045em] sm:text-[4rem] lg:text-[4.3rem] xl:text-[5rem]">
@@ -477,12 +487,12 @@ function Hero({ themeId, setThemeId }) {
           </motion.p>
           <motion.div {...rise3d(0.45)} className="mt-9 flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-start xl:flex-row">
             <Magnetic strength={0.22} className="w-full sm:w-auto">
-              <Link to={registerHref(themeId)} className="btn-gold shine-btn group inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 py-4 text-[15px] font-extrabold">
+              <Link to={registerHref(themeId)} className="btn-sun shine-btn group inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl px-7 py-4 text-[15px] font-extrabold">
                 Créer ma boutique gratuitement <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </Magnetic>
-            <a href="#video" onClick={(e) => { goTo(e, '#video'); window.setTimeout(() => window.dispatchEvent(new Event(PLAY_VIDEO)), 700); }} className="group inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-full bg-white/[0.06] py-2 pl-2 pr-6 text-[15px] font-bold text-white ring-1 ring-white/15 backdrop-blur transition-colors hover:bg-white/10">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink transition-transform group-hover:scale-105"><Play className="h-4 w-4 translate-x-px fill-current" /></span>
+            <a href="#video" onClick={(e) => { goTo(e, '#video'); window.setTimeout(() => window.dispatchEvent(new Event(PLAY_VIDEO)), 700); }} className="group inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-xl bg-white/[0.06] py-2 pl-2 pr-6 text-[15px] font-bold text-white ring-1 ring-white/15 backdrop-blur transition-colors hover:bg-white/10">
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-white text-ink transition-transform group-hover:scale-105"><Play className="h-4 w-4 translate-x-px fill-current" /></span>
               Voir la vidéo
             </a>
           </motion.div>
@@ -540,10 +550,10 @@ function Hero({ themeId, setThemeId }) {
               {/* Cartes en direct */}
               <FloatCard style={depth(near)} delay={0.55} className="-left-1 top-[1%] sm:-left-4">
                 <div className="flex items-center gap-3 pr-1" role="img" aria-label="Paiement Wave reçu : 19 500 francs">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50"><img src="/logos/wave.png" alt="" className="h-5 w-auto" /></span>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white"><img src="/logos/wave.png" alt="" className="h-5 w-auto" /></span>
                   <span>
-                    <span className="block text-[11px] font-semibold text-slate-500">Paiement Wave reçu</span>
-                    <span className="block text-lg font-extrabold leading-tight tracking-tight text-ink">+19 500 F</span>
+                    <span className="block text-[11px] font-semibold text-white/55">Paiement Wave reçu</span>
+                    <span className="block text-lg font-extrabold leading-tight tracking-tight text-white">+19 500 F</span>
                   </span>
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500 text-white"><Check className="h-3.5 w-3.5" strokeWidth={3} /></span>
                 </div>
@@ -619,6 +629,119 @@ function HeroStrip() {
 }
 
 /* ------------------------------------------------------------------ */
+/* Nouveautés : grandes cartes d'images, légendes en capitales          */
+/* ------------------------------------------------------------------ */
+
+const LAUNCHES = [
+  { photo: 'livreur-moto', pos: '55% 50%', title: 'Suivi des livraisons en direct', text: 'Le client suit son livreur sur la carte, jusqu’à sa porte.', href: '#parcours', badge: 'Nouveau' },
+  { photo: 'paiement-mobile', pos: '50% 40%', title: 'Wave, Orange Money, Free Money, Wizall', text: 'Et toujours le paiement à la livraison, sans commission.', href: '#inclus' },
+  { photo: 'rue-dakar', pos: '50% 55%', title: 'Boutiques près de moi', text: 'Votre boutique sur la carte des commerçants de votre quartier.', to: '/boutiques' },
+];
+
+// Lien interne (ancre de la page) ou vers une autre page du site
+function TileLink({ to, href, className, children }) {
+  if (to) return <Link to={to} className={className}>{children}</Link>;
+  return <a href={href} onClick={(e) => goTo(e, href)} className={className}>{children}</a>;
+}
+
+function Launches() {
+  return (
+    <section className="relative pt-12 lg:pt-16" aria-labelledby="nouveautes-titre">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <div className="mb-5 flex items-end justify-between gap-4">
+          <h2 id="nouveautes-titre" className="text-xl font-black uppercase tracking-[-0.01em] text-white sm:text-2xl">Nouveautés</h2>
+          <a href="#produit" onClick={(e) => goTo(e, '#produit')} className="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.06] px-3 py-1.5 text-sm font-bold text-white/80 ring-1 ring-white/10 transition-colors hover:bg-white/10 hover:text-white">
+            Tout voir <ArrowRight className="h-3.5 w-3.5" />
+          </a>
+        </div>
+        <div className="scrollbar-hide -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0">
+          {LAUNCHES.map((l, i) => (
+            <TileLink key={l.title} to={l.to} href={l.href} className="group w-[82vw] max-w-[420px] shrink-0 snap-start outline-none sm:w-auto sm:max-w-none">
+              <span className="relative block aspect-[16/9] overflow-hidden rounded-2xl bg-[#100e24] ring-1 ring-white/[0.08] transition-shadow duration-500 group-hover:ring-white/20 group-focus-visible:ring-4 group-focus-visible:ring-[#f6c768]/60">
+                <img src={`/images/landing/${l.photo}-1024.webp`} srcSet={photoSet(l.photo)} sizes="(min-width: 640px) 34vw, 82vw" alt="" loading="lazy" decoding="async" style={{ objectPosition: l.pos }} className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]" />
+                <span className="absolute inset-0 bg-gradient-to-t from-[#07061a]/70 via-transparent to-transparent" aria-hidden="true" />
+                {l.badge && <span className="absolute left-3 top-3 rounded-md bg-[#f6c768] px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-[#1a1033]">{l.badge}</span>}
+                <span className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-lg bg-black/40 text-white ring-1 ring-white/20 backdrop-blur transition-colors duration-300 group-hover:bg-[#f6c768] group-hover:text-[#1a1033]" aria-hidden="true">
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
+              </span>
+              <span className={`mt-3 block text-[15px] font-black uppercase leading-tight tracking-[-0.01em] ${i === 0 ? 'text-[#f6c768]' : 'text-white'}`}>{l.title}</span>
+              <span className="mt-1 block text-sm leading-snug text-white/50">{l.text}</span>
+            </TileLink>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Offre de départ et outils (carte d'appel + tuiles avec étiquettes)  */
+/* ------------------------------------------------------------------ */
+
+const APP_BADGES = {
+  gold: 'bg-[#f6c768] text-[#1a1033]',
+  indigo: 'bg-[#6a58e8] text-white',
+  green: 'bg-emerald-400 text-[#05291b]',
+  violet: 'bg-[#c9b8ff] text-[#1a1033]',
+};
+const APPS = [
+  { icon: Palette, title: 'Vitrine en ligne', text: '6 thèmes prêts à l’emploi, à votre image', badge: '6 thèmes', tone: 'indigo', href: '#themes' },
+  { icon: Wallet, title: 'Paiement mobile', text: 'Wave, Orange Money, Free Money et Wizall', badge: 'Populaire', tone: 'gold', href: '#inclus' },
+  { icon: Bike, title: 'Livreurs en direct', text: 'Position partagée et code de livraison', badge: 'Nouveau', tone: 'green', href: '#parcours' },
+  { icon: Sparkles, title: 'Assistant IA', text: 'Fiche produit écrite et photo studio', badge: 'IA', tone: 'violet', href: '#produit' },
+  { icon: LayoutDashboard, title: 'Tableau de bord', text: 'Commandes, stock et ventes en direct', href: '#produit' },
+  { icon: MapPin, title: 'Boutiques près de moi', text: 'Votre boutique sur la carte du quartier', badge: 'Gratuit', tone: 'green', to: '/boutiques' },
+];
+
+function StartOffer({ themeId }) {
+  return (
+    <section className="relative py-12 lg:py-16" aria-labelledby="offre-titre">
+      <div className="mx-auto grid max-w-7xl gap-4 px-5 lg:grid-cols-12 lg:px-8">
+        {/* Carte d'appel */}
+        <Reveal className="lg:col-span-5">
+          <div className="relative isolate flex h-full flex-col justify-center overflow-hidden rounded-2xl bg-[linear-gradient(155deg,#2c2688_0%,#17134d_42%,#0b0a24_100%)] p-6 text-center ring-1 ring-white/10 sm:p-9">
+            <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+              <div className="absolute inset-0 bg-[linear-gradient(rgba(174,166,247,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(174,166,247,0.08)_1px,transparent_1px)] bg-[size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
+              <div className="absolute -bottom-24 left-1/2 h-56 w-[120%] -translate-x-1/2 rounded-[50%] bg-[#f6c768]/25 blur-3xl" />
+              <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#8a7cf1]/40 blur-3xl" />
+            </div>
+            <span className="mx-auto inline-flex items-center gap-2 rounded-md bg-black/30 px-2.5 py-1 text-[12px] font-extrabold text-white/85 ring-1 ring-white/15">
+              <span className="rounded bg-[#f6c768] px-1.5 py-px text-[10px] uppercase tracking-wide text-[#1a1033]">Offert</span> Forfait Débutant · 0 F
+            </span>
+            <h2 id="offre-titre" className="mt-5 text-balance text-[1.75rem] font-black uppercase leading-[1] tracking-[-0.02em] sm:text-[2.2rem] lg:text-[2rem] xl:text-[2.3rem]">
+              <span className="text-[#f6c768]">Votre boutique en ligne</span><br />prête en quelques minutes
+            </h2>
+            <p className="mx-auto mt-4 max-w-sm text-[15px] leading-relaxed text-white/65">Sans carte bancaire, sans engagement : ajoutez vos produits depuis votre téléphone et partagez le lien.</p>
+            <div className="mt-7">
+              <Link to={registerHref(themeId)} className="btn-sun group inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-[15px] font-extrabold">
+                Créer ma boutique <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Outils inclus */}
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-7 lg:grid-cols-3">
+          {APPS.map((a, i) => (
+            <Reveal key={a.title} delay={i * 0.04} className="min-w-0">
+              <TileLink to={a.to} href={a.href} className="group relative flex h-full min-h-[150px] flex-col rounded-2xl bg-[#0f0d22] p-4 ring-1 ring-white/[0.07] outline-none transition-[background-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:bg-[#15122e] hover:ring-white/15 focus-visible:ring-2 focus-visible:ring-[#f6c768]/60 sm:p-5">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.06] text-white ring-1 ring-white/10 transition-colors duration-300 group-hover:text-[#f6c768]">
+                  <a.icon className="h-5 w-5" strokeWidth={1.8} />
+                </span>
+                {a.badge && <span className={`absolute right-3 top-3 rounded-md px-1.5 py-0.5 text-[11px] font-extrabold ${APP_BADGES[a.tone]}`}>{a.badge}</span>}
+                <span className="mt-auto block pt-6 text-[15px] font-bold leading-tight text-white sm:text-base">{a.title}</span>
+                <span className="mt-1 block text-[13px] leading-snug text-white/50">{a.text}</span>
+              </TileLink>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Pour chaque commerce                                                 */
 /* ------------------------------------------------------------------ */
 
@@ -652,18 +775,13 @@ function Commerces() {
   const choose = (i) => { setActive(i); setPaused(true); };
 
   return (
-    <section className="relative bg-[#f7f6f2] pb-20 pt-20 lg:pb-28 lg:pt-28" aria-labelledby="commerces-titre">
+    <section className="relative py-16 lg:py-24" aria-labelledby="commerces-titre">
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 lg:flex-row lg:items-end lg:justify-between lg:px-8">
         <Reveal>
-          <div className="max-w-2xl">
-            <p className="mb-3 text-sm font-bold uppercase tracking-[0.14em] text-brand-700">Pour chaque commerce</p>
-            <h2 id="commerces-titre" className="text-balance text-[2.1rem] font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl">
-              Couturiers, épiceries, créatrices : <Em>tout le monde vend</Em>.
-            </h2>
-          </div>
+          <SectionTitle id="commerces-titre" kicker="Pour chaque commerce" title={<>Couturiers, épiceries, créatrices{' '}: <Em>tout le monde vend</Em>.</>} />
         </Reveal>
         <Reveal delay={0.1}>
-          <p className="max-w-sm text-lg leading-relaxed text-slate-600">Au marché, en atelier ou depuis chez vous : votre vitrine se crée en quelques minutes et se partage partout.</p>
+          <p className="max-w-sm text-lg leading-relaxed text-white/60">Au marché, en atelier ou depuis chez vous : votre vitrine se crée en quelques minutes et se partage partout.</p>
         </Reveal>
       </div>
 
@@ -685,7 +803,7 @@ function Commerces() {
                 onFocus={() => choose(i)}
                 aria-expanded={on}
                 style={{ flexGrow: on ? 6 : 1 }}
-                className="group relative min-h-0 min-w-0 basis-0 overflow-hidden rounded-[1.6rem] bg-ink text-left outline-none transition-[flex-grow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:ring-4 focus-visible:ring-brand-400/60"
+                className="group relative min-h-0 min-w-0 basis-0 overflow-hidden rounded-2xl bg-[#100e24] text-left outline-none ring-1 ring-white/[0.07] transition-[flex-grow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:ring-4 focus-visible:ring-brand-400/60"
               >
                 <img
                   src={`/images/landing/${c.photo}-1024.webp`}
@@ -772,21 +890,17 @@ function VideoShowcase() {
     return () => window.removeEventListener(PLAY_VIDEO, onPlay);
   }, []);
   return (
-    <section id="video" className="relative isolate overflow-hidden bg-[#f7f6f2] pb-20 lg:pb-28" aria-labelledby="video-titre">
-      <div className="mx-auto max-w-6xl px-5 lg:px-8">
+    <section id="video" className="relative isolate overflow-hidden pb-16 pt-4 lg:pb-24" aria-labelledby="video-titre">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <Reveal>
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="mb-3 text-sm font-bold uppercase tracking-[0.14em] text-brand-700">La plateforme en vidéo</p>
-            <h2 id="video-titre" className="text-balance text-[2.1rem] font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl">
-              Tout SamaBoutik en <Em>moins de 2 minutes</Em>.
-            </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">De la vitrine à l’argent encaissé : voyez comment vos clients commandent, comment vous êtes prévenu et comment vos livreurs livrent.</p>
-          </div>
+          <SectionTitle center id="video-titre" kicker="La plateforme en vidéo" title={<>Tout Jaay ak Jënd en <Em>moins de 2 minutes</Em>.</>} text="De la vitrine à l’argent encaissé : voyez comment vos clients commandent, comment vous êtes prévenu et comment vos livreurs livrent." />
         </Reveal>
         <Reveal delay={0.1}>
           <div className="relative mt-12">
-            <div className="pointer-events-none absolute -inset-6 -z-10 rounded-[3rem] bg-[conic-gradient(from_120deg,#6a58e8,#f6c768,#ef8f5b,#8a7cf1,#6a58e8)] opacity-35 blur-3xl" aria-hidden="true" />
-            <div className="relative aspect-video overflow-hidden rounded-[1.75rem] bg-[#0a0820] shadow-[0_60px_120px_-50px_rgba(18,16,58,0.7)] ring-1 ring-black/10 sm:rounded-[2.25rem]">
+            <div className="pointer-events-none absolute -inset-8 -z-10 rounded-[3rem] bg-[conic-gradient(from_120deg,#6a58e8,#f6c768,#ef8f5b,#8a7cf1,#6a58e8)] opacity-25 blur-3xl" aria-hidden="true" />
+            {/* Cadre doré épais */}
+            <div className="rounded-[1.9rem] bg-[linear-gradient(135deg,#fbe0a0,#f6c768_35%,#f0ad55_60%,#8a7cf1)] p-[5px] shadow-[0_0_60px_-18px_rgba(246,199,104,0.7)] sm:rounded-[2.4rem] sm:p-2">
+            <div className="relative aspect-video overflow-hidden rounded-[1.6rem] bg-[#0a0820] sm:rounded-[1.9rem]">
               <video
                 ref={videoRef}
                 className="absolute inset-0 h-full w-full object-cover"
@@ -798,16 +912,14 @@ function VideoShowcase() {
                 onEnded={() => setPlaying(false)}
               />
               {!playing && (
-                <button type="button" onClick={play} className="group absolute inset-0 flex items-center justify-center bg-gradient-to-t from-[#0a0820]/55 via-transparent to-transparent sm:items-end sm:pb-[8%]" aria-label="Lire la vidéo de présentation de SamaBoutik (1 minute 47, avec le son)">
-                  <span className="relative flex h-14 w-14 items-center justify-center sm:h-24 sm:w-24">
-                    <span className="absolute inset-0 rounded-full bg-[#f6c768]/40 motion-safe:animate-ping" aria-hidden="true" />
-                    <span className="btn-gold relative flex h-full w-full items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110">
-                      <Play className="h-6 w-6 translate-x-0.5 fill-current sm:h-9 sm:w-9" />
-                    </span>
+                <button type="button" onClick={play} className="group absolute inset-0 flex items-end justify-center bg-gradient-to-t from-[#0a0820]/70 via-transparent to-transparent pb-4 sm:pb-[6%]" aria-label="Lire la vidéo de présentation de Jaay ak Jënd (1 minute 47, avec le son)">
+                  <span className="btn-sun inline-flex items-center gap-2.5 rounded-xl px-4 py-2.5 text-sm font-extrabold transition-transform duration-300 group-hover:scale-[1.04] sm:px-6 sm:py-3.5 sm:text-base">
+                    <Play className="h-4 w-4 fill-current sm:h-5 sm:w-5" /> Regarder la vidéo
                   </span>
-                  <span className="absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-[11px] font-bold text-white backdrop-blur sm:bottom-6 sm:left-6 sm:top-auto sm:px-4 sm:py-2 sm:text-sm">1 min 47 · avec le son et les sous-titres</span>
+                  <span className="absolute left-3 top-3 rounded-lg bg-black/55 px-3 py-1 text-[11px] font-bold text-white backdrop-blur sm:left-6 sm:top-6 sm:px-4 sm:py-2 sm:text-sm">1 min 47 · avec le son et les sous-titres</span>
                 </button>
               )}
+            </div>
             </div>
           </div>
         </Reveal>
@@ -872,7 +984,7 @@ function ProductShowcase() {
   };
 
   return (
-    <section className="overflow-hidden py-20 lg:py-28">
+    <section className="overflow-hidden py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <Reveal><SectionTitle center kicker="Le produit" title={<>Un vrai tableau de bord, <Em>pensé pour le commerce</Em>.</>} text="Commandes en temps réel, chiffre d’affaires, livreurs, stock : tout ce qui compte, au même endroit, sur ordinateur comme sur téléphone." /></Reveal>
 
@@ -891,12 +1003,12 @@ function ProductShowcase() {
                 aria-controls="dash-panel"
                 tabIndex={selected ? 0 : -1}
                 onClick={() => pick(i)}
-                className={`relative inline-flex min-h-11 shrink-0 items-center gap-2 overflow-hidden rounded-full px-4 text-sm font-bold transition-colors ${selected ? 'bg-ink text-white shadow-lg shadow-ink/20' : 'bg-white text-slate-600 ring-1 ring-black/10 hover:text-ink'}`}
+                className={`relative inline-flex min-h-11 shrink-0 items-center gap-2 overflow-hidden rounded-xl px-4 text-sm font-bold transition-colors ${selected ? 'bg-white text-ink shadow-[0_10px_30px_-12px_rgba(255,255,255,0.4)]' : 'bg-white/[0.05] text-white/65 ring-1 ring-white/10 hover:bg-white/[0.09] hover:text-white'}`}
               >
-                <Icon className={`h-4 w-4 ${selected ? 'text-amber-300' : ''}`} /> {v.label}
+                <Icon className={`h-4 w-4 ${selected ? 'text-brand-600' : ''}`} /> {v.label}
                 {selected && !reduce && !picked && (
-                  <span className="absolute inset-x-4 bottom-1 h-[2px] overflow-hidden rounded-full bg-white/15" aria-hidden="true">
-                    <span key={active} className="step-progress block h-full w-full bg-amber-300" style={{ animationDuration: `${DASH_VIEW_MS}ms`, animationPlayState: running ? 'running' : 'paused' }} onAnimationEnd={() => setActive((a) => (a + 1) % count)} />
+                  <span className="absolute inset-x-4 bottom-1 h-[2px] overflow-hidden rounded-full bg-ink/10" aria-hidden="true">
+                    <span key={active} className="step-progress block h-full w-full bg-[#f0ad55]" style={{ animationDuration: `${DASH_VIEW_MS}ms`, animationPlayState: running ? 'running' : 'paused' }} onAnimationEnd={() => setActive((a) => (a + 1) % count)} />
                   </span>
                 )}
               </button>
@@ -912,7 +1024,7 @@ function ProductShowcase() {
           className="relative mx-auto mt-8 max-w-6xl"
         >
           <BrowserFrame>
-            <div id="dash-panel" role="tabpanel" aria-labelledby={`dash-tab-${active}`} className="relative aspect-[16/10] overflow-hidden bg-[#f6f5f1]">
+            <div id="dash-panel" role="tabpanel" aria-labelledby={`dash-tab-${active}`} className="relative aspect-[16/10] overflow-hidden bg-[#07061a]">
               <AnimatePresence initial={false}>
                 <motion.img
                   key={view.id}
@@ -929,8 +1041,8 @@ function ProductShowcase() {
           </div>
         </motion.div>
         <AnimatePresence mode="wait" initial={false}>
-          <motion.p key={view.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.3 }} className="mx-auto mt-6 max-w-xl text-center text-sm font-medium text-slate-600 lg:mt-8 lg:max-w-md xl:max-w-xl">
-            <span className="font-bold text-ink">{view.label} · </span>{view.text}
+          <motion.p key={view.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.3 }} className="mx-auto mt-6 max-w-xl text-center text-sm font-medium text-white/60 lg:mt-8 lg:max-w-md xl:max-w-xl">
+            <span className="font-bold text-white">{view.label} · </span>{view.text}
           </motion.p>
         </AnimatePresence>
         <div className="mx-auto mt-16 grid max-w-5xl gap-6 sm:grid-cols-3">
@@ -941,8 +1053,8 @@ function ProductShowcase() {
           ].map((f, i) => (
             <Reveal key={f.title} delay={i * 0.06}>
               <div className="flex gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700"><f.icon className="h-5 w-5" /></span>
-                <div><p className="font-bold text-ink">{f.title}</p><p className="mt-1 text-sm leading-relaxed text-slate-600">{f.text}</p></div>
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] text-[#f6c768] ring-1 ring-white/10"><f.icon className="h-5 w-5" /></span>
+                <div><p className="font-bold text-white">{f.title}</p><p className="mt-1 text-sm leading-relaxed text-white/55">{f.text}</p></div>
               </div>
             </Reveal>
           ))}
@@ -962,7 +1074,7 @@ function WhatsAppScreen() {
       <div className="absolute inset-0 flex flex-col bg-[#efeae2]">
         <div className="flex items-center gap-2.5 bg-[#075e54] px-4 pb-3 pt-10 text-white">
           <img src="/logos/whatsapp.svg" alt="" className="h-8 w-8 rounded-full bg-white p-1.5" />
-          <div><p className="text-[13px] font-bold">SamaBoutik</p><p className="text-[10px] text-white/70">Notifications de commande</p></div>
+          <div><p className="text-[13px] font-bold">Jaay ak Jënd</p><p className="text-[10px] text-white/70">Notifications de commande</p></div>
         </div>
         <div className="flex-1 space-y-2 p-3">
           <p className="mx-auto w-max rounded-md bg-white/80 px-2 py-0.5 text-[9px] font-semibold text-slate-500">AUJOURD’HUI</p>
@@ -1153,7 +1265,7 @@ function HowItWorks() {
       ref={sectionRef}
       onFocus={(e) => { if (isKeyboardFocus(e.target)) setFocused(true); }}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); }}
-      className="relative isolate overflow-hidden bg-[#0a0820] py-24 text-white lg:py-32"
+      className="relative isolate overflow-hidden bg-[#0a0820] py-20 text-white lg:py-28"
     >
       {/* Décor « nuit de Dakar » */}
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
@@ -1166,13 +1278,13 @@ function HowItWorks() {
 
       <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <Reveal><SectionTitle light kicker="Comment ça marche" title={<>De la commande à l’argent encaissé, <Em light>en 5 étapes</Em>.</>} /></Reveal>
+          <Reveal><SectionTitle kicker="Comment ça marche" title={<>De la commande à l’argent encaissé, <Em>en 5 étapes</Em>.</>} /></Reveal>
           {autoplay && (
             <div className="flex items-center gap-2" role="group" aria-label="Commandes du parcours">
               <span className="mr-2 text-sm font-bold tabular-nums text-white/45">0{active + 1} <span className="text-white/25">/ 0{STEPS.length}</span></span>
-              <button type="button" onClick={() => pick(active - 1)} className="flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.05] ring-1 ring-white/15 transition-colors hover:bg-white/10" aria-label="Étape précédente"><ChevronLeft className="h-5 w-5" /></button>
-              <button type="button" onClick={() => pick(active + 1)} className="flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.05] ring-1 ring-white/15 transition-colors hover:bg-white/10" aria-label="Étape suivante"><ChevronRight className="h-5 w-5" /></button>
-              <button type="button" onClick={() => setMode((m) => (m === 'paused' ? 'forced' : 'paused'))} className="ml-1 inline-flex h-11 items-center gap-2 rounded-full bg-white/[0.05] px-4 text-sm font-bold ring-1 ring-white/15 transition-colors hover:bg-white/10">
+              <button type="button" onClick={() => pick(active - 1)} className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/[0.05] ring-1 ring-white/15 transition-colors hover:bg-white/10" aria-label="Étape précédente"><ChevronLeft className="h-5 w-5" /></button>
+              <button type="button" onClick={() => pick(active + 1)} className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/[0.05] ring-1 ring-white/15 transition-colors hover:bg-white/10" aria-label="Étape suivante"><ChevronRight className="h-5 w-5" /></button>
+              <button type="button" onClick={() => setMode((m) => (m === 'paused' ? 'forced' : 'paused'))} className="ml-1 inline-flex h-11 items-center gap-2 rounded-xl bg-white/[0.05] px-4 text-sm font-bold ring-1 ring-white/15 transition-colors hover:bg-white/10">
                 {mode === 'paused' ? <><Play className="h-4 w-4" /> Lecture</> : <><Pause className="h-4 w-4" /> Pause</>}
               </button>
             </div>
@@ -1285,12 +1397,12 @@ function HowItWorks() {
 function Themes({ themeId, onPick }) {
   const theme = getShopTheme(themeId);
   return (
-    <section className="overflow-hidden py-20 lg:py-28">
+    <section className="overflow-hidden py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <Reveal><SectionTitle kicker="6 thèmes professionnels" title={<>Une vitrine qui <Em>ressemble à votre commerce</Em>.</>} text="Couleurs, police, photo de bannière : chaque thème est prêt à l’emploi. Vous en changez quand vous voulez, et gardez votre couleur de marque." /></Reveal>
           <Reveal delay={0.1}>
-            <Link to={registerHref(themeId)} className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-brand-800">
+            <Link to={registerHref(themeId)} className="btn-sun group inline-flex shrink-0 items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-extrabold">
               Créer ma boutique avec {theme.name} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </Reveal>
@@ -1303,14 +1415,14 @@ function Themes({ themeId, onPick }) {
             <Reveal key={t.id} delay={i * 0.05} className="w-[46vw] max-w-[220px] shrink-0 snap-center lg:w-auto lg:max-w-none">
               <button type="button" role="radio" aria-checked={selected} onClick={() => onPick(t.id)} className="group block w-full text-left">
                 <div className={`transition-transform duration-500 ${selected ? '-translate-y-2' : 'group-hover:-translate-y-1'}`}>
-                  <PhoneFrame src={SCREEN(`vitrine-${t.id}`)} alt={`Vitrine « ${DEMO_SHOPS[t.id]} », thème ${t.name}`} className={selected ? 'ring-4 ring-brand-500 ring-offset-4 ring-offset-white' : ''} />
+                  <PhoneFrame src={SCREEN(`vitrine-${t.id}`)} alt={`Vitrine « ${DEMO_SHOPS[t.id]} », thème ${t.name}`} className={selected ? 'ring-4 ring-[#f6c768] ring-offset-4 ring-offset-[#07061a]' : 'ring-1 ring-white/10'} />
                 </div>
                 <div className="mt-5 flex items-center gap-2">
                   <span className="h-3 w-3 rounded-full" style={{ background: t.accent }} />
-                  <span className="font-bold text-ink">{t.name}</span>
-                  {selected && <Check className="h-4 w-4 text-brand-600" />}
+                  <span className="font-black uppercase tracking-[-0.01em] text-white">{t.name}</span>
+                  {selected && <Check className="h-4 w-4 text-[#f6c768]" />}
                 </div>
-                <p className="mt-0.5 text-sm text-slate-500">{t.idealFor}</p>
+                <p className="mt-0.5 text-sm text-white/50">{t.idealFor}</p>
               </button>
             </Reveal>
           );
@@ -1326,29 +1438,29 @@ function Themes({ themeId, onPick }) {
 
 // Carte de la mosaïque « Tout est inclus ». tone : light (blanc), night (nuit), gold (doré) ou indigo.
 const TILE_TONES = {
-  light: 'bg-white text-ink ring-1 ring-black/[0.06] shadow-[0_1px_0_rgba(255,255,255,0.9)_inset,0_24px_50px_-34px_rgba(18,16,58,0.35)]',
+  light: 'bg-[#0f0d22] text-white ring-1 ring-white/[0.08] shadow-[0_30px_60px_-40px_rgba(0,0,0,0.9)]',
   night: 'bg-[#0f0c2e] text-white ring-1 ring-white/10 shadow-[0_40px_80px_-40px_rgba(15,12,46,0.9)]',
   gold: 'bg-[linear-gradient(145deg,#fbe3a4_0%,#f6c768_40%,#ef9a5c_100%)] text-[#1a1033] shadow-[0_40px_80px_-40px_rgba(239,154,92,0.8)]',
   indigo: 'bg-[linear-gradient(150deg,#5140da_0%,#2a2580_55%,#120f3a_100%)] text-white shadow-[0_40px_80px_-40px_rgba(59,47,201,0.9)]',
 };
 
 function BentoTile({ icon: Icon, kicker, title, text, tone = 'light', big = false, className = '', children }) {
-  const onDark = tone === 'night' || tone === 'indigo';
+  const onDark = tone !== 'gold';
   const chip = {
-    light: 'bg-brand-50 text-brand-700 ring-brand-100',
+    light: 'bg-white/[0.06] text-[#f6c768] ring-white/10',
     night: 'bg-white/10 text-[#f6c768] ring-white/15',
     gold: 'bg-white/40 text-[#1a1033] ring-white/50',
     indigo: 'bg-white/10 text-[#f6c768] ring-white/15',
   }[tone];
   return (
     <Reveal className={`min-w-0 ${className}`}>
-      <SpotlightCard className={`group relative isolate flex h-full flex-col overflow-hidden rounded-[2rem] p-6 transition-[transform,box-shadow] duration-500 hover:-translate-y-1 sm:p-7 ${TILE_TONES[tone]}`}>
+      <SpotlightCard className={`group relative isolate flex h-full flex-col overflow-hidden rounded-2xl p-6 transition-[transform,box-shadow] duration-500 hover:-translate-y-1 sm:p-7 ${TILE_TONES[tone]}`}>
         <div className="flex items-center gap-2.5">
           <span className={`flex h-9 w-9 items-center justify-center rounded-xl ring-1 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 ${chip}`}><Icon className="h-5 w-5" /></span>
-          <span className={`text-[11px] font-extrabold uppercase tracking-[0.16em] ${onDark ? 'text-white/55' : tone === 'gold' ? 'text-[#1a1033]/60' : 'text-slate-400'}`}>{kicker}</span>
+          <span className={`text-[11px] font-extrabold uppercase tracking-[0.16em] ${onDark ? 'text-white/55' : 'text-[#1a1033]/60'}`}>{kicker}</span>
         </div>
         <h3 className={`mt-4 text-balance font-extrabold leading-[1.1] tracking-tight ${big ? 'text-2xl sm:text-[1.9rem]' : 'text-lg sm:text-xl'}`}>{title}</h3>
-        {text && <p className={`mt-2 text-sm leading-relaxed ${onDark ? 'text-white/60' : tone === 'gold' ? 'text-[#1a1033]/75' : 'text-slate-500'}`}>{text}</p>}
+        {text && <p className={`mt-2 text-sm leading-relaxed ${onDark ? 'text-white/60' : 'text-[#1a1033]/75'}`}>{text}</p>}
         {children && <div className="relative mt-5 flex flex-1 flex-col justify-end">{children}</div>}
       </SpotlightCard>
     </Reveal>
@@ -1439,14 +1551,14 @@ function PaymentVisual() {
   const index = picked ?? (tick % PAYMENT_CHOICES.length);
   const choice = PAYMENT_CHOICES[index];
   return (
-    <div ref={ref} className="rounded-[1.5rem] bg-[#f7f6f2] p-3 ring-1 ring-black/[0.05]">
+    <div ref={ref} className="rounded-[1.5rem] bg-white/[0.03] p-3 ring-1 ring-white/[0.07]">
       <ul className="space-y-1.5">
         {PAYMENT_CHOICES.map((m, i) => {
           const on = i === index;
           return (
             <li key={m.id}>
               <button type="button" onClick={() => setPicked(i)} aria-pressed={on}
-                className={`flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition-all duration-300 ${on ? 'bg-white shadow-[0_10px_24px_-14px_rgba(18,16,58,0.45)] ring-2 ring-brand-500' : 'ring-1 ring-transparent hover:bg-white/70'}`}>
+                className={`flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition-all duration-300 ${on ? 'bg-white/[0.08] shadow-[0_10px_24px_-14px_rgba(0,0,0,0.8)] ring-2 ring-[#f6c768]' : 'ring-1 ring-transparent hover:bg-white/[0.05]'}`}>
                 {m.id === 'ON_DELIVERY' ? (
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-brand-700 ring-1 ring-black/5"><DuoTruck className="h-5 w-5" /></span>
                 ) : m.logo ? (
@@ -1455,16 +1567,16 @@ function PaymentVisual() {
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[10px] font-extrabold" style={{ background: m.tint, color: m.ink }} aria-hidden="true">{m.monogram}</span>
                 )}
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-bold text-ink">{m.label}</span>
-                  <span className="block text-[11px] leading-snug text-slate-500">{m.id === 'ON_DELIVERY' ? m.depositSub : m.sub}</span>
+                  <span className="block truncate text-sm font-bold text-white">{m.label}</span>
+                  <span className="block text-[11px] leading-snug text-white/50">{m.id === 'ON_DELIVERY' ? m.depositSub : m.sub}</span>
                 </span>
-                <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full transition-colors ${on ? 'bg-brand-600 text-white' : 'ring-1 ring-slate-300'}`}>{on && <Check className="h-3 w-3" strokeWidth={3.5} />}</span>
+                <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full transition-colors ${on ? 'bg-[#f6c768] text-[#1a1033]' : 'ring-1 ring-white/25'}`}>{on && <Check className="h-3 w-3" strokeWidth={3.5} />}</span>
               </button>
             </li>
           );
         })}
       </ul>
-      <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl bg-ink px-4 py-3 text-white">
+      <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl bg-[#6a58e8] px-4 py-3 text-white">
         <span className="min-w-0 truncate text-sm font-bold">
           {choice.id === 'ON_DELIVERY' ? 'Payer l’acompte · 1 950 F' : `Payer 19 500 F · ${choice.label}`}
         </span>
@@ -1480,29 +1592,24 @@ function Included() {
   const reduce = useReducedMotion();
   const appear = (i, from) => (reduce ? {} : { initial: from, whileInView: { opacity: 1, x: 0, y: 0, scaleY: 1 }, viewport: { once: true }, transition: { duration: 0.55, delay: 0.15 + i * 0.06, ease: EASE } });
   return (
-    <section className="relative isolate overflow-hidden bg-[#f7f6f2] py-24 lg:py-32" aria-labelledby="inclus-titre">
+    <section className="relative isolate overflow-hidden py-16 lg:py-24" aria-labelledby="inclus-titre">
       {/* Décor : lumières douces et trame de points */}
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-        <div className="absolute -left-40 top-24 h-[34rem] w-[34rem] rounded-full bg-brand-300/25 blur-[110px]" />
-        <div className="absolute -right-32 bottom-10 h-[28rem] w-[28rem] rounded-full bg-amber-300/25 blur-[110px]" />
-        <div className="absolute inset-0 bg-[radial-gradient(rgba(18,16,58,0.09)_1px,transparent_1px)] bg-[size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
+        <div className="absolute -left-40 top-24 h-[34rem] w-[34rem] rounded-full bg-brand-600/20 blur-[110px]" />
+        <div className="absolute -right-32 bottom-10 h-[28rem] w-[28rem] rounded-full bg-amber-400/10 blur-[110px]" />
+        <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
       </div>
 
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <Reveal>
-            <div className="max-w-2xl">
-              <p className="mb-3 text-sm font-bold uppercase tracking-[0.14em] text-brand-700">Tout est inclus</p>
-              <h2 id="inclus-titre" className="text-balance text-[2.1rem] font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-[3.6rem]">
-                Les outils d’une grande enseigne, <Em>dans votre poche</Em>.
-              </h2>
-            </div>
+            <SectionTitle id="inclus-titre" kicker="Tout est inclus" title={<>Les outils d’une grande enseigne, <Em>dans votre poche</Em>.</>} />
           </Reveal>
           <Reveal delay={0.1}>
             <div className="flex flex-wrap gap-2 lg:max-w-sm lg:justify-end">
               {['Rapide même en 3G', 'Rien à installer', 'Tout depuis votre téléphone'].map((t) => (
-                <span key={t} className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-bold text-ink ring-1 ring-black/[0.06]">
-                  <Check className="h-4 w-4 text-brand-600" strokeWidth={3} /> {t}
+                <span key={t} className="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.06] px-3.5 py-2 text-sm font-bold text-white/85 ring-1 ring-white/10">
+                  <Check className="h-4 w-4 text-[#f6c768]" strokeWidth={3} /> {t}
                 </span>
               ))}
             </div>
@@ -1548,8 +1655,8 @@ function Included() {
 
           {/* Annuaire */}
           <BentoTile icon={DuoMap} kicker="Boutiques près de moi" title="Visible dans votre quartier." text="Votre boutique apparaît sur la carte des commerçants." className="sm:col-span-2 lg:col-span-4">
-            <div className="relative h-36 overflow-hidden rounded-[1.4rem] bg-[linear-gradient(135deg,#eceaf6,#f4f1e8)] ring-1 ring-black/5" aria-hidden="true">
-              <svg className="absolute inset-0 h-full w-full" viewBox="0 0 320 144" preserveAspectRatio="none" fill="none" stroke="#ffffff" strokeLinecap="round">
+            <div className="relative h-36 overflow-hidden rounded-[1.4rem] bg-[linear-gradient(135deg,#1a1745,#13112e)] ring-1 ring-white/[0.08]" aria-hidden="true">
+              <svg className="absolute inset-0 h-full w-full" viewBox="0 0 320 144" preserveAspectRatio="none" fill="none" stroke="rgba(174,166,247,0.22)" strokeLinecap="round">
                 <path d="M-10 108 C 80 86, 150 132, 330 52" strokeWidth="9" />
                 <path d="M92 -10 L 122 160" strokeWidth="7" />
                 <path d="M228 -10 C 214 56, 252 100, 236 160" strokeWidth="7" />
@@ -1558,33 +1665,33 @@ function Included() {
               {MAP_PINS.map(([x, y, main]) => (
                 <span key={`${x}-${y}`} className="absolute -translate-x-1/2 -translate-y-full" style={{ left: `${x}%`, top: `${y}%` }}>
                   {main && <span className="absolute left-1/2 top-3/4 h-7 w-7 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-500/35 motion-safe:animate-ping" />}
-                  <DuoPin className={`relative drop-shadow-sm ${main ? 'h-7 w-7 text-brand-700' : 'h-5 w-5 text-slate-400'}`} />
+                  <DuoPin className={`relative drop-shadow-sm ${main ? 'h-7 w-7 text-[#f6c768]' : 'h-5 w-5 text-white/35'}`} />
                 </span>
               ))}
-              <span className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-ink shadow-sm">Chez Awa · 4,8 <DuoStar className="h-3 w-3 text-amber-400" /> · ouvert</span>
+              <span className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#07061a]/85 px-2.5 py-1 text-[11px] font-bold text-white ring-1 ring-white/15">Chez Awa · 4,8 <DuoStar className="h-3 w-3 text-amber-400" /> · ouvert</span>
             </div>
-            <Link to="/boutiques" className="mt-3 inline-flex min-h-9 items-center gap-1.5 self-start text-sm font-bold text-brand-700 hover:underline">Voir l’annuaire <ArrowUpRight className="h-4 w-4" /></Link>
+            <Link to="/boutiques" className="mt-3 inline-flex min-h-9 items-center gap-1.5 self-start text-sm font-bold text-[#f6c768] hover:underline">Voir l’annuaire <ArrowUpRight className="h-4 w-4" /></Link>
           </BentoTile>
 
           {/* Petites cartes */}
           <BentoTile icon={DuoImages} kicker="Photos allégées" title="Une vitrine rapide, même en 3G." className="lg:col-span-3">
-            <p className="flex items-baseline gap-2 font-extrabold text-ink"><span className="text-sm text-slate-400 line-through">4,2 Mo</span><ArrowRight className="h-4 w-4 self-center text-brand-600" /><span className="font-figures text-2xl">180 Ko</span></p>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
+            <p className="flex items-baseline gap-2 font-extrabold text-white"><span className="text-sm text-white/40 line-through">4,2 Mo</span><ArrowRight className="h-4 w-4 self-center text-[#f6c768]" /><span className="font-figures text-2xl">180 Ko</span></p>
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
               <motion.div className="h-full w-[6%] rounded-full bg-gradient-to-r from-brand-500 to-amber-400" {...(reduce ? {} : { initial: { width: '100%' }, whileInView: { width: '6%' }, viewport: { once: true }, transition: { duration: 1.4, delay: 0.3, ease: EASE } })} />
             </div>
           </BentoTile>
 
           <BentoTile icon={DuoUsers} kicker="Équipe de livreurs" title="Le bilan de chacun, chaque jour." className="lg:col-span-3">
             <div className="flex items-center justify-between gap-3">
-              <div className="flex -space-x-2">{['L', 'M', 'B', 'A'].map((l, i) => <motion.span key={l} {...appear(i, { opacity: 0, x: -10 })} className={`flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold text-white ring-2 ring-white ${['bg-brand-700', 'bg-amber-600', 'bg-sky-700', 'bg-ink'][i]}`}>{l}</motion.span>)}</div>
-              <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700 ring-1 ring-emerald-100">4 courses</span>
+              <div className="flex -space-x-2">{['L', 'M', 'B', 'A'].map((l, i) => <motion.span key={l} {...appear(i, { opacity: 0, x: -10 })} className={`flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold text-white ring-2 ring-[#0f0d22] ${['bg-brand-600', 'bg-amber-600', 'bg-sky-700', 'bg-[#2a2560]'][i]}`}>{l}</motion.span>)}</div>
+              <span className="rounded-full bg-emerald-400/10 px-2.5 py-1 text-xs font-bold text-emerald-300 ring-1 ring-emerald-400/25">4 courses</span>
             </div>
           </BentoTile>
 
           <BentoTile icon={DuoSeal} kicker="Avis vérifiés" title="La confiance, badge à l’appui." className="lg:col-span-3">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-0.5" role="img" aria-label="5 étoiles sur 5">{[1, 2, 3, 4, 5].map((s) => <DuoStar key={s} className="h-4 w-4 text-amber-400" />)}</div>
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700"><DuoSeal className="h-3.5 w-3.5" /> Achat vérifié</span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-400/10 px-2 py-0.5 text-[11px] font-bold text-emerald-300 ring-1 ring-emerald-400/25"><DuoSeal className="h-3.5 w-3.5" /> Achat vérifié</span>
             </div>
           </BentoTile>
 
@@ -1780,7 +1887,7 @@ function DemoFeed({ events, step, busy, onReset, product, pay, themeId }) {
             <div>
               <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#f6c768]">Dans votre caisse</p>
               <p className="mt-0.5 font-figures text-3xl font-bold">{fmtF(product.price - commission)}</p>
-              <p className="text-xs text-white/55">Commission SamaBoutik : {fmtF(commission)}{pay === 'cash' ? ' (sur l’acompte seulement)' : ''}</p>
+              <p className="text-xs text-white/55">Commission Jaay ak Jënd : {fmtF(commission)}{pay === 'cash' ? ' (sur l’acompte seulement)' : ''}</p>
             </div>
             <Link to={registerHref(product.themeId || themeId)} className="btn-gold inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-extrabold">
               Créer ma boutique <ArrowRight className="h-4 w-4" />
@@ -1931,7 +2038,7 @@ function LiveExperience({ themeId }) {
               <GoldSlider id="basket-slider" label="Panier moyen" value={avgBasket} min={3000} max={50000} step={1000} onChange={setAvgBasket} display={fmtF(avgBasket)} ticks={['3 000 F', '25 000 F', '50 000 F']} />
               <GoldSlider id="online-slider" label="Payé par paiement mobile" value={onlineShare} min={0} max={100} step={10} onChange={setOnlineShare} display={`${onlineShare} %`} ticks={['Tout à la livraison', 'Tout en ligne']} />
               <p className="rounded-2xl bg-white/[0.05] p-4 text-xs leading-relaxed text-white/60 ring-1 ring-white/10">
-                <strong className="text-white">Bon à savoir :</strong> sur un paiement mobile (Wave, Orange Money, Free Money, Wizall), SamaBoutik garde 5 %. À la livraison, seul l’acompte de 10 % payé en ligne compte : rien sur les espèces.
+                <strong className="text-white">Bon à savoir :</strong> sur un paiement mobile (Wave, Orange Money, Free Money, Wizall), Jaay ak Jënd garde 5 %. À la livraison, seul l’acompte de 10 % payé en ligne compte : rien sur les espèces.
               </p>
             </div>
 
@@ -1983,30 +2090,30 @@ function LiveExperience({ themeId }) {
 
 function Pricing({ themeId }) {
   return (
-    <section className="bg-[#f7f6f2] py-20 lg:py-28">
+    <section className="py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <Reveal><SectionTitle center kicker="Tarifs" title={<>Commencez à <Em>0 franc</Em>. Grandissez à votre rythme.</>} text="Pas de carte bancaire, pas d’engagement : changez de forfait quand vous voulez." /></Reveal>
+        <Reveal><SectionTitle center kicker="Tarifs" title={<>Commencez à <Em>0{' '}franc</Em>.<br /> Grandissez à votre rythme.</>} text="Pas de carte bancaire, pas d’engagement : changez de forfait quand vous voulez." /></Reveal>
         <div className="mx-auto mt-14 grid max-w-5xl gap-5 lg:grid-cols-3 lg:items-center">
           {PLANS.map((p, i) => (
             <Reveal key={p.id} delay={i * 0.08}>
-              <div className={`relative isolate flex flex-col rounded-[2rem] p-7 ${p.popular ? 'bg-[#0f0c2e] text-white shadow-[0_50px_100px_-40px_rgba(59,47,201,0.85)] ring-1 ring-[#f6c768]/40 lg:py-10' : 'border border-black/10 bg-white'}`}>
+              <div className={`relative isolate flex flex-col rounded-2xl p-7 text-white ${p.popular ? 'bg-[#14114a] shadow-[0_0_60px_-20px_rgba(246,199,104,0.55),0_50px_100px_-40px_rgba(59,47,201,0.85)] ring-2 ring-[#f6c768]/80 lg:py-10' : 'bg-[#0f0d22] ring-1 ring-white/[0.08]'}`}>
                 {p.popular && (
                   <>
-                    <span className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[2rem]" aria-hidden="true">
+                    <span className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-2xl" aria-hidden="true">
                       <span className="absolute -right-16 -top-20 h-56 w-56 rounded-full bg-brand-500/40 blur-3xl" />
                       <span className="absolute -bottom-24 -left-10 h-48 w-48 rounded-full bg-amber-400/15 blur-3xl" />
                     </span>
-                    <span className="btn-gold absolute -top-3 left-7 rounded-full px-3 py-1 text-xs font-extrabold">Recommandé</span>
+                    <span className="btn-gold absolute -top-3 left-7 rounded-md px-2.5 py-1 text-xs font-extrabold uppercase tracking-wide">Recommandé</span>
                   </>
                 )}
-                <span className={`flex h-11 w-11 items-center justify-center rounded-2xl ${p.popular ? 'bg-brand-400/15 text-brand-300' : 'bg-brand-50 text-brand-700'}`}><p.icon className="h-5 w-5" /></span>
-                <p className="mt-5 text-xl font-bold">{p.name}</p>
-                <p className={`mt-1 text-sm ${p.popular ? 'text-white/65' : 'text-slate-500'}`}>{p.desc}</p>
-                <p className="mt-6 flex items-baseline gap-1.5"><span className="text-5xl font-extrabold tracking-tight">{p.price}</span><span className={`text-sm font-semibold ${p.popular ? 'text-white/60' : 'text-slate-500'}`}>FCFA / mois</span></p>
-                <ul className="mt-6 space-y-3 text-sm">
-                  {p.features.map((f) => <li key={f} className="flex gap-2.5"><Check className={`mt-0.5 h-4 w-4 shrink-0 ${p.popular ? 'text-brand-300' : 'text-brand-600'}`} /> {f}</li>)}
+                <span className={`flex h-11 w-11 items-center justify-center rounded-xl ring-1 ${p.popular ? 'bg-[#f6c768]/15 text-[#f6c768] ring-[#f6c768]/30' : 'bg-white/[0.06] text-white/80 ring-white/10'}`}><p.icon className="h-5 w-5" /></span>
+                <p className="mt-5 text-xl font-black uppercase tracking-[-0.01em]">{p.name}</p>
+                <p className="mt-1 text-sm text-white/60">{p.desc}</p>
+                <p className="mt-6 flex items-baseline gap-1.5"><span className="text-5xl font-extrabold tracking-tight">{p.price}</span><span className="text-sm font-semibold text-white/55">FCFA / mois</span></p>
+                <ul className="mt-6 space-y-3 text-sm text-white/80">
+                  {p.features.map((f) => <li key={f} className="flex gap-2.5"><Check className={`mt-0.5 h-4 w-4 shrink-0 ${p.popular ? 'text-[#f6c768]' : 'text-brand-300'}`} /> {f}</li>)}
                 </ul>
-                <Link to={registerHref(themeId, p.plan)} className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-bold transition-colors ${p.popular ? 'btn-gold font-extrabold' : 'bg-ink text-white hover:bg-brand-800'}`}>
+                <Link to={registerHref(themeId, p.plan)} className={`mt-8 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-extrabold transition-colors ${p.popular ? 'btn-sun' : 'bg-white text-ink hover:bg-white/90'}`}>
                   {p.cta} <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
@@ -2014,10 +2121,10 @@ function Pricing({ themeId }) {
           ))}
         </div>
         <Reveal>
-          <p className="mx-auto mt-10 max-w-2xl text-center text-sm text-slate-600">
-            <Banknote className="mr-1.5 inline h-4 w-4 -translate-y-px text-brand-700" aria-hidden="true" />
-            Sur tous les forfaits : <strong className="text-slate-900">0 % de commission</strong> sur le paiement à la livraison,{' '}
-            <strong className="text-slate-900">5 %</strong> sur les ventes payées par paiement mobile (Wave, Orange Money, Free Money, Wizall), déduits au moment du reversement.
+          <p className="mx-auto mt-10 max-w-2xl text-center text-sm text-white/60">
+            <Banknote className="mr-1.5 inline h-4 w-4 -translate-y-px text-[#f6c768]" aria-hidden="true" />
+            Sur tous les forfaits : <strong className="text-white">0 % de commission</strong> sur le paiement à la livraison,{' '}
+            <strong className="text-white">5 %</strong> sur les ventes payées par paiement mobile (Wave, Orange Money, Free Money, Wizall), déduits au moment du reversement.
           </p>
         </Reveal>
       </div>
@@ -2032,22 +2139,22 @@ function Pricing({ themeId }) {
 function Faq() {
   const [open, setOpen] = useState(0);
   return (
-    <section className="py-20 lg:py-28">
+    <section className="py-16 lg:py-24">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[1fr_1.4fr] lg:px-8">
         <Reveal><SectionTitle kicker="Questions fréquentes" title={<>Tout ce que vous <Em>vous demandez</Em>.</>} text="Une autre question ? Écrivez-nous depuis votre tableau de bord, on vous répond vite." /></Reveal>
-        <div className="divide-y divide-black/10 border-y border-black/10">
+        <div className="divide-y divide-white/10 border-y border-white/10">
           {FAQ.map((item, i) => {
             const isOpen = open === i;
             return (
               <div key={item.q}>
                 <button type="button" onClick={() => setOpen(isOpen ? -1 : i)} aria-expanded={isOpen} className="flex w-full items-center justify-between gap-6 py-5 text-left">
-                  <span className="text-lg font-bold text-ink">{item.q}</span>
-                  <ChevronDown className={`h-5 w-5 shrink-0 text-slate-400 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
+                  <span className="text-lg font-bold text-white">{item.q}</span>
+                  <ChevronDown className={`h-5 w-5 shrink-0 text-white/40 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
                 </button>
                 <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease: EASE }} className="overflow-hidden">
-                      <p className="pb-6 pr-10 leading-relaxed text-slate-600">{item.a}</p>
+                      <p className="pb-6 pr-10 leading-relaxed text-white/60">{item.a}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -2095,16 +2202,16 @@ function FinalCta({ themeId }) {
           <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-white/65 sm:text-xl">Créez votre vitrine, ajoutez vos produits et partagez le lien à vos clients. Ils commandent, vous encaissez, vos livreurs livrent.</p>
           <div className="mt-11 flex flex-col justify-center gap-3 sm:flex-row">
             <Magnetic strength={0.22} className="w-full sm:w-auto">
-              <Link to={registerHref(themeId)} className="btn-gold shine-btn group inline-flex w-full items-center justify-center gap-2 rounded-full px-8 py-4 text-base font-extrabold">
+              <Link to={registerHref(themeId)} className="btn-sun shine-btn group inline-flex w-full items-center justify-center gap-2 rounded-xl px-8 py-4 text-base font-extrabold">
                 Créer ma boutique gratuitement <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </Magnetic>
-            <Link to="/boutiques" className="inline-flex items-center justify-center gap-2 rounded-full bg-white/[0.06] px-7 py-4 font-bold text-white ring-1 ring-white/15 backdrop-blur transition-colors hover:bg-white/10">
+            <Link to="/boutiques" className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/[0.06] px-7 py-4 font-bold text-white ring-1 ring-white/15 backdrop-blur transition-colors hover:bg-white/10">
               <Store className="h-4 w-4" /> Voir les boutiques
             </Link>
           </div>
           <div className="mt-7 flex justify-center">
-            <InstallAppButton variant="link" label="Installer SamaBoutik sur votre téléphone ou votre ordinateur" />
+            <InstallAppButton variant="link" label="Installer Jaay ak Jënd sur votre téléphone ou votre ordinateur" />
           </div>
         </Reveal>
       </div>
@@ -2130,11 +2237,11 @@ function Footer() {
           </nav>
         </div>
         <div className="flex flex-col gap-2 border-t border-white/10 py-6 text-xs sm:flex-row sm:justify-between">
-          <p>© {new Date().getFullYear()} SamaBoutik. Tous droits réservés.</p>
+          <p>© {new Date().getFullYear()} Jaay ak Jënd. Tous droits réservés.</p>
           <p className="flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-brand-300" /> Paiements sécurisés par PayDunya</p>
         </div>
       </div>
-      <p className="footer-wordmark pointer-events-none -mb-[0.2em] select-none text-center text-[16.5vw] font-extrabold leading-none tracking-[-0.06em] sm:-mt-2" aria-hidden="true">SamaBoutik</p>
+      <p className="footer-wordmark pointer-events-none -mb-[0.2em] select-none whitespace-nowrap text-center text-[13vw] font-extrabold leading-none tracking-[-0.06em] sm:-mt-2" aria-hidden="true">Jaay ak Jënd</p>
     </footer>
   );
 }
@@ -2156,17 +2263,19 @@ export default function Landing() {
   }, []);
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen overflow-x-clip bg-white font-sans text-ink">
+      <div className="min-h-screen overflow-x-clip bg-[#07061a] font-sans text-white">
         <ScrollProgress />
         <Navbar />
         <main>
-          <div className="bg-[#f7f6f2]"><Hero themeId={themeId} setThemeId={setThemeId} /></div>
+          <Hero themeId={themeId} setThemeId={setThemeId} />
+          <Launches />
+          <StartOffer themeId={themeId} />
           <Commerces />
           <VideoShowcase />
           <Deferred id="produit" minHeight={1300}><ProductShowcase /></Deferred>
           <Deferred id="parcours" minHeight={1150}><HowItWorks /></Deferred>
           <Deferred id="themes" minHeight={900}><Themes themeId={themeId} onPick={setThemeId} /></Deferred>
-          <Deferred minHeight={1100}><Included /></Deferred>
+          <Deferred id="inclus" minHeight={1100}><Included /></Deferred>
           <Deferred minHeight={800}><LiveExperience themeId={themeId} /></Deferred>
           <Deferred id="tarifs" minHeight={1000}><Pricing themeId={themeId} /></Deferred>
           <Deferred id="faq" minHeight={700}><Faq /></Deferred>

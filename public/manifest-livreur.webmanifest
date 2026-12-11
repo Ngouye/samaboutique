@@ -1,8 +1,8 @@
 {
   "id": "/livreur",
-  "name": "SamaBoutik Livreur",
+  "name": "Jaay ak Jënd Livreur",
   "short_name": "Livreur",
-  "description": "Vos courses SamaBoutik : nouvelles livraisons, itinéraire, code du client et gains du jour.",
+  "description": "Vos courses Jaay ak Jënd : nouvelles livraisons, itinéraire, code du client et gains du jour.",
   "lang": "fr",
   "start_url": "/livreur",
   "scope": "/",

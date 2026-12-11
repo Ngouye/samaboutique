@@ -189,7 +189,8 @@ router.post('/create', async (req, res) => {
         ...(channel ? { channels: [MOBILE_CHANNELS[channel]] } : {}),
       },
       store: {
-        name: 'Samaboutik',
+        name: 'Jaay ak Jënd',
+        logo_url: `${frontendUrl}/brand/jaay-ak-jend-symbole.png`,
         website_url: frontendUrl
       },
       custom_data: {

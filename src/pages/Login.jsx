@@ -154,7 +154,7 @@ export default function Login() {
             <SubmitButton disabled={captchaMissing} loading={loading} loadingText="Connexion…" success={success && <><Check className="h-5 w-5" strokeWidth={3} /> Connecté</>}>
               Se connecter <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </SubmitButton>
-            <Divider>Nouveau sur SamaBoutik ?</Divider>
+            <Divider>Nouveau sur Jaay ak Jënd ?</Divider>
             <Link to="/register" className="flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-slate-300 text-[15px] font-bold text-slate-800 transition-colors hover:border-slate-400 hover:bg-slate-50">
               Créer une boutique gratuitement
             </Link>

@@ -33,7 +33,7 @@
   --color-primary-900: #253123;
   --color-primary-950: #151d14;
 
-  /* ================= Identité SamaBoutik : « Indigo & Or » =================
+  /* ================= Identité Jaay ak Jënd : « Indigo & Or » =================
      La couleur de marque est définie ICI (et répétée pour le code dans src/utils/brand.js, un test
      vérifie qu'elles sont identiques) : changer ces valeurs change toute la plateforme
      (accueil, annuaire, tableaux de bord, application livreur, administration).
@@ -339,6 +339,16 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 16px 36px -14px rgba(243, 169, 83, 0.75);
   transition: filter 0.25s, transform 0.25s, box-shadow 0.25s;
   &:hover { filter: brightness(1.06) saturate(1.05); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 20px 44px -14px rgba(243, 169, 83, 0.9); }
+}
+
+/* Bouton doré en relief (page d'accueil) : tranche foncée sous le bouton, qui s'enfonce au clic */
+@utility btn-sun {
+  background-image: linear-gradient(180deg, #fbe0a0 0%, #f6c768 45%, #f0ad55 100%);
+  color: #1a1033;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 3px 0 #b97b2e, 0 18px 36px -16px rgba(246, 199, 104, 0.75);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.25s;
+  &:hover { filter: brightness(1.06); }
+  &:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 1px 0 #b97b2e, 0 10px 24px -14px rgba(246, 199, 104, 0.75); }
 }
 
 /* Texte en dégradé indigo → or → corail */
@@ -984,4 +994,66 @@ select[class*="text-white"] optgroup {
 select[class*="text-white"] option:checked {
   background-color: #6a58e8;
   color: #ffffff;
+}
+
+/* ===================== Tableau de bord : surfaces vitrées et lumières ===================== */
+/* Cartes : liseré lumineux (plus clair en haut à gauche) et lueur qui suit la souris (--mx / --my, useSpotlight) */
+.night-card { isolation: isolate; }
+.night-card::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  opacity: 0; transition: opacity 0.45s ease;
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, -30%), rgba(138, 124, 241, 0.16), transparent 42%);
+}
+.night-card:hover::before { opacity: 1; }
+.night-card:not(.fresh-order)::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.035) 36%, rgba(255, 255, 255, 0) 62%, rgba(169, 156, 247, 0.24));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+@media (hover: none) { .night-card::before { display: none; } }
+
+/* Trait de lumière dorée qui fait le tour d'une bordure (bandeau d'accueil) */
+.beam-border::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--angle), transparent 0 68%, rgba(249, 215, 132, 0) 70%, #f9d784 83%, #fff4d6 86%, #a99cf7 91%, transparent 96%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: spin-angle 7s linear infinite;
+}
+
+/* Fond du tableau de bord : halos de nuit qui dérivent lentement et grille qui s'efface */
+.dash-ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.dash-orb { position: absolute; border-radius: 9999px; }
+.dash-orb-1 { width: 62vmax; height: 62vmax; left: -16vmax; top: -28vmax; background: radial-gradient(closest-side, rgba(106, 88, 232, 0.3), transparent); }
+.dash-orb-2 { width: 48vmax; height: 48vmax; right: -18vmax; top: 8vh; background: radial-gradient(closest-side, rgba(246, 199, 104, 0.1), transparent); }
+.dash-orb-3 { width: 56vmax; height: 56vmax; left: 28vw; bottom: -32vmax; background: radial-gradient(closest-side, rgba(45, 212, 191, 0.07), transparent); }
+.dash-grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(174, 166, 247, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(174, 166, 247, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 55% at 55% 0%, #000 15%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 55% at 55% 0%, #000 15%, transparent 75%);
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .dash-orb { will-change: transform; }
+  .dash-orb-1 { animation: aurora-1 28s ease-in-out infinite; }
+  .dash-orb-2 { animation: aurora-2 34s ease-in-out infinite; }
+  .dash-orb-3 { animation: aurora-3 40s ease-in-out infinite; }
+}
+
+/* Chargement : blocs qui scintillent à la place de la roue */
+.skeleton { position: relative; overflow: hidden; background-color: rgba(255, 255, 255, 0.05); }
+.skeleton::after {
+  content: ''; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07), transparent);
+  animation: skeleton-wave 1.6s ease-in-out infinite;
+}
+@keyframes skeleton-wave { to { transform: translateX(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .beam-border::after { animation: none; opacity: 0; }
+  .skeleton::after { animation: none; }
 }

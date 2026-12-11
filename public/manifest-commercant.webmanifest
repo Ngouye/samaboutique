@@ -1,8 +1,8 @@
 {
   "id": "/dashboard",
-  "name": "SamaBoutik · Ma boutique",
+  "name": "Jaay ak Jënd · Ma boutique",
   "short_name": "Ma boutique",
-  "description": "Le tableau de bord de votre boutique SamaBoutik : commandes, produits, livreurs et caisse du jour.",
+  "description": "Le tableau de bord de votre boutique Jaay ak Jënd : commandes, produits, livreurs et caisse du jour.",
   "lang": "fr",
   "start_url": "/dashboard",
   "scope": "/",

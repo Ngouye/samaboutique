@@ -120,14 +120,14 @@ export function DirectoryToggle({ location, onChange, showToast }) {
       return;
     }
     onChange({ ...location, is_public: next });
-    showToast(next ? 'Votre boutique apparaît dans l\'annuaire SamaBoutik !' : 'Boutique retirée de l\'annuaire.');
+    showToast(next ? 'Votre boutique apparaît dans l\'annuaire Jaay ak Jënd !' : 'Boutique retirée de l\'annuaire.');
   };
   return (
     <div className="mt-5">
       <SettingRow
         icon={Globe}
         title="Apparaître dans « Boutiques près de moi »"
-        text="Les clients du quartier voient votre boutique sur la carte publique SamaBoutik, avec votre adresse et un bouton pour vous écrire sur WhatsApp"
+        text="Les clients du quartier voient votre boutique sur la carte publique Jaay ak Jënd, avec votre adresse et un bouton pour vous écrire sur WhatsApp"
         checked={!!location?.is_public}
         onChange={update}
         disabled={saving}

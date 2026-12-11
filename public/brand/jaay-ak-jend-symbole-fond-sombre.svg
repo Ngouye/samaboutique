@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Jaay ak Jënd</title>
+  <defs>
+    <linearGradient id="ink" x1="16" y1="18" x2="48" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c3baff"/><stop offset=".6" stop-color="#8a7cf1"/><stop offset="1" stop-color="#6a58e8"/></linearGradient>
+    <linearGradient id="gold" x1="20" y1="3" x2="54" y2="18" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".55" stop-color="#f6c768"/><stop offset="1" stop-color="#ef8f5b"/></linearGradient>
+  </defs>
+  <path d="M46.5 25.5V39.5A14.5 14.5 0 0 1 17.5 39.5" fill="none" stroke="url(#ink)" stroke-width="10.5" stroke-linecap="round"/><circle cx="28.5" cy="11" r="5.8" fill="url(#gold)"/><circle cx="46.5" cy="11" r="5.8" fill="url(#gold)"/>
+</svg>

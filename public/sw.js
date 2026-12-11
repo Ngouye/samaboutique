@@ -1,4 +1,4 @@
-// Service worker de SamaBoutik : permet d'installer le site comme une application (Android, ordinateur).
+// Service worker de Jaay ak Jënd : permet d'installer le site comme une application (Android, ordinateur).
 // Il ne garde rien en cache : chaque page vient du réseau, donc rien de périmé après une mise en ligne.
 // Sans connexion, une page simple « Pas de connexion » remplace l'erreur du navigateur.
 const OFFLINE_HTML = `<!doctype html>
@@ -7,7 +7,7 @@ const OFFLINE_HTML = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0c0a24">
-<title>Pas de connexion · SamaBoutik</title>
+<title>Pas de connexion · Jaay ak Jënd</title>
 <style>
   body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
     background: radial-gradient(60% 50% at 80% 0%, rgba(106, 88, 232, 0.5), transparent 70%), #0c0a24;

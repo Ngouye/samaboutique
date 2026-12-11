@@ -6,7 +6,7 @@ import StatusScreen from '../components/StatusScreen';
 
 export default function NotFound() {
   const { pathname } = useLocation();
-  useEffect(() => { document.title = 'Page introuvable · SamaBoutik'; }, []);
+  useEffect(() => { document.title = 'Page introuvable · Jaay ak Jënd'; }, []);
   const shown = pathname.length > 48 ? `${pathname.slice(0, 47)}…` : pathname;
 
   return (

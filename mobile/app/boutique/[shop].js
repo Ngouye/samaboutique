@@ -93,7 +93,7 @@ export default function ShopScreen() {
   const rayons = useMemo(() => categories.map((name) => ({ name, count: products.filter((p) => (p.category || 'Autres') === name).length })), [categories, products]);
 
   const openWhatsApp = useCallback(() => {
-    const text = `Bonjour ${merchant.shop_name}, je vous contacte depuis l'application SamaBoutik.`;
+    const text = `Bonjour ${merchant.shop_name}, je vous contacte depuis l'application Jaay ak Jënd.`;
     openLink(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`);
   }, [merchant, phone]);
   const call = useCallback(() => openLink(contact.call || `tel:+${phone}`), [contact, phone]);
@@ -108,7 +108,7 @@ export default function ShopScreen() {
   }, [category]);
   const showInfo = useCallback(() => listRef.current?.scrollToEnd({ animated: true }), []);
   const share = useCallback(() => {
-    Share.share({ message: `Découvrez ${merchant.shop_name} sur SamaBoutik : ${shopUrl}` });
+    Share.share({ message: `Découvrez ${merchant.shop_name} sur Jaay ak Jënd : ${shopUrl}` });
   }, [merchant, shopUrl]);
 
   const openProduct = useCallback((product) => {

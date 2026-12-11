@@ -2,7 +2,7 @@
 // Couleurs des données vérifiées pour le daltonisme : or, indigo, turquoise, gris pour « Autres ».
 export const NIGHT = { gold: '#f6c768', indigo: '#8a7cf1', teal: '#2dd4bf', coral: '#ef8f5b', other: '#6b6890', good: '#34d399', bad: '#fb7185' };
 export const NIGHT_INK = { muted: 'rgba(245,244,255,0.45)', grid: 'rgba(255,255,255,0.07)', axis: 'rgba(255,255,255,0.16)', surface: '#100e2a' };
-export const NIGHT_CARD = 'relative min-w-0 overflow-hidden rounded-[1.35rem] bg-[#100e2a]/90 ring-1 ring-white/[0.07] shadow-[0_30px_60px_-45px_rgba(0,0,0,0.95)]';
+export const NIGHT_CARD = 'night-card relative min-w-0 overflow-hidden rounded-[1.35rem] bg-[#100e2a]/90 ring-1 ring-white/[0.07] shadow-[0_30px_60px_-45px_rgba(0,0,0,0.95)]';
 
 // Pastilles de statut des commandes sur fond de nuit (mêmes teintes que le tableau de bord des marchands)
 export const NIGHT_CHIP = {

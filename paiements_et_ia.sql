@@ -5,7 +5,7 @@
 --  1. Paiement mobile : chaque commande garde l'opérateur choisi par le client
 --     (Wave, Orange Money, Free Money ou Wizall), affiché dans le tableau de bord.
 --  2. Assistant IA : chaque fiche produit rédigée et chaque photo studio créée est comptée, pour
---     appliquer un plafond mensuel par forfait (ces services sont payés par SamaBoutik à l'usage).
+--     appliquer un plafond mensuel par forfait (ces services sont payés par Jaay ak Jënd à l'usage).
 
 DO $$
 BEGIN

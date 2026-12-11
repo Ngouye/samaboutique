@@ -195,7 +195,7 @@ function ShopPopup({ shop }) {
             <Navigation className="h-3.5 w-3.5 text-amber-300" /> Itinéraire
           </a>
           {shop.whatsapp && (
-            <a href={`https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(`Bonjour ${shop.shop_name}, j'ai vu votre boutique sur SamaBoutik !`)}`} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-400/30 bg-emerald-500/15 py-2 text-xs font-bold text-emerald-200! transition hover:bg-emerald-500/25">
+            <a href={`https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(`Bonjour ${shop.shop_name}, j'ai vu votre boutique sur Jaay ak Jënd !`)}`} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-400/30 bg-emerald-500/15 py-2 text-xs font-bold text-emerald-200! transition hover:bg-emerald-500/25">
               <WhatsApp className="h-3.5 w-3.5" /> WhatsApp
             </a>
           )}

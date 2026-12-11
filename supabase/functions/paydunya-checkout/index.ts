@@ -62,7 +62,8 @@ Deno.serve(async (req) => {
         description: `Abonnement SaaS - Forfait ${selected.label} - ${shopName}`,
       },
       store: {
-        name: 'SamaBoutik SaaS',
+        name: 'Jaay ak Jënd',
+        logo_url: `${baseUrl}/brand/jaay-ak-jend-symbole.png`,
         website_url: baseUrl,
       },
       custom_data: { type: 'subscription', merchant_id: user.id, plan },

@@ -12,6 +12,7 @@ import {
 import ShopsMap, { PLAN_META } from '../components/admin/ShopsMap';
 import { nearestCity } from '../components/admin/geo';
 import { LogoutButton, rise } from '../components/dashboard/ui';
+import { useSpotlight } from '../utils/motion';
 import { NightIcon as MagicIcon } from '../components/night/NightKit';
 import { NIGHT_CARD as CARD, NIGHT_PLAN } from '../components/night/theme';
 import { friendlyError } from '../utils/networkErrors';
@@ -260,7 +261,7 @@ function MerchantDrawer({ merchant, onClose, onToggleSuspension, onShowOnMap, bu
                     <p className="mt-1 text-xs text-white/55">Le marchand peut l'ajouter dans Paramètres → Localisation de la boutique.</p>
                     {merchant.phone_number && (
                       <a
-                        href={`${waUrl(merchant.phone_number)}?text=${encodeURIComponent(`Bonjour ${merchant.shop_name}, pour apparaître sur la carte SamaBoutik, ouvrez votre tableau de bord → Paramètres → « Localiser ma boutique » depuis votre boutique. Merci !`)}`}
+                        href={`${waUrl(merchant.phone_number)}?text=${encodeURIComponent(`Bonjour ${merchant.shop_name}, pour apparaître sur la carte Jaay ak Jënd, ouvrez votre tableau de bord → Paramètres → « Localiser ma boutique » depuis votre boutique. Merci !`)}`}
                         target="_blank"
                         rel="noreferrer"
                         className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-4 py-2 text-sm font-bold text-white"
@@ -350,6 +351,7 @@ function MerchantDrawer({ merchant, onClose, onToggleSuspension, onShowOnMap, bu
 
 export default function AdminDashboard() {
   const { user, logout } = useAuth();
+  useSpotlight(); // lueur qui suit la souris sur les cartes
   const [merchants, setMerchants] = useState([]);
   const [series, setSeries] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -546,7 +548,7 @@ export default function AdminDashboard() {
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
     const scopeSlug = scopeMerchant ? `-${(scopeMerchant.shop_name || 'boutique').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}` : '';
-    link.download = `samaboutik-${name}${scopeSlug}-${new Date().toISOString().slice(0, 10)}.csv`;
+    link.download = `jaay-ak-jend-${name}${scopeSlug}-${new Date().toISOString().slice(0, 10)}.csv`;
     link.click();
     URL.revokeObjectURL(link.href);
   };
@@ -750,7 +752,7 @@ export default function AdminDashboard() {
   const rail = (
     <div className="relative isolate flex h-full flex-col items-center overflow-hidden bg-[#0b0a26] text-white/55">
       <SidebarGlow />
-      <button type="button" onClick={() => pick('overview')} className="relative mt-5 rounded-2xl p-1.5 transition hover:bg-white/5" aria-label="SamaBoutik, vue d'ensemble" title="Vue d'ensemble">
+      <button type="button" onClick={() => pick('overview')} className="relative mt-5 rounded-2xl p-1.5 transition hover:bg-white/5" aria-label="Jaay ak Jënd, vue d'ensemble" title="Vue d'ensemble">
         <LogoMark className="h-9 w-9" onDark />
       </button>
       <span className="relative mt-3 flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#f9d784] to-[#ef8f5b] text-[#1a1033]" title="Espace administrateur"><ShieldCheck className="h-4 w-4" /></span>
@@ -1091,7 +1093,7 @@ export default function AdminDashboard() {
                                   <button key={m.id} onClick={() => setDetailsId(m.id)} className="flex w-full items-center gap-3 rounded-2xl p-2 text-left hover:bg-white/[0.05]">
                                     <ShopAvatar merchant={m} size="h-10 w-10 text-sm" />
                                     <span className="min-w-0 flex-1"><span className="block truncate text-sm font-bold">{m.shop_name}</span><span className="block text-xs text-white/55">{PLAN_META[planOf(m)].label} · fin le {dateFr(m.subscription_end_date)}</span></span>
-                                    {m.phone_number && <a onClick={(e) => e.stopPropagation()} href={`${waUrl(m.phone_number)}?text=${encodeURIComponent(`Bonjour ${m.shop_name}, votre abonnement SamaBoutik arrive à échéance. Vous pouvez le renouveler depuis votre tableau de bord → Facturation.`)}`} target="_blank" rel="noreferrer" className="rounded-xl bg-[#25D366]/15 p-2 text-green-300" aria-label="Relancer sur WhatsApp"><MessageCircle className="h-4 w-4" /></a>}
+                                    {m.phone_number && <a onClick={(e) => e.stopPropagation()} href={`${waUrl(m.phone_number)}?text=${encodeURIComponent(`Bonjour ${m.shop_name}, votre abonnement Jaay ak Jënd arrive à échéance. Vous pouvez le renouveler depuis votre tableau de bord → Facturation.`)}`} target="_blank" rel="noreferrer" className="rounded-xl bg-[#25D366]/15 p-2 text-green-300" aria-label="Relancer sur WhatsApp"><MessageCircle className="h-4 w-4" /></a>}
                                   </button>
                                 ))}
                               </div>

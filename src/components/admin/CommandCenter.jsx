@@ -159,7 +159,7 @@ export default function CommandCenter({
                 En direct · mis à jour {timeAgo(loadedAt, now)}
               </p>
               <h2 className="mt-1.5 text-[1.7rem] font-extrabold leading-tight tracking-[-0.03em] text-white sm:text-[2rem]">
-                Plateforme <span className="font-editorial text-sunrise pr-1">SamaBoutik</span>
+                Plateforme <span className="font-editorial text-sunrise pr-1">Jaay ak Jënd</span>
               </h2>
             </div>
           )}

@@ -1,4 +1,4 @@
--- Script d'optimisation des performances pour Supabase (SamaBoutik)
+-- Script d'optimisation des performances pour Supabase (Jaay ak Jënd)
 -- Exécutez ce script dans l'éditeur SQL de Supabase.
 
 -- 1. Index sur les produits (recherche par marchand très fréquente)

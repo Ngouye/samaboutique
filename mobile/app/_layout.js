@@ -13,7 +13,7 @@ import { COLORS } from '../src/theme';
 import { CartProvider } from '../src/lib/cart';
 import { FavoritesProvider } from '../src/lib/favorites';
 
-// L'écran de démarrage reste affiché le temps de charger la police de SamaBoutik.
+// L'écran de démarrage reste affiché le temps de charger la police de Jaay ak Jënd.
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 export default function RootLayout() {

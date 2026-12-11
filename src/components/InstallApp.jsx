@@ -38,7 +38,7 @@ const STEPS = {
   ios: [
     { title: 'Touchez le bouton Partager', text: 'Le carré avec une flèche, en bas de l’écran dans Safari.', icon: <IosShareIcon /> },
     { title: 'Choisissez « Sur l’écran d’accueil »', text: 'Faites défiler la liste vers le bas si besoin.' },
-    { title: 'Touchez « Ajouter »', text: 'SamaBoutik apparaît avec vos autres applications.' },
+    { title: 'Touchez « Ajouter »', text: 'Jaay ak Jënd apparaît avec vos autres applications.' },
   ],
   'ios-other': [
     { title: 'Ouvrez cette page dans Safari', text: 'Sur iPhone, l’installation se fait depuis Safari : copiez le lien et collez-le dans Safari.' },
@@ -48,12 +48,12 @@ const STEPS = {
   android: [
     { title: 'Ouvrez le menu du navigateur', text: 'Les trois petits points, en haut à droite.' },
     { title: 'Touchez « Installer l’application »', text: 'Ou « Ajouter à l’écran d’accueil », selon le navigateur.' },
-    { title: 'Confirmez', text: 'L’icône SamaBoutik apparaît sur votre écran d’accueil.' },
+    { title: 'Confirmez', text: 'L’icône Jaay ak Jënd apparaît sur votre écran d’accueil.' },
   ],
   desktop: [
     { title: 'Cliquez sur l’icône d’installation', text: 'À droite de la barre d’adresse, dans Chrome ou Edge.' },
-    { title: 'Ou ouvrez le menu (les trois petits points)', text: 'Puis « Installer SamaBoutik » (parfois dans « Caster, enregistrer et partager »).' },
-    { title: 'C’est prêt', text: 'SamaBoutik s’ouvre dans sa propre fenêtre, comme un logiciel.' },
+    { title: 'Ou ouvrez le menu (les trois petits points)', text: 'Puis « Installer Jaay ak Jënd » (parfois dans « Caster, enregistrer et partager »).' },
+    { title: 'C’est prêt', text: 'Jaay ak Jënd s’ouvre dans sa propre fenêtre, comme un logiciel.' },
   ],
 };
 
@@ -89,7 +89,7 @@ function InstallHelp({ open, onClose }) {
             </div>
             <button type="button" onClick={onClose} className="absolute right-4 top-4 rounded-full bg-white/10 p-2 text-white/70 transition-colors hover:bg-white/20 hover:text-white" aria-label="Fermer"><X className="h-4 w-4" /></button>
             <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/[0.08] ring-1 ring-white/15"><LogoMark className="h-9 w-9" onDark /></span>
-            <h2 id="install-title" className="mt-4 text-2xl font-extrabold tracking-tight">Installer SamaBoutik</h2>
+            <h2 id="install-title" className="mt-4 text-2xl font-extrabold tracking-tight">Installer Jaay ak Jënd</h2>
             <p className="mt-1.5 text-sm leading-relaxed text-white/60">Gratuit, sans passer par un magasin d’applications. Ouvrez-la ensuite d’un geste depuis votre écran d’accueil.</p>
             <ol className="mt-6 space-y-3">
               {steps.map((s, i) => (

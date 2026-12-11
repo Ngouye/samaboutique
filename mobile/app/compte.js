@@ -141,7 +141,7 @@ export default function AccountScreen() {
                 {profile.name ? <Text style={styles.avatarText}>{initials(profile.name)}</Text> : <Ionicons name="person" size={38} color={COLORS.goldInk} />}
               </View>
             </LinearGradient>
-            <Text style={styles.name} numberOfLines={1}>{profile.name || 'Client SamaBoutik'}</Text>
+            <Text style={styles.name} numberOfLines={1}>{profile.name || 'Client Jaay ak Jënd'}</Text>
             <Text style={styles.role}>{profile.phone || 'Ajoutez votre téléphone pour commander plus vite'}</Text>
             <View style={styles.tags}>
               {tags.map((t) => <View key={t} style={styles.tag}><Text style={styles.tagText} numberOfLines={1}>{t}</Text></View>)}

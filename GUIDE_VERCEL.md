@@ -1,4 +1,4 @@
-# Maîtriser Vercel pour SamaBoutik
+# Maîtriser Vercel pour Jaay ak Jënd
 
 Ce guide explique **comment le site est hébergé sur Vercel**, **ce qui a été configuré** et **comment le piloter**.
 
@@ -19,7 +19,7 @@ Vercel héberge **le site** : l'application React construite par Vite. Ce sont t
 - l'espace livreur `/livreur/…` ;
 - l'administration `/admin`.
 
-Vercel ne fait **aucun calcul** pour SamaBoutik. Il sert des **fichiers statiques** (HTML, JavaScript, CSS, images) depuis son réseau mondial de serveurs (CDN). Le navigateur du visiteur fait ensuite le reste :
+Vercel ne fait **aucun calcul** pour Jaay ak Jënd. Il sert des **fichiers statiques** (HTML, JavaScript, CSS, images) depuis son réseau mondial de serveurs (CDN). Le navigateur du visiteur fait ensuite le reste :
 
 - il parle **directement à Supabase** : produits, commandes à la livraison, connexion, suivi ;
 - il parle **aux microservices Northflank** pour les paiements et l'assistant IA.
@@ -43,10 +43,10 @@ Visiteur ──► Vercel (fichiers du site, depuis le serveur le plus proche)
 
 ## 2. Le vocabulaire de Vercel
 
-| Terme | Ce que c'est | Chez SamaBoutik |
+| Terme | Ce que c'est | Chez Jaay ak Jënd |
 |---|---|---|
 | **Account / Team** | Votre espace Vercel | Compte personnel, offre **Hobby** (gratuite) |
-| **Project** | Un site relié à un dépôt Git | Projet du site SamaBoutik |
+| **Project** | Un site relié à un dépôt Git | Projet du site Jaay ak Jënd |
 | **Git integration** | Lien entre Vercel et GitHub | Dépôt `Ngouye/samaboutique` |
 | **Production branch** | La branche qui alimente le site public | `main` |
 | **Deployment** | Une version construite du site, figée et immuable | Une à chaque commit |

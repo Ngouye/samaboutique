@@ -54,7 +54,7 @@ export default function AdminMfaGate({ children }) {
       for (const factor of factors?.all || []) {
         if (factor.status !== 'verified') await supabase.auth.mfa.unenroll({ factorId: factor.id });
       }
-      const { data, error: enrollError } = await supabase.auth.mfa.enroll({ factorType: 'totp', friendlyName: `SamaBoutik admin ${new Date().toLocaleDateString('fr-FR')}` });
+      const { data, error: enrollError } = await supabase.auth.mfa.enroll({ factorType: 'totp', friendlyName: `Jaay ak Jënd admin ${new Date().toLocaleDateString('fr-FR')}` });
       if (enrollError) throw enrollError;
       setFactorId(data.id);
       setEnrollment({ qr: data.totp.qr_code, secret: data.totp.secret });
@@ -111,7 +111,7 @@ export default function AdminMfaGate({ children }) {
         {step === 'verify' && (
           <>
             <h1 className="text-2xl font-extrabold tracking-tight text-ink">Code de sécurité</h1>
-            <p className="mt-2 text-[15px] leading-relaxed text-slate-500">Ouvrez votre application d'authentification et saisissez le code à 6 chiffres de SamaBoutik.</p>
+            <p className="mt-2 text-[15px] leading-relaxed text-slate-500">Ouvrez votre application d'authentification et saisissez le code à 6 chiffres de Jaay ak Jënd.</p>
             <CodeForm inputRef={inputRef} code={code} setCode={setCode} onSubmit={verify} busy={busy} error={error} label="Valider" />
           </>
         )}

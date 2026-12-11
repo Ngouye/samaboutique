@@ -409,7 +409,7 @@ export function ShopFooter({ merchant, contact, socials, rating, rayons, zones, 
             <Share2 className="h-3.5 w-3.5" /> Partager la boutique
           </button>
           <a href="/" className="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-4 py-2 transition-colors hover:bg-white/10">
-            Propulsé par <span className="font-extrabold text-white">SamaBoutik</span>
+            Propulsé par <span className="font-extrabold text-white">Jaay ak Jënd</span>
           </a>
         </div>
       </div>

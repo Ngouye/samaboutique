@@ -1,5 +1,5 @@
 // Plafond mensuel d'utilisation de l'assistant IA, selon le forfait du commerçant.
-// Ces services sont payés par SamaBoutik à l'usage : le plafond protège le budget de la plateforme.
+// Ces services sont payés par Jaay ak Jënd à l'usage : le plafond protège le budget de la plateforme.
 import { supabaseAdmin } from './supabase.js';
 import { reportWarning } from './monitoring.js';
 
