@@ -458,6 +458,9 @@
   --shop-soft: color-mix(in srgb, var(--shop) 12%, var(--shop-surface));
   --shop-deep: color-mix(in srgb, var(--shop) 72%, black);
   background-color: var(--shop-bg);
+  /* Lueur très douce à la couleur de la boutique, en haut de page */
+  background-image: radial-gradient(70% 640px at 50% -160px, color-mix(in srgb, var(--shop) 10%, transparent), transparent 72%);
+  background-repeat: no-repeat;
   color: var(--shop-ink);
   color-scheme: light;
 }
@@ -594,6 +597,14 @@
 .sh-search { background-color: var(--shop-fill); border: 1px solid transparent; border-radius: var(--shop-r-md); color: var(--shop-ink); outline: none; transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s; }
 .sh-search::placeholder { color: var(--shop-faint); }
 .sh-search:focus { background-color: var(--shop-surface); border-color: var(--shop-line); box-shadow: 0 0 0 4px color-mix(in srgb, var(--shop) 16%, transparent); }
+/* Pastille arrondie (carrée sur le thème Épure) */
+.sh-pill { border-radius: var(--shop-r-pill, 9999px); }
+.shop-root[data-shop-theme="epure"] { --shop-r-pill: 0; }
+/* Carte produit : la photo est encadrée dans la carte par un liseré, le texte en dessous */
+.sh-pcard { background-color: var(--shop-surface); border: 1px solid var(--shop-line); border-radius: var(--shop-r-lg); box-shadow: var(--shop-card-shadow); padding: 0.375rem; }
+.sh-pcard-photo { border-radius: max(0px, calc(var(--shop-r-lg) - 0.375rem)); }
+/* Petit surtitre au-dessus des titres de section */
+.sh-kicker { color: var(--shop-accent-text, var(--shop)); font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
 .sh-chip { background-color: var(--shop-fill); color: var(--shop-ink-2); transition: background-color 0.2s; }
 .sh-chip:hover { background-color: var(--shop-fill-2); }
 /* Photos produits : le même fond clair pour toutes les cartes. Le blanc des photos détourées s'y fond

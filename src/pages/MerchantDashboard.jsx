@@ -10,9 +10,10 @@ import {
   Mail, Wallet, Globe, Save, Download, Banknote, HandCoins, LocateFixed, House, ArrowUpRight, LayoutGrid, Minus,
   Navigation, Megaphone, Motorcycle, Moped, Bicycle, HouseFill, ShoppingBagFill, PackageFill,
   TruckFill, UsersFill, SettingsFill, CreditCardFill, LayoutGridFill, PanelLeft, Flame, SlidersHorizontal, Share2,
+  Star, Images,
 } from '../components/dashboard/icons';
 import DashboardSearch from '../components/dashboard/DashboardSearch';
-import { categoryIconOf } from '../utils/productLook';
+import { categoryIconOf, productPhotos } from '../utils/productLook';
 import { nearestCity } from '../components/admin/geo';
 import { parseOrderAddress, orderMapsUrl } from '../utils/orderAddress';
 import LogoutDialog from '../components/LogoutDialog';
@@ -75,6 +76,9 @@ const isWideScreen = () => typeof window !== 'undefined' && Boolean(window.match
 const sidebarWanted = () => {
   try { return localStorage.getItem(SIDEBAR_KEY) !== 'closed'; } catch { return true; }
 };
+// Photos d'un produit : la principale + les autres vues (dos, côtés, détails), 8 au plus.
+const MAX_PHOTOS = 8;
+const photoKey = () => Math.random().toString(36).slice(2);
 
 export default function MerchantDashboard() {
   const { user, merchant, logout } = useAuth();
@@ -90,7 +94,7 @@ export default function MerchantDashboard() {
   // Modal State
   const [showProductModal, setShowProductModal] = useState(false);
   const [editingProductId, setEditingProductId] = useState(null);
-  const [newProduct, setNewProduct] = useState({ name: '', description: '', price_fcfa: '', stock: '', category: 'Vêtements', features: {}, tags: [], image: null, visibility: 'published', publish_at: '' });
+  const [newProduct, setNewProduct] = useState({ name: '', description: '', price_fcfa: '', stock: '', category: 'Vêtements', features: {}, tags: [], image: null, mainUrl: null, extra: [], visibility: 'published', publish_at: '' });
   const [uploading, setUploading] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   useAppManifest('/manifest-commercant.webmanifest'); // installée, l'application s'ouvre sur le tableau de bord
@@ -540,11 +544,47 @@ const DEFAULT_DELIVERY_ZONES = [
     navigate('/login', { replace: true });
   };
 
-  const handleImageUpload = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    setNewProduct({ ...newProduct, image: file });
+  // Photo principale : la première photo choisie. Les suivantes (si plusieurs sont choisies) vont dans « Autres vues ».
+  const handleImageUpload = (e) => {
+    const files = [...(e.target.files || [])].filter((f) => f.type.startsWith('image/'));
+    e.target.value = '';
+    if (!files.length) return;
+    setNewProduct((prev) => ({
+      ...prev,
+      image: files[0],
+      extra: [...(prev.extra || []), ...files.slice(1).map((file) => ({ key: photoKey(), file }))].slice(0, MAX_PHOTOS - 1),
+    }));
   };
+  // Autres vues du produit : dos, côtés, détails…
+  const addExtraPhotos = (e) => {
+    const files = [...(e.target.files || [])].filter((f) => f.type.startsWith('image/'));
+    e.target.value = '';
+    if (!files.length) return;
+    const room = MAX_PHOTOS - 1 - (newProduct.extra?.length || 0) + (newProduct.image || newProduct.mainUrl ? 0 : 1);
+    if (files.length > room) showToast(`${MAX_PHOTOS} photos au plus par produit : les dernières n'ont pas été ajoutées`);
+    setNewProduct((prev) => {
+      const extra = [...(prev.extra || []), ...files.map((file) => ({ key: photoKey(), file }))];
+      // Pas encore de photo principale : la première vue ajoutée le devient
+      if (!prev.image && !prev.mainUrl) {
+        const [first, ...rest] = extra;
+        return first.file ? { ...prev, image: first.file, extra: rest.slice(0, MAX_PHOTOS - 1) } : { ...prev, mainUrl: first.url, extra: rest.slice(0, MAX_PHOTOS - 1) };
+      }
+      return { ...prev, extra: extra.slice(0, MAX_PHOTOS - 1) };
+    });
+  };
+  const removeExtraPhoto = (key) => setNewProduct((prev) => ({ ...prev, extra: prev.extra.filter((ph) => ph.key !== key) }));
+  // Une autre vue devient la photo principale ; l'ancienne principale prend sa place dans les vues.
+  const makeMainPhoto = (key) => setNewProduct((prev) => {
+    const chosen = prev.extra.find((ph) => ph.key === key);
+    if (!chosen) return prev;
+    const oldMain = prev.image ? { key: photoKey(), file: prev.image } : prev.mainUrl ? { key: photoKey(), url: prev.mainUrl } : null;
+    return {
+      ...prev,
+      image: chosen.file || null,
+      mainUrl: chosen.url || null,
+      extra: prev.extra.map((ph) => (ph.key === key ? oldMain : ph)).filter(Boolean),
+    };
+  });
 
   const submitProduct = async (e) => {
     e.preventDefault();
@@ -565,13 +605,20 @@ const DEFAULT_DELIVERY_ZONES = [
 
     setUploading(true);
     try {
-      let image_url = null;
-      if (newProduct.image) {
-        const uploaded = await uploadShopImage(user.id, newProduct.image, { maxSize: 1400, thumbSize: 480 });
-        image_url = uploaded.url;
-        const saved = savingsMessage(uploaded);
-        if (saved) showToast(saved);
+      // Photos : la principale et les autres vues (dos, côtés, détails), envoyées en même temps
+      const extra = newProduct.extra || [];
+      const photoOptions = { maxSize: 1400, thumbSize: 480 };
+      const [mainUpload, ...extraUploads] = await Promise.all([
+        newProduct.image ? uploadShopImage(user.id, newProduct.image, photoOptions) : null,
+        ...extra.map((ph) => (ph.file ? uploadShopImage(user.id, ph.file, photoOptions) : null)),
+      ]);
+      const uploads = [mainUpload, ...extraUploads].filter(Boolean);
+      if (uploads.length) {
+        const saved = savingsMessage({ before: uploads.reduce((n, u) => n + u.before, 0), after: uploads.reduce((n, u) => n + u.after, 0) });
+        if (saved) showToast(uploads.length > 1 ? saved.replace('Photo allégée', `${uploads.length} photos allégées`) : saved);
       }
+      const image_url = mainUpload?.url || newProduct.mainUrl || null;
+      const images = extra.map((ph, i) => ph.url || extraUploads[i]?.url).filter(Boolean);
 
       let variantsArray = null;
       if (newProduct.features && Object.keys(newProduct.features).length > 0) {
@@ -598,6 +645,8 @@ const DEFAULT_DELIVERY_ZONES = [
         productData.image_url = image_url;
       }
       const previous = products.find((p) => p.id === editingProductId);
+      // Autres vues : envoyées s'il y en a, ou pour retirer celles d'avant
+      if (images.length || previous?.images?.length) productData.images = images;
       if (draftsSupported) Object.assign(productData, visibilityPayload(newProduct.visibility || 'published', newProduct.publish_at, previous));
 
       let saved = null;
@@ -625,7 +674,7 @@ const DEFAULT_DELIVERY_ZONES = [
       setScheduleTouched(false);
       setShowProductModal(false);
       setEditingProductId(null);
-      setNewProduct({ name: '', description: '', price_fcfa: '', stock: '', category: 'Vêtements', features: {}, tags: [], image: null, visibility: 'published', publish_at: '' });
+      setNewProduct({ name: '', description: '', price_fcfa: '', stock: '', category: 'Vêtements', features: {}, tags: [], image: null, mainUrl: null, extra: [], visibility: 'published', publish_at: '' });
       fetchData();
     } catch (error) {
       alert(friendlyError(error, "Le produit n'a pas pu être enregistré. Réessayez."));
@@ -938,7 +987,7 @@ Merci de votre confiance ! 🙏`;
 
   const openNewProduct = () => {
     setEditingProductId(null);
-    setNewProduct({ name: '', description: '', price_fcfa: '', stock: '', category: 'Vêtements', features: {}, tags: [], image: null, visibility: 'published', publish_at: '' });
+    setNewProduct({ name: '', description: '', price_fcfa: '', stock: '', category: 'Vêtements', features: {}, tags: [], image: null, mainUrl: null, extra: [], visibility: 'published', publish_at: '' });
     setShowProductModal(true);
   };
 
@@ -967,6 +1016,8 @@ Merci de votre confiance ! 🙏`;
       features: existingFeatures,
       tags: Array.isArray(p.tags) ? p.tags : [],
       image: null,
+      mainUrl: p.image_url || null,
+      extra: productPhotos(p).filter((url) => url !== p.image_url).slice(0, MAX_PHOTOS - 1).map((url) => ({ key: photoKey(), url })),
       visibility: visibilityChoice(p),
       publish_at: p.visibility === 'scheduled' && p.publish_at ? toLocalInput(p.publish_at) : '',
     });
@@ -1671,6 +1722,11 @@ Merci de votre confiance ! 🙏`;
                             </div>
                           )}
                           <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#100e2a]/70 to-transparent" aria-hidden="true" />
+                          {productPhotos(p).length > 1 && (
+                            <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-[#0c0a24]/75 px-2 py-0.5 text-[11px] font-bold text-white/90 ring-1 ring-white/15 backdrop-blur sm:bottom-3 sm:right-3" title={`${productPhotos(p).length} photos`}>
+                              <Images className="h-3.5 w-3.5" /> {productPhotos(p).length}
+                            </span>
+                          )}
                           {/* Carte étroite : l'étiquette du stock passe en bas, pour ne pas toucher les boutons */}
                           <span className={`absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold shadow-md backdrop-blur @min-[260px]/card:bottom-auto @min-[260px]/card:left-3 @min-[260px]/card:top-3 @min-[260px]/card:px-2.5 @min-[260px]/card:py-1 @min-[260px]/card:text-xs ${tone.badge}`}>
                             <ToneIcon className="h-3.5 w-3.5" /> {tone.label}
@@ -2668,28 +2724,68 @@ Merci de votre confiance ! 🙏`;
         }
       >
         <form id="product-form" onSubmit={submitProduct} className="space-y-5">
+          {/* Photo principale : celle des cartes de la vitrine */}
           <label className="group relative flex h-44 cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-white/10 bg-white/[0.03] transition-colors hover:border-brand-400 hover:bg-[#8a7cf1]/10">
             {newProduct.image ? (
               <FilePreview file={newProduct.image} className="absolute inset-0 h-full w-full object-cover" />
-            ) : editingProductId && products.find((p) => p.id === editingProductId)?.image_url ? (
-              <img src={products.find((p) => p.id === editingProductId).image_url} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            ) : newProduct.mainUrl ? (
+              <img src={newProduct.mainUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />
             ) : (
               <>
                 <ImagePlus className="mb-2 h-9 w-9 text-white/45 transition-colors group-hover:text-[#c9c1ff]" />
-                <p className="text-sm font-semibold text-white/70">Cliquez pour importer une photo</p>
-                <p className="text-xs text-white/45">JPG, PNG ou WebP</p>
+                <p className="text-sm font-semibold text-white/70">Cliquez pour importer vos photos</p>
+                <p className="text-xs text-white/45">Une ou plusieurs · JPG, PNG ou WebP</p>
               </>
             )}
-            {(newProduct.image || editingProductId) && (
-              <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-[#0c0a24]/75 ring-1 ring-white/15 backdrop-blur px-3 py-1.5 text-xs font-bold text-white/85 shadow backdrop-blur">
-                <Upload className="h-3.5 w-3.5" /> Changer la photo
-              </span>
+            {(newProduct.image || newProduct.mainUrl) && (
+              <>
+                <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-[#0c0a24]/75 px-2.5 py-1 text-[11px] font-bold text-[#f6c768] ring-1 ring-white/15 backdrop-blur">
+                  <Star className="h-3.5 w-3.5" /> Photo principale
+                </span>
+                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-[#0c0a24]/75 px-3 py-1.5 text-xs font-bold text-white/85 shadow ring-1 ring-white/15 backdrop-blur">
+                  <Upload className="h-3.5 w-3.5" /> Changer la photo
+                </span>
+              </>
             )}
-            <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
+            <input type="file" accept="image/*" multiple onChange={handleImageUpload} className="hidden" />
           </label>
 
+          {/* Autres vues : dos, côtés, détails… le client voit tout le produit */}
+          <div>
+            <div className="mb-2 flex items-baseline justify-between gap-3">
+              <p className="text-sm font-bold text-white/80">Autres vues <span className="font-normal text-white/45">(dos, côtés, détails)</span></p>
+              <span className="shrink-0 text-xs font-semibold tabular-nums text-white/45">{(newProduct.image || newProduct.mainUrl ? 1 : 0) + (newProduct.extra?.length || 0)} / {MAX_PHOTOS} photos</span>
+            </div>
+            <div className="grid grid-cols-4 gap-2 sm:grid-cols-5">
+              {(newProduct.extra || []).map((ph, i) => (
+                <div key={ph.key} className="group relative aspect-square overflow-hidden rounded-xl bg-white/[0.03] ring-1 ring-white/10">
+                  {ph.file
+                    ? <FilePreview file={ph.file} className="h-full w-full object-cover" />
+                    : <img src={thumbUrl(ph.url)} onError={fallbackToFull(ph.url)} alt="" loading="lazy" className="h-full w-full object-cover" />}
+                  <span className="absolute bottom-1.5 left-1.5 rounded-md bg-[#0c0a24]/80 px-1.5 py-0.5 text-[10px] font-bold text-white/85">{i + 2}</span>
+                  <button type="button" onClick={() => removeExtraPhoto(ph.key)} className="absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-lg bg-[#0c0a24]/85 text-white/85 ring-1 ring-white/15 transition-colors hover:text-rose-300" aria-label={`Retirer la vue ${i + 2}`} title="Retirer">
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                  <button type="button" onClick={() => makeMainPhoto(ph.key)} className="absolute bottom-1.5 right-1.5 flex h-7 w-7 items-center justify-center rounded-lg bg-[#0c0a24]/85 text-white/70 ring-1 ring-white/15 transition-colors hover:text-[#f6c768]" aria-label={`Mettre la vue ${i + 2} en photo principale`} title="Mettre en photo principale">
+                    <Star className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              ))}
+              {(newProduct.extra?.length || 0) < MAX_PHOTOS - 1 && (
+                <label className="flex aspect-square cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-white/10 bg-white/[0.03] text-white/55 transition-colors hover:border-brand-400 hover:text-[#c9c1ff]">
+                  <ImagePlus className="h-6 w-6" />
+                  <span className="text-[11px] font-bold">Ajouter</span>
+                  <input type="file" accept="image/*" multiple onChange={addExtraPhotos} className="hidden" aria-label="Ajouter d'autres vues du produit" />
+                </label>
+              )}
+            </div>
+            <p className="mt-2 flex items-start gap-1.5 text-xs leading-relaxed text-white/45">
+              <Images className="mt-px h-3.5 w-3.5 shrink-0" /> Montrez le produit sous tous ses angles : devant, dos, côtés et détails. Vos clients les font défiler et zooment dessus.
+            </p>
+          </div>
+
           <AiProductAssistant
-            imageSource={newProduct.image || (editingProductId ? products.find((p) => p.id === editingProductId)?.image_url : null) || null}
+            imageSource={newProduct.image || newProduct.mainUrl || null}
             onSheet={(sheet) => setNewProduct((prev) => ({
               ...prev,
               name: sheet.name || prev.name,

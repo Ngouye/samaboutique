@@ -9,7 +9,7 @@ import { friendlyError, isOffline, NETWORK_MESSAGE } from '../utils/networkError
 import { whatsappNumber, canonicalPhone, cleanPin } from '../utils/phone';
 import { isLive } from '../utils/productVisibility';
 import { cachedShop, isFresh, loadShop } from '../utils/shopCache';
-import { productKind, categoryIconOf, swatchOf, photoCount } from '../utils/productLook';
+import { productKind, categoryIconOf, swatchOf, productPhotos } from '../utils/productLook';
 import StatusScreen from '../components/StatusScreen';
 import { PAYMENT_CHOICES, MOBILE_CHANNELS, isMobileChannel, depositFor, isDeposit, depositAmount, depositPaid, DEPOSIT_PERCENT } from '../utils/payments';
 import { COMMANDES_API } from '../utils/apiUrls';
@@ -31,7 +31,7 @@ import {
   Sparkles, ClipboardCheck, PackageOpen, Bike,
   PartyPopper, Info, Lock, ShieldCheck, LocateFixed, House, Flame, Check, CircleCheck, CircleX, TriangleAlert,
   LoaderCircle, User, Send, ChevronDown, Palette, WifiOff, RotateCw, HeartFill, Share2, History,
-  WhatsApp, SlidersHorizontal, Banknote, Wallet, Images, Medal, Ruler, PackageCheck, HandCoins,
+  WhatsApp, SlidersHorizontal, Banknote, Wallet, Images, Medal, Ruler, HandCoins,
 } from '../components/dashboard/icons';
 
 // Nom de boutique de l'adresse, lisible même si l'adresse contient un « % » isolé.
@@ -137,16 +137,6 @@ function FavoriteButton({ active, onToggle, className = '' }) {
   );
 }
 
-// Petite pastille d'icône pour les services (en stock, livraison, paiement à la livraison, code PIN).
-function Perk({ icon: Icon, label, tone }) {
-  return (
-    <span title={label} className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${tone}`}>
-      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-      <span className="sr-only">{label}</span>
-    </span>
-  );
-}
-
 // Couleurs proposées : 4 pastilles au plus, puis « +2 ».
 function Swatches({ colors }) {
   const shown = colors.slice(0, 4);
@@ -174,16 +164,25 @@ function ShopProductCard({ product, isNew, isFavorite, justAdded, onOpen, onAdd,
   const low = !out && typeof product.stock === 'number' && product.stock <= 5;
   const kind = productKind(product);
   const opts = productOptions(product);
-  const photos = photoCount(product);
+  const allPhotos = productPhotos(product);
+  const photos = allPhotos.length;
+  const second = allPhotos[1];
   const loved = !out && rating?.count >= 3 && rating.avg >= 4.5;
-  const glass = 'inline-flex items-center gap-1 rounded-full bg-black/45 px-2 py-1 text-[11px] font-bold text-white ring-1 ring-white/20 backdrop-blur-md';
+  const glass = 'sh-pill inline-flex items-center gap-1 bg-black/45 px-2 py-1 text-[11px] font-bold text-white ring-1 ring-white/20 backdrop-blur-md';
+  const badge = 'sh-pill inline-flex items-center gap-1 px-2 py-[3px] text-[10.5px] font-extrabold shadow-md md:px-2.5 md:py-1 md:text-[11px]';
 
   return (
     <div className="sh-reveal group h-full">
-      <div onClick={onOpen} className="sh-card sh-card-hover relative flex h-full cursor-pointer flex-col overflow-hidden">
-        <div className={`${product.image_url ? 'sh-photo' : 'sh-fill'} relative aspect-[4/5] shrink-0 overflow-hidden`}>
+      <div onClick={onOpen} className="sh-pcard sh-card-hover relative flex h-full cursor-pointer flex-col">
+        <div className={`${product.image_url ? 'sh-photo' : 'sh-fill'} sh-pcard-photo relative aspect-[4/5] shrink-0 overflow-hidden`}>
           {product.image_url ? (
-            <img src={thumbUrl(product.image_url)} onError={fallbackToFull(product.image_url)} alt={product.name} loading="lazy" decoding="async" className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${out ? 'grayscale' : ''}`} />
+            <>
+              <img src={thumbUrl(product.image_url)} onError={fallbackToFull(product.image_url)} alt={product.name} loading="lazy" decoding="async" className={`h-full w-full object-cover transition-[transform,opacity] duration-700 group-hover:scale-[1.06] ${second ? 'md:group-hover:opacity-0' : ''} ${out ? 'grayscale' : ''}`} />
+              {/* Ordinateur : au survol, la photo suivante (dos, côté…) remplace la principale */}
+              {second && (
+                <img src={thumbUrl(second)} onError={fallbackToFull(second)} alt="" aria-hidden="true" loading="lazy" decoding="async" className={`absolute inset-0 hidden h-full w-full scale-[1.06] object-cover opacity-0 transition-[transform,opacity] duration-700 group-hover:scale-100 group-hover:opacity-100 md:block ${out ? 'grayscale' : ''}`} />
+              )}
+            </>
           ) : (
             <div className="flex h-full items-center justify-center">
               <span className="theme-soft theme-text sh-r-md flex h-20 w-20 items-center justify-center">
@@ -194,32 +193,32 @@ function ShopProductCard({ product, isNew, isFavorite, justAdded, onOpen, onAdd,
           {/* Voile du bas : les pastilles restent lisibles sur toutes les photos */}
           {product.image_url && (rating?.count > 0 || photos > 1) && <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/50 to-transparent" aria-hidden="true" />}
 
-          <div className="absolute left-3 top-3 flex flex-col items-start gap-1.5">
+          <div className="absolute left-2.5 top-2.5 flex flex-col items-start gap-1.5 md:left-3 md:top-3">
             {isNew && !out && (
-              <span className="theme-gradient inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold shadow-md">
+              <span className={`${badge} theme-gradient`}>
                 <Sparkles className="h-3 w-3" /> Nouveau
               </span>
             )}
             {loved && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-300 to-amber-400 px-2.5 py-1 text-[11px] font-bold text-slate-900 shadow-md">
+              <span className={`${badge} bg-gradient-to-r from-amber-200 to-amber-400 text-slate-900`}>
                 <Medal className="h-3 w-3" /> Coup de cœur
               </span>
             )}
             {low && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-1 text-[11px] font-bold text-slate-900 shadow-md">
+              <span className={`${badge} bg-amber-400 text-slate-900`}>
                 <Flame className="h-3 w-3" /> Plus que {product.stock}
               </span>
             )}
             {out && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-slate-900/85 px-2.5 py-1 text-[11px] font-bold text-white shadow-md">
+              <span className={`${badge} bg-slate-900/85 text-white`}>
                 <CircleX className="h-3 w-3" /> Épuisé
               </span>
             )}
           </div>
-          <FavoriteButton active={isFavorite} onToggle={onToggleFavorite} className="absolute right-3 top-3" />
+          <FavoriteButton active={isFavorite} onToggle={onToggleFavorite} className="absolute right-2.5 top-2.5 md:right-3 md:top-3" />
 
           {/* Note et nombre de photos, en verre sur la photo */}
-          <div className="absolute inset-x-3 bottom-3 flex items-center gap-1.5 transition-opacity md:group-hover:opacity-0">
+          <div className="absolute inset-x-2.5 bottom-2.5 flex items-center gap-1.5 transition-opacity md:inset-x-3 md:bottom-3 md:group-hover:opacity-0">
             {rating?.count > 0 && (
               <span className={glass} aria-label={`Noté ${ratingText(rating.avg)} sur 5 (${rating.count} avis)`}>
                 <Star className="h-3 w-3 text-amber-300" /> {rating.avg.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} <span className="font-semibold text-white/70">({rating.count})</span>
@@ -231,17 +230,17 @@ function ShopProductCard({ product, isNew, isFavorite, justAdded, onOpen, onAdd,
               </span>
             )}
           </div>
-          <span className="absolute inset-x-3 bottom-3 hidden translate-y-3 items-center justify-center gap-2 rounded-xl bg-white/95 py-2.5 text-sm font-bold text-slate-900 opacity-0 shadow-lg backdrop-blur transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 md:flex">
+          <span className="sh-r-sm absolute inset-x-3 bottom-3 hidden translate-y-3 items-center justify-center gap-2 bg-white/95 py-2.5 text-sm font-bold text-slate-900 opacity-0 shadow-lg backdrop-blur transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 md:flex">
             <Eye className="h-4 w-4" /> Aperçu rapide
           </span>
         </div>
 
-        <div className="flex flex-1 flex-col p-3.5 md:p-4">
-          {/* Genre du produit, avec son icône */}
-          <span className="theme-soft theme-text inline-flex max-w-full items-center gap-1.5 self-start rounded-full py-0.5 pl-1.5 pr-2.5 text-[11px] font-bold">
+        <div className="flex flex-1 flex-col px-2 pb-1.5 pt-3 md:px-2.5 md:pb-2 md:pt-3.5">
+          {/* Genre du produit */}
+          <span className="sh-kicker flex min-w-0 items-center gap-1.5 !text-[10px] md:!text-[10.5px]">
             <kind.Icon className="h-3.5 w-3.5 shrink-0" /> <span className="truncate">{kind.label}</span>
           </span>
-          <h4 className="sh-ink mt-2 line-clamp-2 min-h-[2.5rem] text-sm font-bold leading-tight md:text-base">{product.name}</h4>
+          <h4 className="sh-ink mt-1.5 line-clamp-2 text-[13.5px] font-bold leading-snug md:text-[15px]">{product.name}</h4>
 
           {/* Tailles et couleurs */}
           {(opts.sizes.length > 1 || opts.colors.length > 0) && (
@@ -253,27 +252,15 @@ function ShopProductCard({ product, isNew, isFavorite, justAdded, onOpen, onAdd,
             </div>
           )}
 
-          {/* Services : stock, livraison à domicile, paiement à la livraison, code PIN */}
-          {!out && (
-            <div className="mt-2.5 flex items-center gap-1.5">
-              {low
-                ? <Perk icon={Flame} label={`Plus que ${product.stock} en stock`} tone="bg-amber-400/20 text-amber-600" />
-                : <Perk icon={PackageCheck} label="En stock" tone="bg-emerald-500/15 text-emerald-600" />}
-              <Perk icon={Truck} label="Livraison à domicile" tone="theme-soft theme-text" />
-              <Perk icon={HandCoins} label="Paiement à la livraison possible" tone="bg-sky-500/15 text-sky-600" />
-              <Perk icon={ShieldCheck} label="Remis contre un code PIN" tone="bg-violet-500/15 text-violet-600" />
-            </div>
-          )}
-
           <div className="mt-auto flex items-end justify-between gap-2 pt-3">
-            <p className="sh-ink text-base font-extrabold leading-none tracking-tight md:text-lg">
-              {fmt(product.price_fcfa)} <span className="sh-faint text-[11px] font-semibold">FCFA</span>
+            <p className="sh-ink min-w-0 text-[15px] font-extrabold leading-none tracking-tight md:text-lg">
+              {fmt(product.price_fcfa)} <span className="sh-faint text-[10.5px] font-bold tracking-normal md:text-[11px]">FCFA</span>
             </p>
             <motion.button
               whileTap={{ scale: 0.85 }}
               disabled={out}
               onClick={(e) => { e.stopPropagation(); onAdd(e); }}
-              className={`sh-r-sm relative flex h-10 w-10 shrink-0 items-center justify-center shadow-md transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${justAdded ? 'bg-emerald-500 text-white' : 'theme-gradient'}`}
+              className={`sh-pill relative flex h-9 w-9 shrink-0 items-center justify-center shadow-md transition-[transform,background-color] duration-300 disabled:cursor-not-allowed disabled:opacity-40 md:h-10 md:w-10 md:group-hover:scale-110 ${justAdded ? 'bg-emerald-500 text-white' : 'theme-gradient theme-glow'}`}
               aria-label={choose ? `Choisir la taille ou la couleur de ${product.name}` : `Ajouter ${product.name} au panier`}
             >
               <AnimatePresence mode="wait" initial={false}>
@@ -283,7 +270,7 @@ function ShopProductCard({ product, isNew, isFavorite, justAdded, onOpen, onAdd,
                   </motion.span>
                 ) : (
                   <motion.span key="add" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}>
-                    {choose ? <SlidersHorizontal className="h-5 w-5" /> : <Plus className="h-5 w-5" strokeWidth={2.5} />}
+                    {choose ? <SlidersHorizontal className="h-[18px] w-[18px]" /> : <Plus className="h-5 w-5" strokeWidth={2.5} />}
                   </motion.span>
                 )}
               </AnimatePresence>
@@ -318,9 +305,9 @@ function ProductRail({ id, icon: Icon, title, subtitle, items, ratingOf, onOpen,
   if (items.length < 3) return null;
   return (
     <section className="mb-8 md:mb-12" aria-labelledby={id}>
-      <div className="mb-3">
-        <h2 id={id} className="sh-display sh-ink flex items-center gap-2 text-xl md:text-2xl"><Icon className="theme-text h-5 w-5" /> {title}</h2>
-        {subtitle && <p className="sh-muted text-sm">{subtitle}</p>}
+      <div className="mb-4">
+        {subtitle && <p className="sh-kicker flex items-center gap-1.5"><Icon className="h-3.5 w-3.5" /> {subtitle}</p>}
+        <h2 id={id} className="sh-display sh-ink mt-1 text-xl md:text-2xl">{title}</h2>
       </div>
       <div className="scrollbar-hide -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-4 pt-1 sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:gap-4 md:px-0">
         {items.map((p) => {
@@ -1092,13 +1079,7 @@ export default function PublicShop() {
   const newestIds = products.slice(0, 3).map((p) => p.id);
   const featured = products.filter((p) => p.image_url).slice(0, 3);
   const reviewAverage = productReviews.length ? productReviews.reduce((acc, r) => acc + (r.rating || 0), 0) / productReviews.length : 0;
-  const gallery = selectedProduct
-    ? [...new Set([
-        selectedProduct.image_url,
-        ...(Array.isArray(selectedProduct.images) ? selectedProduct.images : []),
-        ...(selectedProduct.variants && typeof selectedProduct.variants === 'object' && Array.isArray(selectedProduct.variants.images) ? selectedProduct.variants.images : []),
-      ].filter(Boolean))]
-    : [];
+  const gallery = selectedProduct ? productPhotos(selectedProduct) : [];
   const selectedOut = selectedProduct && typeof selectedProduct.stock === 'number' && selectedProduct.stock <= 0;
 
   if (!merchant && !loading) {
@@ -1256,25 +1237,13 @@ export default function PublicShop() {
         </div>
       )}
 
-      {/* BANDEAU DÉFILANT */}
-      <div className="sh-panel relative overflow-hidden py-2.5 text-xs font-semibold">
-        <div className="marquee-track">
-          {[0, 1].map((half) => (
-            <div key={half} className="flex shrink-0 items-center">
-              {[...Array(3)].map((_, i) => (
-                <div key={i} className="flex shrink-0 items-center gap-8 px-4">
-                  <span className="flex items-center gap-2"><Truck className="theme-text h-3.5 w-3.5" /> Livraison rapide</span>
-                  <span className="text-white/30">✦</span>
-                  <span className="flex items-center gap-2"><Smartphone className="theme-text h-3.5 w-3.5" /> Wave, Orange Money, Free Money, Wizall</span>
-                  <span className="text-white/30">✦</span>
-                  <span className="flex items-center gap-2"><Lock className="theme-text h-3.5 w-3.5" /> Paiement à la livraison</span>
-                  <span className="text-white/30">✦</span>
-                  <span className="flex items-center gap-2"><ShieldCheck className="theme-text h-3.5 w-3.5" /> Code PIN sécurisé</span>
-                  <span className="text-white/30">✦</span>
-                </div>
-              ))}
-            </div>
-          ))}
+      {/* BANDEAU DU HAUT : services de la boutique (fixe, sans défilement) */}
+      <div className="sh-panel px-4 py-2 text-[11px] font-semibold sm:text-xs">
+        <div className="mx-auto flex max-w-7xl items-center justify-center divide-x divide-white/15 overflow-hidden whitespace-nowrap">
+          <span className="flex items-center gap-1.5 px-3 sm:px-5"><Truck className="theme-text h-3.5 w-3.5" /> {activeZones.length ? `Livraison dans ${activeZones.length} zone${activeZones.length > 1 ? 's' : ''}` : 'Livraison à domicile'}</span>
+          <span className="hidden items-center gap-1.5 px-5 sm:flex"><Smartphone className="theme-text h-3.5 w-3.5" /> Wave, Orange Money, Free Money, Wizall</span>
+          <span className="hidden items-center gap-1.5 px-5 md:flex"><HandCoins className="theme-text h-3.5 w-3.5" /> Paiement à la livraison</span>
+          <span className="flex items-center gap-1.5 px-3 sm:px-5"><ShieldCheck className="theme-text h-3.5 w-3.5" /> Code PIN sécurisé</span>
         </div>
       </div>
 
@@ -1386,9 +1355,9 @@ export default function PublicShop() {
                 <div className="sh-hero-fx absolute -inset-[10%]" aria-hidden="true" />
                 <div className="hero-grain pointer-events-none absolute inset-0 opacity-[0.08] mix-blend-overlay" aria-hidden="true" />
 
-                <div className="relative grid min-h-[360px] items-end gap-10 p-5 sm:p-7 md:min-h-[460px] md:items-center md:p-12 lg:grid-cols-[1.15fr_1fr]">
+                <div className={`relative grid min-h-[440px] items-end gap-10 p-4 min-[380px]:p-5 sm:p-7 md:min-h-[520px] md:p-12 lg:items-center ${featured.length ? 'lg:grid-cols-[1.08fr_1fr]' : ''}`}>
                   <div className="sh-rise min-w-0">
-                    <div className="mb-5 flex items-center gap-3">
+                    <div className="mb-5 flex items-center gap-3 md:mb-7">
                       {merchant?.logo_url ? (
                         <span className="sh-r-md h-14 w-14 shrink-0 overflow-hidden bg-white shadow-lg ring-2 ring-white/40">
                           <img src={merchant.logo_url} alt="" decoding="async" className="h-full w-full object-cover" />
@@ -1398,72 +1367,99 @@ export default function PublicShop() {
                           <Store className="h-6 w-6" />
                         </span>
                       )}
-                      <span className="sh-hero-chip inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest backdrop-blur">
-                        <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:hidden" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" /></span>
+                      <span className="sh-hero-chip sh-pill inline-flex items-center gap-2 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest backdrop-blur">
+                        <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_0_3px_rgba(52,211,153,0.25)]" />
                         Ouvert · {products.length} article{products.length > 1 ? 's' : ''}
                       </span>
                     </div>
-                    <h1 className="sh-display mb-3 break-words text-[2.5rem] leading-[1.02] sm:text-6xl md:mb-5 md:text-7xl">
+                    <h1 className="sh-display mb-4 break-words text-[2.6rem] leading-[1] sm:text-6xl md:mb-5 md:text-7xl xl:text-[5.25rem]">
                       {merchant?.shop_name}
                     </h1>
-                    <p className="sh-hero-muted mb-6 line-clamp-2 max-w-xl text-base md:mb-8 md:line-clamp-3 md:text-xl">
+                    <p className="sh-hero-muted mb-7 line-clamp-2 max-w-xl text-base leading-relaxed md:mb-9 md:line-clamp-3 md:text-xl">
                       {merchant?.description || 'Découvrez notre sélection de produits, livrés chez vous.'}
                     </p>
-                    <div className="flex gap-2.5 md:gap-3">
-                      <button type="button" onClick={goToCatalog} className="sh-hero-cta sh-r-md group inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap px-4 py-3.5 text-[15px] font-bold shadow-lg transition-transform active:scale-[0.98] sm:flex-none md:px-7 md:py-4 md:text-base">
+                    <div className="flex gap-2 min-[380px]:gap-2.5 md:gap-3">
+                      <button type="button" onClick={goToCatalog} className="sh-hero-cta sh-r-md group inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap px-3.5 py-3.5 min-[380px]:px-4 text-[15px] font-bold shadow-[0_18px_40px_-16px_rgba(0,0,0,0.55)] transition-transform hover:-translate-y-0.5 active:scale-[0.98] sm:flex-none md:px-8 md:py-4 md:text-base">
                         Voir les produits <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
                       </button>
-                      <button type="button" onClick={() => openTab('order-tracking')} className="sh-hero-chip sh-r-md inline-flex items-center gap-2 px-4 py-3.5 font-semibold backdrop-blur transition-opacity hover:opacity-90 md:px-6 md:py-4" aria-label="Suivre ma commande">
-                        <Package className="h-5 w-5" /> <span className="hidden sm:inline">Suivre ma commande</span>
+                      <button type="button" onClick={() => openTab('order-tracking')} className="sh-hero-chip sh-r-md inline-flex items-center gap-2 px-3 py-3.5 font-semibold backdrop-blur transition-opacity hover:opacity-90 min-[380px]:px-4 md:px-6 md:py-4" aria-label="Suivre ma commande">
+                        <Package className="h-5 w-5" /> <span className="hidden sm:inline lg:hidden xl:inline">Suivre ma commande</span>
                       </button>
-                      <button type="button" onClick={shareShop} className="sh-hero-chip sh-r-md inline-flex items-center justify-center px-4 py-3.5 backdrop-blur transition-opacity hover:opacity-90 md:py-4" aria-label="Partager la boutique" title="Partager la boutique">
+                      {/* Très petits écrans : le partage reste dans le pied de page */}
+                      <button type="button" onClick={shareShop} className="sh-hero-chip sh-r-md hidden min-[360px]:inline-flex items-center justify-center px-3 py-3.5 backdrop-blur transition-opacity hover:opacity-90 min-[380px]:px-4 md:py-4" aria-label="Partager la boutique" title="Partager la boutique">
                         <Share2 className="h-5 w-5" />
                       </button>
                     </div>
-                    <div className="scrollbar-hide -mx-5 mt-5 flex gap-2 overflow-x-auto px-5 sm:-mx-7 sm:px-7 md:mx-0 md:mt-8 md:flex-wrap md:px-0">
-                      {[
-                        ratings.shop && { icon: Star, star: true, text: `${ratingText(ratings.shop.avg)}/5 · ${ratings.shop.count} avis` },
-                        { icon: Truck, text: `Livraison dans ${activeZones.length} zone${activeZones.length > 1 ? 's' : ''}`, onClick: activeZones.length ? () => setDeliveryOpen(true) : null },
-                        { icon: Smartphone, text: 'Paiement mobile ou à la livraison' },
-                        { icon: ShieldCheck, text: 'Code PIN à la livraison' },
-                      ].filter(Boolean).map((c) => {
-                        const content = <><c.icon className={`h-4 w-4 ${c.star ? 'text-amber-400' : 'theme-text'}`} /> {c.text}{c.onClick && <ChevronRight className="h-3.5 w-3.5 opacity-60" />}</>;
-                        return c.onClick ? (
-                          <button key={c.text} type="button" onClick={c.onClick} className="sh-hero-chip inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold backdrop-blur transition-opacity hover:opacity-90">{content}</button>
-                        ) : (
-                          <span key={c.text} className="sh-hero-chip inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold backdrop-blur">{content}</span>
+
+                    {/* Repères de confiance : une barre en verre */}
+                    {(() => {
+                      const stats = [
+                        ratings.shop && { icon: Star, star: true, value: `${ratingText(ratings.shop.avg)}/5`, label: `${ratings.shop.count} avis` },
+                        { icon: Truck, value: activeZones.length ? `${activeZones.length} zone${activeZones.length > 1 ? 's' : ''}` : 'À domicile', label: 'de livraison', onClick: activeZones.length ? () => setDeliveryOpen(true) : null },
+                        { icon: HandCoins, value: 'Paiement', label: 'à la livraison' },
+                        { icon: ShieldCheck, value: 'Code PIN', label: 'colis sécurisé' },
+                      ].filter(Boolean);
+                      return (
+                        <div className={`sh-hero-chip sh-r-sm mt-6 grid overflow-hidden backdrop-blur-md md:mt-9 ${stats.length > 3 ? 'grid-cols-3 sm:grid-cols-4' : 'grid-cols-3'}`}>
+                          {stats.map((st, i) => {
+                            const body = (
+                              <>
+                                {/* Téléphone : icône au-dessus, pour laisser toute la largeur au texte */}
+                                <span className="flex flex-col items-start gap-1 md:flex-row md:items-center md:gap-1.5">
+                                  <st.icon className={`h-4 w-4 shrink-0 ${st.star ? 'text-amber-400' : 'theme-text'}`} />
+                                  <span className="flex min-w-0 max-w-full items-center gap-1 text-[13px] font-extrabold md:text-[15px]">
+                                    <span className="truncate">{st.value}</span>
+                                    {st.onClick && <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-60" />}
+                                  </span>
+                                </span>
+                                <span className="sh-hero-muted mt-0.5 block truncate text-[11px] font-semibold md:text-xs">{st.label}</span>
+                              </>
+                            );
+                            const cls = `min-w-0 px-2.5 py-3 text-left sm:px-3 md:px-4 md:py-3.5 ${i > 0 ? 'border-l border-[color:var(--hero-chip-line)]' : ''} ${i === 3 ? 'hidden sm:block' : ''}`;
+                            return st.onClick
+                              ? <button key={st.value} type="button" onClick={st.onClick} className={`${cls} transition-colors hover:bg-white/[0.06]`}>{body}</button>
+                              : <div key={st.value} className={cls}>{body}</div>;
+                          })}
+                        </div>
+                      );
+                    })()}
+                  </div>
+
+                  {/* Produits vedettes (grand écran) : une grande photo et deux plus petites */}
+                  {featured.length > 0 && (
+                    <div className={`relative hidden h-[460px] gap-4 lg:grid ${featured.length > 1 ? 'grid-cols-[1.25fr_1fr] grid-rows-2' : 'grid-cols-1'}`}>
+                      {featured.map((p, i) => {
+                        const big = i === 0 || featured.length === 2;
+                        return (
+                          <motion.button
+                            key={p.id}
+                            type="button"
+                            onClick={() => setSelectedProduct(p)}
+                            initial={{ opacity: 0, y: 40, scale: 0.96 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            transition={{ delay: 0.25 + i * 0.12, duration: 0.9, ease: EASE }}
+                            className={`sh-photo sh-r-lg group relative overflow-hidden text-left shadow-[0_40px_80px_-30px_rgba(0,0,0,0.75)] ring-1 ring-white/15 ${big ? 'row-span-2' : ''}`}
+                          >
+                            <img src={thumbUrl(p.image_url)} onError={fallbackToFull(p.image_url)} alt={p.name} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                            {i === 0 && (
+                              <span className="sh-pill absolute left-3 top-3 inline-flex items-center gap-1 bg-white/90 px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-wider text-slate-900 shadow-md backdrop-blur">
+                                <Sparkles className="h-3 w-3" /> Vedette
+                              </span>
+                            )}
+                            <span className={`sh-r-sm absolute inset-x-3 bottom-3 flex items-center gap-3 bg-black/45 text-white ring-1 ring-white/15 backdrop-blur-md ${big ? 'p-3 pl-4' : 'p-2 pl-3'}`}>
+                              <span className="min-w-0 flex-1">
+                                <span className={`block truncate font-bold ${big ? 'text-[15px]' : 'text-[13px]'}`}>{p.name}</span>
+                                <span className={`block font-extrabold text-white/85 ${big ? 'text-sm' : 'text-xs'}`}>{fmt(p.price_fcfa)} FCFA</span>
+                              </span>
+                              <span className={`sh-r-sm flex shrink-0 items-center justify-center bg-white text-slate-900 transition-transform group-hover:translate-x-0.5 ${big ? 'h-10 w-10' : 'h-8 w-8'}`}>
+                                <ArrowRight className="h-4 w-4" />
+                              </span>
+                            </span>
+                          </motion.button>
                         );
                       })}
                     </div>
-                  </div>
-
-                  {/* Produits vedettes (grand écran) */}
-                  <div className="relative hidden h-[400px] lg:block">
-                    {featured.map((p, i) => {
-                      const pos = [{ left: '0%', top: '0%', zIndex: 10 }, { right: '0%', top: '84px', zIndex: 30 }, { left: 'calc(50% - 96px)', bottom: '0%', zIndex: 20 }][i];
-                      const rot = [-5, 4, -2][i];
-                      return (
-                        <motion.button
-                          key={p.id}
-                          onClick={() => setSelectedProduct(p)}
-                          initial={{ opacity: 0, y: 60, rotate: rot * 2 }}
-                          animate={{ opacity: 1, y: 0, rotate: rot }}
-                          transition={{ delay: 0.3 + i * 0.15, type: 'spring', stiffness: 120, damping: 16 }}
-                          whileHover={{ scale: 1.05, rotate: 0, zIndex: 40 }}
-                          className="absolute w-44 text-left"
-                          style={pos}
-                        >
-                          <span className="sh-surface sh-r-md block p-2 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.55)]">
-                            <img src={thumbUrl(p.image_url)} onError={fallbackToFull(p.image_url)} alt={p.name} loading="lazy" decoding="async" className="sh-r-sm aspect-square w-full object-cover" />
-                            <span className="block px-2 pb-1 pt-2">
-                              <span className="sh-ink block truncate text-sm font-bold">{p.name}</span>
-                              <span className="theme-text block text-sm font-extrabold">{fmt(p.price_fcfa)} F</span>
-                            </span>
-                          </span>
-                        </motion.button>
-                      );
-                    })}
-                  </div>
+                  )}
                 </div>
               </section>
             )}
@@ -1471,9 +1467,9 @@ export default function PublicShop() {
             {/* STORIES */}
             {products.some((p) => p.image_url) && (
               <section className="mb-8 md:mb-12">
-                <div className="mb-3 flex items-center gap-2">
-                  <Flame className="theme-text h-5 w-5" />
-                  <h2 className="sh-display sh-ink text-lg">En ce moment</h2>
+                <div className="mb-4">
+                  <p className="sh-kicker">À la une</p>
+                  <h2 className="sh-display sh-ink mt-1 text-xl md:text-2xl">En ce moment</h2>
                 </div>
                 <StoreStories products={products} onProductClick={(p) => setSelectedProduct(p)} />
               </section>
@@ -1482,9 +1478,11 @@ export default function PublicShop() {
             {/* VUS RÉCEMMENT */}
             {!loading && recentProducts.length >= 2 && (
               <section className="mb-8 md:mb-12" aria-label="Vus récemment">
-                <div className="mb-3 flex items-center gap-2">
-                  <History className="theme-text h-5 w-5" />
-                  <h2 className="sh-display sh-ink text-lg">Vus récemment</h2>
+                <div className="mb-4 flex items-end gap-2">
+                  <div>
+                    <p className="sh-kicker flex items-center gap-1.5"><History className="h-3.5 w-3.5" /> Votre visite</p>
+                    <h2 className="sh-display sh-ink mt-1 text-xl md:text-2xl">Vus récemment</h2>
+                  </div>
                   <button type="button" onClick={clearRecent} className="sh-muted ml-auto min-h-9 px-2 text-xs font-semibold hover:underline">Effacer</button>
                 </div>
                 <div className="scrollbar-hide -mx-4 flex gap-3 overflow-x-auto px-4 pb-1 md:mx-0 md:px-0">
@@ -1545,6 +1543,7 @@ export default function PublicShop() {
               <div className="min-w-0 flex-1">
               <div className="mb-5 flex flex-wrap items-center justify-between gap-3 md:mb-6">
                 <div className="min-w-0">
+                  <p className="sh-kicker mb-1">{showFavoritesOnly ? 'Votre sélection' : selectedCategory === 'Tous' ? 'Catalogue' : 'Rayon'}</p>
                   <h2 className="sh-display sh-ink text-2xl md:text-3xl">
                     {showFavoritesOnly ? 'Mes favoris' : selectedCategory === 'Tous' ? 'Tous les produits' : selectedCategory}
                   </h2>
@@ -1668,8 +1667,8 @@ export default function PublicShop() {
                   { icon: ShieldCheck, title: 'Code PIN à la livraison', text: 'Votre colis n\'est remis qu\'à vous' },
                   { icon: HandCoins, title: 'Payez à la réception', text: 'Ou par Wave, Orange Money…' },
                 ].map((f) => (
-                  <div key={f.title} className="flex items-center gap-3 px-4 py-3.5 md:px-5">
-                    <span className="theme-soft theme-text sh-r-sm flex h-10 w-10 shrink-0 items-center justify-center"><f.icon className="h-5 w-5" /></span>
+                  <div key={f.title} className="flex items-center gap-3.5 px-4 py-4 md:px-6 md:py-5">
+                    <span className="theme-gradient theme-glow sh-r-sm flex h-11 w-11 shrink-0 items-center justify-center"><f.icon className="h-5 w-5" /></span>
                     <span className="min-w-0">
                       <span className="sh-ink block text-sm font-bold">{f.title}</span>
                       <span className="sh-muted block text-xs">{f.text}</span>

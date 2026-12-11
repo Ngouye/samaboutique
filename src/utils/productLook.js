@@ -89,12 +89,12 @@ export function swatchOf(name) {
   return hit ? hit[1] : null;
 }
 
-// Nombre de photos d'un produit (principale + galerie)
-export function photoCount(product) {
+// Toutes les photos d'un produit, la principale d'abord, sans doublon (devant, dos, côtés, détails…)
+export function productPhotos(product) {
   const v = product?.variants;
-  return new Set([
+  return [...new Set([
     product?.image_url,
     ...(Array.isArray(product?.images) ? product.images : []),
     ...(v && typeof v === 'object' && !Array.isArray(v) && Array.isArray(v.images) ? v.images : []),
-  ].filter(Boolean)).size;
+  ].filter((url) => typeof url === 'string' && url))];
 }
